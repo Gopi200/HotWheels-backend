@@ -1,0 +1,33 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>234</x><y>50</y><w>160</w><h>100</h></coordinates><panel_attributes>/Duck/
+-
++quack():void
++swim():void
+/+display():void/
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>104</x><y>200</y><w>160</w><h>100</h></coordinates><panel_attributes>MallardDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>174</x><y>140</y><w>150</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;10;130;40;10;40;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>284</x><y>200</y><w>160</w><h>100</h></coordinates><panel_attributes>RedheadDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>294</x><y>170</y><w>80</w><h>50</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;60;10;60;30</additional_attributes></element><element><id>UMLClass</id><coordinates><x>394</x><y>320</y><w>160</w><h>100</h></coordinates><panel_attributes>RubberDuck
+-
++quack():void
++swim():void
++display():void
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>344</x><y>170</y><w>150</w><h>170</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;130;10;130;150</additional_attributes></element><element><id>UMLClass</id><coordinates><x>204</x><y>320</y><w>160</w><h>100</h></coordinates><panel_attributes>WoodenDuck
+-
++quack():void
++swim():void
++display():void
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>264</x><y>170</y><w>30</w><h>170</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>284</x><y>350</y><w>100</w><h>50</h></coordinates><panel_attributes>lt=&lt;-
+fg=red
+all functions
+differ</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>474</x><y>350</y><w>120</w><h>50</h></coordinates><panel_attributes>lt=&lt;-
+fg=red
+all function
+differs</panel_attributes><additional_attributes>10;20;100;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>24</x><y>320</y><w>170</w><h>100</h></coordinates><panel_attributes>RocketPoweredMallardDuck
+-
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>64</x><y>240</y><w>60</w><h>100</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>40;10;10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>94</x><y>340</y><w>100</w><h>50</h></coordinates><panel_attributes>lt=&lt;-
+fg=red
+all functions
+differ</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>214</x><y>430</y><w>210</w><h>40</h></coordinates><panel_attributes>lt=-
+fg=red
+Only behaviour differs!!!</panel_attributes><additional_attributes>10;20;190;20</additional_attributes></element></diagram>

@@ -1,0 +1,59 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>526</x><y>160</y><w>220</w><h>110</h></coordinates><panel_attributes>MallardDuck
+-
+duckType:string
+-
+quack():void
+swim():void
+display():void
+fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>116</x><y>130</y><w>390</w><h>90</h></coordinates><panel_attributes>Stack
+-
+#189992 initDucks():void
+-
+...
+-
+#190017 mallardDuck: Duck = new MallardDuck("Mallard duck");
+fg=#00ffdc
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>516</x><y>130</y><w>240</w><h>340</h></coordinates><panel_attributes>Pages
+halign=left
+fg=#ffe800</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>116</x><y>240</y><w>390</w><h>230</h></coordinates><panel_attributes>Heap
+-
+ 	      #190452 MallardDuck
+-
+#190453 typeDuck:string
+#190454 quack():void
+#190454 swim():void
+#190454 display():void
+#190454 fly():void
+-
+ 
+#210003 typeDuck:char (index 0)
+-
+#210003 typeDuck:char (index 1)
+-
+..
+-
+#210023 typeDuck:char (index 19)
+-
+fg=#a2bfff</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>56</x><y>190</y><w>80</w><h>100</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;
+Refe-
+rence</panel_attributes><additional_attributes>60;10;10;10;10;80;60;80</additional_attributes></element><element><id>Relation</id><coordinates><x>56</x><y>280</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;
+Refe-
+rence</panel_attributes><additional_attributes>60;10;10;10;10;110;60;110</additional_attributes></element><element><id>Relation</id><coordinates><x>826</x><y>220</y><w>50</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;-
+is-A</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>766</x><y>130</y><w>160</w><h>100</h></coordinates><panel_attributes>/Duck/
+-
++quack():void
++swim():void
+/+display():void/
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>766</x><y>270</y><w>110</w><h>50</h></coordinates><panel_attributes>MallardDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>766</x><y>350</y><w>160</w><h>50</h></coordinates><panel_attributes>RedheadDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>526</x><y>280</y><w>220</w><h>110</h></coordinates><panel_attributes>RedheadDuck
+-
+duckType:string
+-
+quack():void
+swim():void
+display():void
+fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>220</y><w>50</w><h>150</h></coordinates><panel_attributes>lt=&lt;&lt;-
+is-A</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element></diagram>

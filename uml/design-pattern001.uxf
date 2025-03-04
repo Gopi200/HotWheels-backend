@@ -1,0 +1,10 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>200</x><y>120</y><w>160</w><h>100</h></coordinates><panel_attributes>/Duck/
+-
++quack():void
++swim():void
+/+display():void/
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>70</x><y>300</y><w>160</w><h>100</h></coordinates><panel_attributes>MallardDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>140</x><y>210</y><w>150</w><h>110</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;10;130;40;10;40;10;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>270</x><y>300</y><w>160</w><h>100</h></coordinates><panel_attributes>RedheadDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>260</x><y>240</y><w>100</w><h>80</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;80;10;80;60</additional_attributes></element></diagram>

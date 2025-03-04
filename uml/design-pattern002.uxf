@@ -1,0 +1,15 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>160</x><y>30</y><w>160</w><h>100</h></coordinates><panel_attributes>/Duck/
+-
++quack():void
++swim():void
+/+display():void/
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>30</x><y>210</y><w>160</w><h>100</h></coordinates><panel_attributes>MallardDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>100</x><y>120</y><w>150</w><h>110</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;10;130;40;10;40;10;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>210</x><y>210</y><w>160</w><h>100</h></coordinates><panel_attributes>RedheadDuck
+-
++display():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>220</x><y>150</y><w>80</w><h>80</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;60;10;60;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>390</x><y>210</y><w>160</w><h>100</h></coordinates><panel_attributes>RubberDuck
+-
++quack():void
++swim():void
++display():void
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>270</x><y>150</y><w>220</w><h>80</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;200;10;200;60</additional_attributes></element></diagram>

@@ -1,0 +1,52 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>300</x><y>390</y><w>540</w><h>120</h></coordinates><panel_attributes>Duck
+-
++constructor(-typeDuck:string,-flyBehaviour:FlyBehaviour, -quackBehaviour:QuackBehaviour)
++quack():void
++swim():void
++display():void
++fly():void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>410</x><y>100</y><w>160</w><h>60</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+FlyBehaviour
+-
+fly(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>580</x><y>100</y><w>180</w><h>60</h></coordinates><panel_attributes>/QuackBehaviour/
+-
+/+quack(duckType: String):void/</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>180</y><w>160</w><h>60</h></coordinates><panel_attributes>FlyWithWings
+-
++fly(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>250</y><w>160</w><h>60</h></coordinates><panel_attributes>FlyNoway
+-
++fly(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>320</x><y>320</y><w>160</w><h>60</h></coordinates><panel_attributes>RocketedPoweredFly
+-
++fly(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>150</y><w>60</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>40;10;40;70;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>210</y><w>60</w><h>90</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>40;10;40;70;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>470</x><y>270</y><w>60</w><h>90</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>40;10;40;70;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>640</x><y>180</y><w>180</w><h>60</h></coordinates><panel_attributes>Quack
+-
++quack(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>640</x><y>250</y><w>180</w><h>60</h></coordinates><panel_attributes>Squeak
+-
++quack(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>640</x><y>320</y><w>180</w><h>60</h></coordinates><panel_attributes>MuteQuack
+-
++quack(duckType: String):void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>620</x><y>150</y><w>40</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70;20;70</additional_attributes></element><element><id>Relation</id><coordinates><x>620</x><y>210</y><w>40</w><h>90</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;70;20;70</additional_attributes></element><element><id>Relation</id><coordinates><x>620</x><y>270</y><w>40</w><h>90</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;70;20;70</additional_attributes></element><element><id>Relation</id><coordinates><x>540</x><y>150</y><w>30</w><h>260</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;</panel_attributes><additional_attributes>10;10;10;240</additional_attributes></element><element><id>Relation</id><coordinates><x>580</x><y>150</y><w>30</w><h>260</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;</panel_attributes><additional_attributes>10;10;10;240</additional_attributes></element><element><id>UMLClass</id><coordinates><x>830</x><y>100</y><w>250</w><h>180</h></coordinates><panel_attributes>QuackBehaviourSingleton
+-
+_-object:QuackBehaviourSingleton_
+_-quack:QuackBehaviour_
+_-squeak:QuackBehaviour_
+_-muteQuack:QuackBehaviour_
+-
+-constructor()
+_+getInstance():QuackBehaviourSingleton_
++getQuack():QuackBehaviour
++getSqeak():QuackBehaviour
++getMuteQuack():QuackBehaviour</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>750</x><y>100</y><w>100</w><h>40</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;
+m1=3
+m2=0</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>50</x><y>100</y><w>250</w><h>180</h></coordinates><panel_attributes>FlyBehaviourSingleton
+-
+_-object:FlyBehaviourSingleton_
+_-flyWithWings:FlyBehaviour_
+_-flyNoway:FlyBehaviour_
+_-rocketPowered:FlyBehaviour_
+-
+-constructor()
+_+getInstance():FlyBehaviourSingleton_
++getFlyWithWings():FlyBehaviour
++getFlyNoway():FlyBehaviour
++getRocketPowered():FlyBehaviour</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>290</x><y>120</y><w>140</w><h>30</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;</panel_attributes><additional_attributes>120;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1070</x><y>100</y><w>70</w><h>130</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;
+m1=1
+m2=1</panel_attributes><additional_attributes>10;10;50;10;50;100;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>0</x><y>120</y><w>70</w><h>130</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;
+m1=1
+m2=1</panel_attributes><additional_attributes>50;10;10;10;10;100;50;100</additional_attributes></element></diagram>
