@@ -9,11 +9,13 @@ import { databaseInterface } from './data/interfaces/database';
 import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
+import adminRouter from "./AdminRouter/AdminRoutes";
 
 sequelizeSync();
 
 
 export const app = express();
+
 
 app.use(function (req: express.Request, res: express.Response, next: express.NextFunction) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:4200');
@@ -28,6 +30,9 @@ app.use(express.json());
 
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
+
+//Uses de Admin Routes.
+app.use('/AdminDashboard', adminRouter)
 
 // simple route
 app.get("/", (req: express.Request, res: express.Response) => {
