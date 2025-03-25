@@ -43,6 +43,7 @@ app.get("/", (req: express.Request, res: express.Response) => {
 
 let studentController: StudentClassController;
 
+
 function initStudentEndpoints(): void {
   let studentDAO: databaseInterface.StudentDatabaseInteraction;
   if (process.env.DATABASE_TYPE === "sequilize") {
