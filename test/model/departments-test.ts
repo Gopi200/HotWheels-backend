@@ -18,7 +18,7 @@ describe('create department object', () => {
     })
 
     it('isValid should return false if name is undefined', () => {
-        const department: Department = new Department({ name: undefined });
+        const department: Department = new Department({ name: (undefined as any) });
         expect(department.isValide()).to.be.false;
     })
 });

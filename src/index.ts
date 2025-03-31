@@ -9,7 +9,8 @@ import { databaseInterface } from './data/interfaces/database';
 import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
-import adminRouter from "./AdminRouter/AdminRoutes";
+import adminRouter from "./routes/adminroutes";
+import { checkLoginStatus } from "./middleware/auth";
 
 sequelizeSync();
 
@@ -32,7 +33,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //Uses de Admin Routes.
-app.use('/AdminDashboard', adminRouter)
+app.use('/admin-dashboard', adminRouter)
 
 // simple route
 app.get("/", (req: express.Request, res: express.Response) => {
@@ -79,6 +80,8 @@ app.post("/student", (req: express.Request, res: express.Response) => {
 app.patch("/student", (req: express.Request, res: express.Response) => {
   studentController.resetStudents(req, res);
 });
+
+// app.use(checkLoginStatus);
 
 function sequelizeSync(): void {
   config.config({ path: './config.env' });

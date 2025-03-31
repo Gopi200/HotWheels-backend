@@ -49,7 +49,7 @@ describe("DepartmentListService", () => {
     });
 
     it("should call getDepartments method exactly once", async () => {
-        mockDatabase.getDepartments.resolves([]);
+        mockDatabase.getDepartments.resolves(new Ok([]));
 
         await service.getDepartments();
 
@@ -64,7 +64,11 @@ describe("DepartmentListService", () => {
             throw new Error("Expected method to reject");
         } catch (error) {
             expect(error).to.be.instanceOf(Error);
-            expect(error.message).to.equal("Database error");
+            if (error instanceof Error) {
+                expect(error.message).to.equal("Database error");
+            } else {
+                throw new Error("Unexpected error type");
+            }
         }
     });
 });

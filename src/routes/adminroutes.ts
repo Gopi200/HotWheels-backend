@@ -3,13 +3,15 @@ import { DepartmentListClassController } from "../controller/deparmentcontroller
 import { DepartmentListService } from "../service/departmentlistservice";
 import { databaseInterface } from "../data/interfaces/database";
 import { mysqlData } from "../data/models/department";
-
+import { loginMiddleware } from "../middleware/auth";
 
 
 const admin = Router();
 let departmentListController: DepartmentListClassController;
 
-function initDepartmentEndpoints(): void{
+admin.use(loginMiddleware(["ADMIN"]));
+
+function initDepartmentEndpoints(): void {
   let departmentDAO: databaseInterface.DepartmentDatabaseInteraction;
   departmentDAO = new mysqlData.mysqlDepartmentObject();
 
@@ -29,16 +31,16 @@ initDepartmentEndpoints();
 /**
  * @author Noah
  */
-admin
-  .route("/DepartmentList")
-  .get((req, res) => {
-    departmentListController.getDepartments(req, res);
-  })
-  .put((req, res) => {
-    res.send("Update Departments");
-  })
-  .delete((req, res) => {
-    res.send("Delete Departments");
-  });
+admin.get("/department-list", (req, res) => {
+  departmentListController.getDepartments(req, res);
+})
+
+admin.put("/department-list", (req, res) => {
+  res.send("Update Departments");
+});
+
+admin.delete("/department-list", (req, res) => {
+  res.send("Delete Departments");
+});
 
 export default admin;
