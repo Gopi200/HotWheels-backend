@@ -1,3 +1,7 @@
+/**
+ * @author Noah
+ */
+
 export interface iDepartments{
     name: string;
 }
@@ -23,7 +27,7 @@ export class Department {
     }
 
     public isValide(): boolean { //Public class member
-        return this._name !== undefined;
+        return this._name !== undefined && this._name !== "" && this._name !== null && this._name !== " ";
     }
     
 }

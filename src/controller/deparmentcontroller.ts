@@ -4,14 +4,14 @@ import { DepartmentListService } from "../service/departmentlistservice";
 export class DepartmentListClassController {
   public constructor(private departmentListService: DepartmentListService) {}
 
-  public async getDepartments(
-    req: express.Request,
-    res: express.Response
-  ): Promise<void> {
-    try {
-      res.status(202).json(await this.departmentListService.getDepartments());
-    } catch (error) {
-      res.status(404).json(error);
-    }
+  public async getDepartments(req: express.Request, res: express.Response): Promise<void> {
+      const response = await this.departmentListService.getDepartments();
+      if (response.is_ok()) {
+        res.status(200).json(response.unwrap().map((department) => { return { name: department.name } }))
+      } else {
+        const [errorcode, errormessage] = response.get_err();
+        res.status(errorcode).json(errormessage);
+      }
+  
   }
 }

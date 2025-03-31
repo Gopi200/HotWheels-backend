@@ -7,7 +7,7 @@
     "start": "npm run build:live",
     "build": "npx tsc --watch",
     "debug": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts",
-    "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test 'test/**/*.{ts,tsx}'",
+    "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test \"test/**/*.{ts,tsx}\"",
     "build:live": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts"
   },
   "keywords": [],
