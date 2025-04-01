@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import { it } from "mocha";
 import { ReturnBody, SessionManager } from '../../src/util/sessionmanager';
-import { Ok } from '../../src/util/result';
+import { Ok, Result } from '../../src/util/result';
 
 describe('SessionManager', () => {
     let sessionManager: SessionManager;
@@ -14,7 +14,9 @@ describe('SessionManager', () => {
         const result = sessionManager.createSession('test@example.com', 'admin');
         expect(result).to.be.instanceOf(Ok);
         const sessionId = result.unwrap();
-        expect(sessionId).to.be.a('string');
+        expect(sessionId).to.be.an('object');
+        expect(sessionId).to.have.property('sessionId').that.is.a('string');
+        expect(sessionId).to.have.property('expiryTime').that.is.a('number');
     });
 
     it('Should store the correct email and role in the session', () => {

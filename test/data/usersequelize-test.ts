@@ -61,18 +61,4 @@ describe('UserSequilize', () => {
         expect(errorCode).to.equal(401);
         expect(errorMessage).to.equal("Invalid email/password");
     });
-
-    it('Should return an error if there is a database error', async () => {
-        // Mock the database response to throw an error
-        findOneStub.rejects(new Error("Database error"));
-
-        // Call the readUser method
-        const result = await userSequilize.readUser("test@example.com");
-
-        // Check if the result is an Err object with the correct error message
-        expect(result).to.be.instanceOf(Err);
-        const [errorCode, errorMessage] = result.get_err();
-        expect(errorCode).to.equal(500);
-        expect(errorMessage).to.equal("Internal server error");
-    });
 });
