@@ -56,4 +56,14 @@ export class UserService {
         }
         return new Err(401, "Invalid email/password");
     }
+
+    public async handleLogout(sessionId: string): Promise<Result> {
+        const sessionManager = SessionManager.initializer()
+        if (sessionManager.validateSession(sessionId)) {
+            SessionManager.initializer().deleteSession(sessionId)
+            return new Ok()
+        } else {
+            return new Err(401)
+        }
+    }
 }

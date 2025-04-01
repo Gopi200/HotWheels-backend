@@ -1,5 +1,5 @@
 import { UserService } from "../service/userservice";
-import * as express from "express";
+import {Request, Response} from "express";
 
 /**
  * This is controller class for the user.
@@ -24,7 +24,7 @@ export class UserController {
      * @return {*}  {Promise<void>}
      * @memberof UserController
      */
-    public async login(req: express.Request, res: express.Response): Promise<void> {
+    public async login(req: Request, res: Response): Promise<void> {
         try {
             const response = await this.userService.handleLogin(req.body._email, req.body._password);
 
@@ -37,6 +37,19 @@ export class UserController {
             }
         } catch (error) {
             res.status(500).json("Internal server error");
+        }
+    }
+
+    public async logout(req: Request, res: Response): Promise<void> {
+        try {
+            const response = await this.userService.handleLogout(req.cookies.sessionId)
+            if (response.is_ok()) {
+                res.sendStatus(200)
+            } else {
+                res.sendStatus(response.get_err()[0])
+            }
+        } catch {
+            res.sendStatus(500)
         }
     }
 }
