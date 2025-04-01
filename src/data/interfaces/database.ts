@@ -1,7 +1,5 @@
 import { RowDataPacket } from "mysql2";
 import { Student } from "../../model/student";
-import { UserData } from "../../model/userdata";
-import { Result } from "../../util/result";
 
 export namespace databaseInterface {
 

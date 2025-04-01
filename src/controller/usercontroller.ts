@@ -1,5 +1,6 @@
 import { UserService } from "../service/userservice";
-import * as express from "express";
+import { Request, Response } from "express";
+import { RequestBodyLogin } from "../util/jsonobjects";
 
 /**
  * This is controller class for the user.
@@ -19,18 +20,19 @@ export class UserController {
     /**
      * This will get the request and will sent a response for the login functionality.
      * @author Finn Tigchelaar
-     * @param {express.Request} req
-     * @param {express.Response} res
+     * @param {Request} req
+     * @param {Response} res
      * @return {*}  {Promise<void>}
      * @memberof UserController
      */
-    public async login(req: express.Request, res: express.Response): Promise<void> {
+    public async login(req: Request, res: Response): Promise<void> {
         try {
-            const response = await this.userService.handleLogin(req.body._email, req.body._password);
+            const requestBody: RequestBodyLogin = req.body;
+            const response = await this.userService.handleLogin(requestBody._email, requestBody._password);
 
             if (response.is_ok()) {
-                res.cookie("sessionId", response.unwrap().sessionId, { maxAge: 24 * 60 * 60 * 1000 });
-                res.status(200).json(response.unwrap().role);
+                res.cookie("sessionId", response.unwrap().sessionId, { maxAge: response.unwrap().expiryTime });
+                res.status(200).json({ role: response.unwrap().role });
             } else {
                 const [errorcode, errormessage] = response.get_err();
                 res.status(errorcode).json(errormessage);

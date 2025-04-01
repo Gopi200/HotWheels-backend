@@ -1,20 +1,23 @@
-import { SingletonUser } from "../../util/singletonuser";
-import { databaseInterface } from "../interfaces/database";
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
 import { UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
+<<<<<<< HEAD
 import { RowDataPacket } from "mysql2";
+=======
+import { UserDatabase } from "../interfaces/userdatabase";
+import { col } from "sequelize";
+>>>>>>> origin/main
 
 /**
  * The sequelize class for users.
  * @author Finn Tigchelaar
  * @export
  * @class UserSequilize
- * @implements {databaseInterface.UserDatabase}
+ * @implements {UserDatabase}
  */
-export class UserSequilize implements databaseInterface.UserDatabase {
+export class UserSequilize implements UserDatabase {
 
     constructor() { }
 
@@ -26,38 +29,26 @@ export class UserSequilize implements databaseInterface.UserDatabase {
      * @memberof UserSequilize
      */
     public async readUser(email: string): Promise<Result<UserData>> {
-        try {
-            const userSequelize = await UserSequelizeObject.findOne({
-                include: [{
-                    model: PasswordSequelizeObject,
-                    attributes: ['hash']
-                }],
-                where: {
-                    email: email
-                }
-            });
-            if (userSequelize) {
-                const user: UserObject = this.getHashOutObj(userSequelize);
-                return new Ok(SingletonUser.initializer().createUser(user as UserObject));
+        const userSequelize = await UserSequelizeObject.findOne({
+            include: [{
+                model: PasswordSequelizeObject,
+                attributes: [],
+                as: '_password'
+            }],
+            where: {
+                email: email
+            },
+            attributes: {
+                include: [[col("_password.hash"), "hash"]]
             }
-            return new Err(401, "Invalid email/password");
-        } catch (error) {
-            return new Err(500, "Internal server error");
+        });
+
+        if (userSequelize) {
+            const user: UserObject = userSequelize.get();
+            const result: UserData = new UserData(user.email, user.hash, user.UserRole_name);
+            return new Ok(result);
         }
-    }
-    /**
-     * This function takes the output out the database and makes it of type userobject.
-     * @author Finn Tigchelaar
-     * @private
-     * @param {UserSequelizeObject} userSequelize
-     * @return {*}  {UserObject}
-     * @memberof UserSequilize
-     */
-    private getHashOutObj(userSequelize: UserSequelizeObject): UserObject {
-        const user = userSequelize.get({ plain: true });
-        user["hash"] = user["PasswordSequelizeObject"]["hash"];
-        delete user["PasswordSequelizeObject"];
-        return user as UserObject;
+        return new Err(401, "Invalid email/password");
     }
 
     public async getUsers(offset: number): Promise<Result<UserData[]>> {
