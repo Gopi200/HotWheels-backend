@@ -2,7 +2,7 @@ import express from "express";
 import { Session, SessionManager } from "../util/sessionmanager"
 
 
-export function loginMiddleware(roles:string[]): (req: express.Request, res: express.Response, next: express.NextFunction) => void {
+export function loginMiddleware(roles: string[]): (req: express.Request, res: express.Response, next: express.NextFunction) => void {
     return (req: express.Request, res: express.Response, next: express.NextFunction) => {
         checkLoginStatus(req, res, next, roles)
     }
@@ -16,13 +16,13 @@ export function loginMiddleware(roles:string[]): (req: express.Request, res: exp
  */
 export function checkLoginStatus(req: express.Request, res: express.Response, next: express.NextFunction, roles: string[]) {
 
-    const sessionId: string = req.cookies.sessionId; //extract the cookie fromm the request
+    const sessionId: string = req.cookies.sessionId; //extract the cookie from the request
 
     if (!sessionId) {
         res.status(401).json("Not authorized"); //checkt if there is no sessionId in the request
     }
 
-    
+
     const cookieValue: Session = SessionManager.initializer().getEmailBySession(sessionId);
 
     if (!cookieValue) {//checks if there is an session in memory in the backend and checks if the role is correct
@@ -32,6 +32,6 @@ export function checkLoginStatus(req: express.Request, res: express.Response, ne
     if (!(cookieValue.role in roles)) {
         res.sendStatus(403)
     }
-    
+
     next();
 }

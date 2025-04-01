@@ -23,7 +23,7 @@ export namespace mysqlData {
                     ("SELECT * FROM `department`");
 
                 if (results != null && results != undefined) {
-                    return new Ok((results as iDepartments[]).map((department) => {return new Department(department) }))
+                    return new Ok((results as iDepartments[]).map((department) => { return new Department(department) }))
                 } else {
                     return new Err(204, "No content")
                 }

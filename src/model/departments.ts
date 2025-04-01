@@ -2,7 +2,7 @@
  * @author Noah
  */
 
-export interface iDepartments{
+export interface iDepartments {
     name: string;
 }
 
@@ -11,7 +11,7 @@ export class Department {
     private _name: string; //Private fields
 
 
-   public constructor(department: iDepartments) {
+    public constructor(department: iDepartments) {
         this._name = department.name;
     }
 
@@ -29,5 +29,5 @@ export class Department {
     public isValide(): boolean { //Public class member
         return this._name !== undefined && this._name !== "" && this._name !== null && this._name !== " ";
     }
-    
+
 }

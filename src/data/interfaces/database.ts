@@ -11,7 +11,7 @@ export namespace databaseInterface {
         getStudents(): Promise<Student[] | null>;
     }
 
-    export interface DepartmentDatabaseInteraction{
+    export interface DepartmentDatabaseInteraction {
         getDepartments(): Promise<Result<Department[]>>;
     }
 }

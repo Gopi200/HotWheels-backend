@@ -9,7 +9,7 @@ import { loginMiddleware } from "../middleware/auth";
 const admin = Router();
 let departmentListController: DepartmentListClassController;
 
-admin.use(loginMiddleware(["ADMIN"]));
+admin.use(loginMiddleware(["ADMIN"]));//if session Id does nog Have ADMIN, not authorized.
 
 function initDepartmentEndpoints(): void {
   let departmentDAO: databaseInterface.DepartmentDatabaseInteraction;
