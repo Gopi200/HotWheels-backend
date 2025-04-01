@@ -16,10 +16,10 @@ export class UserSequelizeObject extends Model {
     email!: string;
 
     @Column({ type: DataType.STRING })
-    firstname!: string;
+    firstName!: string;
 
     @Column({ type: DataType.STRING })
-    lastname!: string;
+    lastName!: string;
 
     @ForeignKey(() => UserRoleSequelizeObject)
     @Column({ type: DataType.STRING(45) })

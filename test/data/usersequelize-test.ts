@@ -28,8 +28,8 @@ describe('UserSequilize', () => {
         // Mock the database response
         const userObject: UserObject = {
             email: "test@example.com",
-            firstname: "Test",
-            lastname: "User",
+            firstName: "Test",
+            lastName: "User",
             UserRole_name: "USER",
             Department_name: "software",
             hash: "$2b$10$hashedpassword"

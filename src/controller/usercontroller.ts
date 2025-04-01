@@ -39,4 +39,21 @@ export class UserController {
             res.status(500).json("Internal server error");
         }
     }
+
+    public async accountListData(req: express.Request, res: express.Response): Promise<void> {
+        try {
+            const response = await this.userService.handleAccounts(req.body.id);
+
+            if (response.is_ok()) {
+                res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role }; }));
+            } else {
+                const [errorcode, errormessage] = response.get_err();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch (error) {
+            res.status(500).json("Internal server error");
+        }
+    }
+
+    // public async accountListAmount();
 }

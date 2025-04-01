@@ -56,4 +56,9 @@ export class UserService {
         }
         return new Err(401, "Invalid email/password");
     }
+
+    public async handleAccounts(id: number): Promise<Result<UserData[]>> {
+        const offset: number = id * 50;
+        return await this.mysqlUserObject.getUsers(offset);
+    }
 }

@@ -16,8 +16,8 @@ export interface iStudent {
  */
 export interface UserObject {
     email: string,
-    firstname: string,
-    lastname: string,
+    firstName: string,
+    lastName: string,
     UserRole_name: string,
     Department_name: string,
     hash: string;

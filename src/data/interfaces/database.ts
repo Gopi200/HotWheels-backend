@@ -1,3 +1,4 @@
+import { RowDataPacket } from "mysql2";
 import { Student } from "../../model/student";
 import { UserData } from "../../model/userdata";
 import { Result } from "../../util/result";
@@ -19,5 +20,6 @@ export namespace databaseInterface {
      */
     export interface UserDatabase {
         readUser(email: string): Promise<Result<UserData>>;
+        getUsers(offset: number): Promise<Result<UserData[]>>;
     }
 }
