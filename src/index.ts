@@ -10,7 +10,6 @@ import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
 import { UserController } from './controller/usercontroller';
-import { hashWithArgon } from './util/password';
 import { cookieParser } from './middleware/cookies';
 
 sequelizeSync();

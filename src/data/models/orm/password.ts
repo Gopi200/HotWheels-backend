@@ -1,4 +1,4 @@
-import { Column, CreatedAt, DataType, ForeignKey, IsDate, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { Column, DataType, ForeignKey, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { UserSequelizeObject } from "./user";
 
 /**
@@ -13,8 +13,8 @@ export class PasswordSequelizeObject extends Model {
     @PrimaryKey
     @ForeignKey(() => UserSequelizeObject)
     @Column({ type: DataType.STRING(320) })
-    User_email!: string;
+    declare User_email: string;
 
     @Column({ type: DataType.STRING(200) })
-    hash!: string;
+    declare hash: string;
 }

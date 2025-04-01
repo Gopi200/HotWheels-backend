@@ -1,4 +1,5 @@
-import { Column, CreatedAt, DataType, ForeignKey, IsDate, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { Column, DataType, HasOne, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { UserSequelizeObject } from "./user";
 
 /**
  * ORM userrole table.
@@ -11,5 +12,8 @@ import { Column, CreatedAt, DataType, ForeignKey, IsDate, Model, PrimaryKey, Tab
 export class UserRoleSequelizeObject extends Model {
     @PrimaryKey
     @Column({ type: DataType.STRING(45) })
-    name!: string;
+    declare name: string;
+
+    @HasOne(() => UserSequelizeObject)
+    declare _user: string;
 }

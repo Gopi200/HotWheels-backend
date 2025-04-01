@@ -4,8 +4,8 @@ import * as sinon from "sinon";
 import { UserService } from "../../src/service/userservice";
 import { UserMysql } from "../../src/data/models/usermysql";
 import { UserData } from "../../src/model/userdata";
-import { Ok, Err, Result } from "../../src/util/result";
-import { SessionManager } from "../../src/util/sessionmanager";
+import { Ok, Err } from "../../src/util/result";
+import { ReturnBody, SessionManager } from "../../src/util/sessionmanager";
 import * as passwordUtil from "../../src/util/password";
 
 describe('UserService', () => {
@@ -36,7 +36,8 @@ describe('UserService', () => {
         mysqlUserObject.readUser.resolves(new Ok(userData));
 
         // Mock sessionManager.createSession method
-        sessionManager.createSession.returns(new Ok("12345"));
+        const returnBody: ReturnBody = { sessionId: "12345", expiryTime: 111111 };
+        sessionManager.createSession.returns(new Ok(returnBody));
 
         // Call the handleLogin method
         const result = await userService.handleLogin("test@example.com", "Password123");
