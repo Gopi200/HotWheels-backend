@@ -105,4 +105,22 @@ describe('UserService', () => {
         expect(errorCode).to.equal(401);
         expect(errorMessage).to.equal("Invalid email/password");
     });
+
+    it("Should return an error if the session does not exist", async () => {
+        sessionManager.validateSession.returns(false)
+
+        const result = userService.handleLogout("nonexistentsession")
+
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode] = result.get_err();
+        expect(errorCode).to.equal(401);
+    })
+
+    it("Should return an ok if the session exists", async () => {
+        sessionManager.validateSession.returns(true)
+
+        const result = userService.handleLogout("nonexistentsession")
+
+        expect(result).to.be.instanceOf(Ok);
+    })
 });

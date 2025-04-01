@@ -10,6 +10,7 @@ import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
 import { UserController } from './controller/usercontroller';
+import { cookieParser } from './middleware/cookies';
 
 sequelizeSync();
 
@@ -71,6 +72,15 @@ app.get("/accountlist/:setNumber", (req: express.Request, res: express.Response)
 // app.get("/accountlist/amount", (req: express.Request, res: express.Response) => {
 //     userController.accountListAmount(req, res);
 // });
+/**
+ * Endpoint used for deleting user sessions
+ * @author Robin Walthuis
+ */
+app.use("/session", cookieParser);
+app.delete("/session", (req: express.Request, res: express.Response) => {
+    userController.logout(req, res);
+});
+
 
 app.get("/student/all", (req: express.Request, res: express.Response) => {
     studentController.getStudents(req, res);

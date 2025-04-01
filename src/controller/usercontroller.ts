@@ -58,4 +58,24 @@ export class UserController {
     }
 
     // public async accountListAmount();
+
+
+    /**
+     * Deletes the given session
+     * @author Robin Walthuis
+     * @param req The express request object
+     * @param res The express response object
+     */
+    public async logout(req: Request, res: Response): Promise<void> {
+        try {
+            const response = this.userService.handleLogout(req.cookies.sessionId);
+            if (response.is_ok()) {
+                res.sendStatus(200);
+            } else {
+                res.sendStatus(response.get_err()[0]);
+            }
+        } catch {
+            res.sendStatus(500);
+        }
+    }
 }
