@@ -1,0 +1,44 @@
+import { UserService } from "../service/userservice";
+import { Request, Response } from "express";
+import { RequestBodyLogin } from "../util/jsonobjects";
+
+/**
+ * This is controller class for the user.
+ * @author Finn Tigchelaar
+ * @export
+ * @class UserController
+ */
+export class UserController {
+    /**
+     * Creates an instance of UserController.
+     * @author Finn Tigchelaar
+     * @param {UserService} [userService=new UserService()]
+     * @memberof UserController
+     */
+    public constructor(private userService: UserService = new UserService()) { }
+
+    /**
+     * This will get the request and will sent a response for the login functionality.
+     * @author Finn Tigchelaar
+     * @param {Request} req
+     * @param {Response} res
+     * @return {*}  {Promise<void>}
+     * @memberof UserController
+     */
+    public async login(req: Request, res: Response): Promise<void> {
+        try {
+            const requestBody: RequestBodyLogin = req.body;
+            const response = await this.userService.handleLogin(requestBody._email, requestBody._password);
+
+            if (response.is_ok()) {
+                res.cookie("sessionId", response.unwrap().sessionId, { maxAge: response.unwrap().expiryTime });
+                res.status(200).json({ role: response.unwrap().role });
+            } else {
+                const [errorcode, errormessage] = response.get_err();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch (error) {
+            res.status(500).json("Internal server error");
+        }
+    }
+}

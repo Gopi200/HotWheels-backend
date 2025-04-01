@@ -5,7 +5,7 @@ import {
     generateRandomString,
     hashPassword,
     verifyPassword,
-} from "../src/util/password";
+} from "../../src/util/password";
 import { it } from "mocha";
 
 describe("argon2", () => {

@@ -8,7 +8,7 @@
     "build": "npx tsc --watch",
     "debug": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts",
     "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test \"test/**/*.{ts,tsx}\"",
-    "build:live": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts"
+    "build:live": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +24,7 @@
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
     "chai": "^4.4.1",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.19.2",
@@ -36,11 +37,12 @@
     "supertest": "^7.0.0",
     "ts-sinon": "^2.0.2",
     "typescript": "^5.5.3",
-    "uuid": "^11.1.0",
+    "uuidv4": "^6.2.13",
     "validator": "^13.12.0"
   },
   "devDependencies": {
     "@types/chai": "^4.3.14",
+    "@types/cookie-parser": "^1.4.8",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.13.5",
     "@types/validator": "^13.12.2",

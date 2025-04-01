@@ -1,0 +1,108 @@
+import { expect } from "chai";
+import { it, describe, beforeEach, afterEach } from "mocha";
+import * as sinon from "sinon";
+import { UserService } from "../../src/service/userservice";
+import { UserMysql } from "../../src/data/models/usermysql";
+import { UserData } from "../../src/model/userdata";
+import { Ok, Err } from "../../src/util/result";
+import { ReturnBody, SessionManager } from "../../src/util/sessionmanager";
+import * as passwordUtil from "../../src/util/password";
+
+describe('UserService', () => {
+    let userService: UserService;
+    let mysqlUserObject: sinon.SinonStubbedInstance<UserMysql>;
+    let sessionManager: sinon.SinonStubbedInstance<SessionManager>;
+
+    // Initialize the UserService and mock dependencies before each test
+    beforeEach(() => {
+        mysqlUserObject = sinon.createStubInstance(UserMysql);
+        sessionManager = sinon.createStubInstance(SessionManager);
+        sinon.stub(SessionManager, 'initializer').returns(sessionManager as any);
+        userService = new UserService(mysqlUserObject as any);
+    });
+
+    // Restore the original methods after each test
+    afterEach(() => {
+        sinon.restore();
+    });
+
+    it('Should return a session ID and role on successful login', async () => {
+        // Mock UserData and verifyPasswordWithArgon
+        const userData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER");
+        sinon.stub(userData, 'verify').returns(true);
+        const verifyPasswordStub = sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(true);
+
+        // Mock mysqlUserObject.readUser method
+        mysqlUserObject.readUser.resolves(new Ok(userData));
+
+        // Mock sessionManager.createSession method
+        const returnBody: ReturnBody = { sessionId: "12345", expiryTime: 111111 };
+        sessionManager.createSession.returns(new Ok(returnBody));
+
+        // Call the handleLogin method
+        const result = await userService.handleLogin("test@example.com", "Password123");
+
+        // Check if the result is an Ok object with the correct data
+        expect(result).to.be.instanceOf(Ok);
+        const data = result.unwrap();
+        expect(data.sessionId).to.equal("12345");
+        expect(data.role).to.equal("USER");
+
+        // Restore the stub
+        verifyPasswordStub.restore();
+    });
+
+    it('Should return an error if password verification fails', async () => {
+        // Mock UserData and verifyPasswordWithArgon
+        const userData = new UserData("test@example.com", "WrongPassword");
+        sinon.stub(userData, 'verify').returns(true);
+        const verifyPasswordStub = sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(false);
+
+        // Mock mysqlUserObject.readUser method
+        mysqlUserObject.readUser.resolves(new Ok(userData));
+
+        // Call the handleLogin method
+        const result = await userService.handleLogin("test@example.com", "WrongPassword");
+
+        // Check if the result is an Err object with the correct error message
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode, errorMessage] = result.get_err();
+        expect(errorCode).to.equal(401);
+        expect(errorMessage).to.equal("Invalid email/password");
+
+        // Restore the stub
+        verifyPasswordStub.restore();
+    });
+
+    it('Should return an error if user is not found', async () => {
+        // Mock mysqlUserObject.readUser method to return an error
+        mysqlUserObject.readUser.resolves(new Err(401, "Invalid email/password"));
+
+        // Call the handleLogin method
+        const result = await userService.handleLogin("nonexistent@example.com", "Password123");
+
+        // Check if the result is an Err object with the correct error message
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode, errorMessage] = result.get_err();
+        expect(errorCode).to.equal(401);
+        expect(errorMessage).to.equal("Invalid email/password");
+    });
+
+    it('Should return an error if UserData verification fails', async () => {
+        // Mock UserData
+        const userData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER");
+        sinon.stub(userData, 'verify').returns(false);
+
+        // Mock mysqlUserObject.readUser method
+        mysqlUserObject.readUser.resolves(new Ok(userData));
+
+        // Call the handleLogin method
+        const result = await userService.handleLogin("test@example.com", "Password123");
+
+        // Check if the result is an Err object with the correct error message
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode, errorMessage] = result.get_err();
+        expect(errorCode).to.equal(401);
+        expect(errorMessage).to.equal("Invalid email/password");
+    });
+});
