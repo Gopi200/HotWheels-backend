@@ -3,12 +3,8 @@ import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
 import { UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
-<<<<<<< HEAD
-import { RowDataPacket } from "mysql2";
-=======
 import { UserDatabase } from "../interfaces/userdatabase";
 import { col } from "sequelize";
->>>>>>> origin/main
 
 /**
  * The sequelize class for users.

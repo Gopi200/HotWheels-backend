@@ -62,6 +62,6 @@ export class UserService {
 
     public async handleAccounts(id: number): Promise<Result<UserData[]>> {
         const offset: number = id * 50;
-        return await this.mysqlUserObject.getUsers(offset);
+        return await this.databaseUserObject.getUsers(offset);
     }
 }

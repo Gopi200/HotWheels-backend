@@ -42,7 +42,7 @@ export class UserController {
         }
     }
 
-    public async accountListData(req: express.Request, res: express.Response): Promise<void> {
+    public async accountListData(req: Request, res: Response): Promise<void> {
         try {
             const response = await this.userService.handleAccounts(req.body.id);
 

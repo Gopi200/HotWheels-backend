@@ -9,4 +9,5 @@ import { Result } from "../../util/result";
  */
 export interface UserDatabase {
     readUser(email: string): Promise<Result<UserData>>;
+    getUsers(offset: number): Promise<Result<UserData[]>>;
 }
