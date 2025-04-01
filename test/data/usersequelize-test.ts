@@ -4,7 +4,6 @@ import * as sinon from "sinon";
 import { UserSequilize } from "../../src/data/models/user.sequelize";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
-import { SingletonUser } from "../../src/util/singletonuser";
 import { Ok, Err, Result } from "../../src/util/result";
 import { UserObject } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
@@ -35,18 +34,9 @@ describe('UserSequilize', () => {
             hash: "$2b$10$hashedpassword"
         };
         const userSequelizeInstance = {
-            get: sinon.stub().returns({
-                ...userObject,
-                PasswordSequelizeObject: { hash: userObject.hash }
-            })
+            get: sinon.stub().returns(userObject)
         };
         findOneStub.resolves(userSequelizeInstance as any);
-
-        // Mock the SingletonUser.createUser method
-        const createUserStub = sinon.stub().returns(new UserData(userObject.email, userObject.hash, userObject.UserRole_name));
-        sinon.stub(SingletonUser, 'initializer').returns({
-            createUser: createUserStub
-        } as any);
 
         // Call the readUser method
         const result = await userSequilize.readUser("test@example.com");

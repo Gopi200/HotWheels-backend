@@ -1,10 +1,11 @@
 import { UserData } from "../model/userdata";
 import * as passwordUtil from "../util/password";
-import { Ok, Err, Result } from "../util/result";
+import { Err, Ok, Result } from "../util/result";
 import { SessionManager } from "../util/sessionmanager";
-import { databaseInterface } from "../data/interfaces/database";
 import { UserMysql } from "../data/models/usermysql";
 import { UserSequilize } from "../data/models/user.sequelize";
+import { ResponseBodyLogin } from "../util/jsonobjects";
+import { UserDatabase } from "../data/interfaces/userdatabase";
 
 
 /**
@@ -15,19 +16,19 @@ import { UserSequilize } from "../data/models/user.sequelize";
  */
 export class UserService {
 
-    private mysqlUserObject: databaseInterface.UserDatabase;
+    private databaseUserObject: UserDatabase;
 
     /**
      * Creates an instance of UserService.
      * @author Finn Tigchelaar
-     * @param {UserMysql} [mysqlUserObject=new UserMysql()]
+     * @param {UserMysql} [databaseUserObject=new UserMysql()]
      * @memberof UserService
      */
-    public constructor(mysqlUserObject?: databaseInterface.UserDatabase) {
-        if (mysqlUserObject) {
-            this.mysqlUserObject = mysqlUserObject;
+    public constructor(databaseUserObject?: UserDatabase) {
+        if (databaseUserObject) {
+            this.databaseUserObject = databaseUserObject;
         } else {
-            this.mysqlUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequilize() : new UserMysql();
+            this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequilize() : new UserMysql();
         }
     }
 
@@ -39,15 +40,17 @@ export class UserService {
      * @return {*}  {Promise<Result<{ sessionId: Result<string>; role: string; }>>}
      * @memberof UserService
      */
-    public async handleLogin(email: string, password: string): Promise<Result<{ sessionId: string; role: string; }>> {
+    public async handleLogin(email: string, password: string): Promise<Result<ResponseBodyLogin>> {
         const loginData: UserData = new UserData(email, password);
         const sessions = SessionManager.initializer();
 
         if (loginData.verify()) {
-            const result: Result<UserData> = await this.mysqlUserObject.readUser(email);
+            const result: Result<UserData> = await this.databaseUserObject.readUser(email);
             if (result.is_ok()) {
                 if (await passwordUtil.verifyPasswordWithArgon(result.unwrap().password, password)) {
-                    return new Ok({ sessionId: sessions.createSession(result.unwrap().email, result.unwrap().role).unwrap(), role: result.unwrap().role });
+                    const session = sessions.createSession(result.unwrap().email, result.unwrap().role).unwrap();
+                    const response: ResponseBodyLogin = { sessionId: session.sessionId, expiryTime: session.expiryTime, role: result.unwrap().role };
+                    return new Ok(response);
                 } else {
                     return new Err(401, "Invalid email/password");
                 }

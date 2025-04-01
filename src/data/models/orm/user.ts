@@ -1,6 +1,7 @@
-import { Column, CreatedAt, DataType, ForeignKey, IsDate, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { Column, DataType, ForeignKey, HasOne, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { DepartmentSequelizeObject } from "./department";
 import { UserRoleSequelizeObject } from "./userrole";
+import { PasswordSequelizeObject } from "./password";
 
 /**
  * ORM user table.
@@ -13,19 +14,22 @@ import { UserRoleSequelizeObject } from "./userrole";
 export class UserSequelizeObject extends Model {
     @PrimaryKey
     @Column({ type: DataType.STRING(320) })
-    email!: string;
+    declare email: string;
 
     @Column({ type: DataType.STRING })
-    firstname!: string;
+    declare firstname: string;
 
     @Column({ type: DataType.STRING })
-    lastname!: string;
+    declare lastname: string;
 
     @ForeignKey(() => UserRoleSequelizeObject)
     @Column({ type: DataType.STRING(45) })
-    UserRole_name!: string;
+    declare UserRole_name: string;
 
     @ForeignKey(() => DepartmentSequelizeObject)
     @Column({ type: DataType.STRING(45) })
-    Department_name!: string;
+    declare Department_name: string;
+
+    @HasOne(() => PasswordSequelizeObject)
+    declare _password: string;
 }

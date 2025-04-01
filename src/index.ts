@@ -10,14 +10,10 @@ import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
 import { UserController } from './controller/usercontroller';
-import cookieParser from 'cookie-parser';
-import { hashWithArgon } from './util/password';
 
 sequelizeSync();
 
 export const app = express();
-
-app.use(cookieParser());
 
 app.use(function (req: express.Request, res: express.Response, next: express.NextFunction) {
     res.setHeader('Access-Control-Allow-Origin', 'http://localhost:4200');
