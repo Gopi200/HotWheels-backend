@@ -59,4 +59,19 @@ export class UserService {
         }
         return new Err(401, "Invalid email/password");
     }
+
+    /**
+     * Deletes a session from the session manager
+     * @param sessionId The id of the session to be deleted
+     * @returns Whether a session exists
+     */
+    public handleLogout(sessionId: string): Result {
+        const sessionManager = SessionManager.initializer()
+        if (sessionManager.validateSession(sessionId)) {
+            SessionManager.initializer().deleteSession(sessionId)
+            return new Ok()
+        } else {
+            return new Err(401)
+        }
+    }
 }
