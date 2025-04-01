@@ -12,6 +12,7 @@ import { mysqlData } from './data/models/student';
 import adminRouter from "./routes/adminroutes";
 import { checkLoginStatus } from "./middleware/auth";
 import { UserController } from './controller/usercontroller';
+import { cookieParser } from './middleware/cookies';
 
 sequelizeSync();
 
@@ -70,6 +71,15 @@ const userController: UserController = new UserController();
 app.post("/login", (req: express.Request, res: express.Response) => {
     userController.login(req, res);
 });
+
+/**
+ * Endpoint used for deleting user sessions
+ * @author Robin Walthuis
+ */
+app.use("/session", cookieParser)
+app.delete("/session", (req: express.Request, res: express.Response) => {
+    userController.logout(req, res)
+})
 
 
 app.get("/student/all", (req: express.Request, res: express.Response) => {
