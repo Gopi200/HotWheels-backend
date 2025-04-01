@@ -1,8 +1,4 @@
 **/.DS_Store
 config.env
-<<<<<<< HEAD
-node_modules
-=======
 node_modules/
 build/
->>>>>>> a411fa1ceffb92dc7fea7ad9bafaba7cdbfc2922

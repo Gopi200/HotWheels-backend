@@ -2,8 +2,8 @@ import { expect } from "chai";
 import sinon, { SinonStubbedInstance } from "sinon";
 import { DepartmentListService } from "../../src/service/departmentlistservice";
 import { databaseInterface } from "../../src/data/interfaces/database";
-import { Ok } from "../util/result";
-import { Department } from "../model/departments";
+import { Ok } from "../../src/util/result";
+import { Department } from "../../src/model/departments";
 
 
 describe("DepartmentListService", () => {
@@ -35,7 +35,7 @@ describe("DepartmentListService", () => {
 
         const result = await service.getDepartments();
 
-        expect(result).to.deep.equal(mockDepartments);
+        expect(result).to.deep.equal(new Ok(mockDepartments));
         expect(mockDatabase.getDepartments.calledOnce).to.be.true;
     });
 
@@ -44,7 +44,7 @@ describe("DepartmentListService", () => {
 
         const result = await service.getDepartments();
 
-        expect(result).to.deep.equal([]);
+        expect(result).to.deep.equal(new Ok([]));
         expect(mockDatabase.getDepartments.calledOnce).to.be.true;
     });
 
