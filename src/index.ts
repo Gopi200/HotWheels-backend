@@ -9,18 +9,18 @@ import { databaseInterface } from './data/interfaces/database';
 import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
+import { UserController } from './controller/usercontroller';
 
 sequelizeSync();
-
 
 export const app = express();
 
 app.use(function (req: express.Request, res: express.Response, next: express.NextFunction) {
-  res.setHeader('Access-Control-Allow-Origin', 'http://localhost:4200');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-  res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
-  res.setHeader('Access-Control-Allow-Credentials', "true");
-  next();
+    res.setHeader('Access-Control-Allow-Origin', 'http://localhost:4200');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+    res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
+    res.setHeader('Access-Control-Allow-Credentials', "true");
+    next();
 });
 
 // parse requests of content-type - application/json
@@ -31,63 +31,70 @@ app.use(express.urlencoded({ extended: true }));
 
 // simple route
 app.get("/", (req: express.Request, res: express.Response) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
+    res.status(200).json(
+        { "Reply": "Hello world!" }
+    );
 });
 
 let studentController: StudentClassController;
 
 function initStudentEndpoints(): void {
-  let studentDAO: databaseInterface.StudentDatabaseInteraction;
-  if (process.env.DATABASE_TYPE === "sequilize") {
-    studentDAO = new mySequelize.StudentSequilize();
-  }
-  else {
-    studentDAO = new mysqlData.StudentDAO();
-  }
-  const studentService: StudentService = new StudentService(studentDAO);
+    let studentDAO: databaseInterface.StudentDatabaseInteraction;
+    if (process.env.DATABASE_TYPE === "sequilize") {
+        studentDAO = new mySequelize.StudentSequilize();
+    }
+    else {
+        studentDAO = new mysqlData.StudentDAO();
+    }
+    const studentService: StudentService = new StudentService(studentDAO);
 
-  initStudentController(studentService);
+    initStudentController(studentService);
 }
 
 export async function initStudentController(studentService: StudentService) {
-  studentController = new StudentClassController(studentService);
-  await studentService.initStudentArray();
+    studentController = new StudentClassController(studentService);
+    await studentService.initStudentArray();
 }
 
 initStudentEndpoints();
 
+const userController: UserController = new UserController();
+
+app.post("/login", (req: express.Request, res: express.Response) => {
+    userController.login(req, res);
+});
+
+
 app.get("/student/all", (req: express.Request, res: express.Response) => {
-  studentController.getStudents(req, res);
+    studentController.getStudents(req, res);
 });
 
 app.get("/student/:id", (req: express.Request, res: express.Response) => {
-  studentController.getStudent(req, res);
+    studentController.getStudent(req, res);
 });
 
 app.post("/student", (req: express.Request, res: express.Response) => {
-  studentController.addStudent(req, res);
+    studentController.addStudent(req, res);
 });
 
 app.patch("/student", (req: express.Request, res: express.Response) => {
-  studentController.resetStudents(req, res);
+    studentController.resetStudents(req, res);
 });
 
 function sequelizeSync(): void {
-  config.config({ path: './config.env' });
-  let force: boolean | undefined = RelationalDatabase.convertToBoolean(process.env.FORCE);
-  if (force === undefined) {
-    force = false;
-  }
-  ORMDatabase.getSequilize()?.sync({ force: force })
-    .then((result) => {
-      console.log('Connected to the database');
-      console.log(result.models);
-    })
-    .catch((error: Error) => {
-      console.error('Unable to connect to the database:', error);
-    });
+    config.config({ path: './config.env' });
+    let force: boolean | undefined = RelationalDatabase.convertToBoolean(process.env.FORCE);
+    if (force === undefined) {
+        force = false;
+    }
+    ORMDatabase.getSequilize()?.sync({ force: force })
+        .then((result) => {
+            console.log('Connected to the database');
+            console.log(result.models);
+        })
+        .catch((error: Error) => {
+            console.error('Unable to connect to the database:', error);
+        });
 }
 
 config.config({ path: './config.env' });
@@ -95,6 +102,6 @@ config.config({ path: './config.env' });
 // set port, listen for requests
 const PORT = process.env.PORT || 3002;
 export let server =
-  app.listen(PORT, () => {
-    console.log(`Server is running on localhost:${PORT}`);
-  });
+    app.listen(PORT, () => {
+        console.log(`Server is running on localhost:${PORT}`);
+    });
