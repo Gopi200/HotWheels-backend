@@ -2,6 +2,10 @@ import config from "dotenv";
 import { Sequelize } from "sequelize-typescript";
 import { StudentSequelizeObject } from "./models/orm/student";
 import { ResultSequelizeObject } from "./models/orm/result";
+import { UserRoleSequelizeObject } from "./models/orm/userrole";
+import { UserSequelizeObject } from "./models/orm/user";
+import { DepartmentSequelizeObject } from "./models/orm/department";
+import { PasswordSequelizeObject } from "./models/orm/password";
 
 export class ORMDatabase {
 
@@ -28,7 +32,7 @@ export class ORMDatabase {
                 dialect: 'mysql',
                 username: process.env.USER_RELATIONAL_DB,
                 password: process.env.PASSWORD_RELATIONAL_DB,
-                models: [StudentSequelizeObject, ResultSequelizeObject],
+                models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject],
                 logging: false
             });
 

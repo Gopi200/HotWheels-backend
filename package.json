@@ -6,8 +6,8 @@
   "scripts": {
     "start": "npm run build:live",
     "build": "npx tsc --watch",
-    "debug": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts",
-    "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test 'test/**/*.{ts,tsx}'",
+    "debug": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts",
+    "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test \"test/**/*.{ts,tsx}\"",
     "build:live": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts"
   },
   "keywords": [],
@@ -36,6 +36,7 @@
     "supertest": "^7.0.0",
     "ts-sinon": "^2.0.2",
     "typescript": "^5.5.3",
+    "uuidv4": "^6.2.13",
     "validator": "^13.12.0"
   },
   "devDependencies": {
