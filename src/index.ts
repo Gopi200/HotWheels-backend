@@ -9,12 +9,15 @@ import { databaseInterface } from './data/interfaces/database';
 import { ORMDatabase } from './data/ormdatabase';
 import { RelationalDatabase } from './data/relationaldatabase';
 import { mysqlData } from './data/models/student';
+import adminRouter from "./routes/adminroutes";
+import { checkLoginStatus } from "./middleware/auth";
 import { UserController } from './controller/usercontroller';
 import { cookieParser } from './middleware/cookies';
 
 sequelizeSync();
 
 export const app = express();
+
 
 app.use(function (req: express.Request, res: express.Response, next: express.NextFunction) {
     res.setHeader('Access-Control-Allow-Origin', 'http://localhost:4200');
@@ -30,6 +33,9 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
+//Uses de Admin Routes.
+app.use('/admin', adminRouter)
+
 // simple route
 app.get("/", (req: express.Request, res: express.Response) => {
     res.status(200).json(
@@ -38,6 +44,7 @@ app.get("/", (req: express.Request, res: express.Response) => {
 });
 
 let studentController: StudentClassController;
+
 
 function initStudentEndpoints(): void {
     let studentDAO: databaseInterface.StudentDatabaseInteraction;
@@ -90,6 +97,7 @@ app.post("/student", (req: express.Request, res: express.Response) => {
 app.patch("/student", (req: express.Request, res: express.Response) => {
     studentController.resetStudents(req, res);
 });
+
 
 function sequelizeSync(): void {
     config.config({ path: './config.env' });

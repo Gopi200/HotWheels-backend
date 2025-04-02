@@ -1,5 +1,6 @@
 import { Student } from "../../model/student";
 
+
 export namespace databaseInterface {
 
     export interface StudentDatabaseInteraction {
@@ -8,4 +9,6 @@ export namespace databaseInterface {
         getStudentById(id: string): Promise<Student | null>;
         getStudents(): Promise<Student[] | null>;
     }
+
+    
 }
