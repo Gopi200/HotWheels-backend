@@ -31,7 +31,7 @@ export class UserController {
             const response = await this.userService.handleLogin(requestBody._email, requestBody._password);
 
             if (response.is_ok()) {
-                res.cookie("sessionId", response.unwrap().sessionId, { maxAge: response.unwrap().expiryTime });
+                res.cookie("sessionId", response.unwrap().sessionId, { expires: new Date(response.unwrap().expiryTime) });
                 res.status(200).json({ role: response.unwrap().role });
             } else {
                 const [errorcode, errormessage] = response.get_err();
