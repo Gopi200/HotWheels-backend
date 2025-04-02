@@ -1,6 +1,5 @@
 import { Student } from "../../model/student";
-import { Department } from "../../model/departments";
-import { Result } from "../../util/result";
+
 
 export namespace databaseInterface {
 
@@ -11,7 +10,5 @@ export namespace databaseInterface {
         getStudents(): Promise<Student[] | null>;
     }
 
-    export interface DepartmentDatabaseInteraction {
-        getDepartments(): Promise<Result<Department[]>>;
-    }
+    
 }

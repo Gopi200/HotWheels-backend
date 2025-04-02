@@ -4,16 +4,17 @@ import { DepartmentListService } from "../../src/service/departmentlistservice";
 import { databaseInterface } from "../../src/data/interfaces/database";
 import { Ok } from "../../src/util/result";
 import { Department } from "../../src/model/departments";
+import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 
 
 describe("DepartmentListService", () => {
-    let mockDatabase: SinonStubbedInstance<databaseInterface.DepartmentDatabaseInteraction>;
+    let mockDatabase: SinonStubbedInstance<DepartmentDatabaseInteraction>;
     let service: DepartmentListService;
 
     beforeEach(() => {
         mockDatabase = {
             getDepartments: sinon.stub()
-        } as SinonStubbedInstance<databaseInterface.DepartmentDatabaseInteraction>;
+        } as SinonStubbedInstance<DepartmentDatabaseInteraction>;
         service = new DepartmentListService(mockDatabase);
     });
 
@@ -27,9 +28,9 @@ describe("DepartmentListService", () => {
 
     it("should return a list of departments when getDepartments is called", async () => {
         const mockDepartments = [
-            new Department({ name: "HR" })
+            new Department("HR" )
             ,
-            new Department({ name: "IT" })
+            new Department("IT")
         ];
         mockDatabase.getDepartments.resolves(new Ok(mockDepartments));
 

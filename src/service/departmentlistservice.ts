@@ -1,16 +1,24 @@
 /**
  * @author Noah
  */
-import { databaseInterface } from "../data/interfaces/database";
+import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 import { Department } from "../model/departments";
 import { Result } from "../util/result";
+import { MysqlDepartmentObject } from "../data/models/department"
 
 export class DepartmentListService {
-    public constructor(private mysqlDepartmentObject: databaseInterface.DepartmentDatabaseInteraction) {
+    private mysqlDepartmentObject: DepartmentDatabaseInteraction
 
+    public constructor(mysqlDepartmentObject?: DepartmentDatabaseInteraction) {
+        if (mysqlDepartmentObject == undefined) {
+            this.mysqlDepartmentObject = new MysqlDepartmentObject()
+        } else {
+            this.mysqlDepartmentObject = mysqlDepartmentObject
+        }
+        
     }
 
     public async getDepartments(): Promise<Result<Department[]>> {
-        return await this.mysqlDepartmentObject.getDepartments();
+        return this.mysqlDepartmentObject.getDepartments();
     }
 }

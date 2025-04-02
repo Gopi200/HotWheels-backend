@@ -34,7 +34,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //Uses de Admin Routes.
-app.use('/admin-dashboard', adminRouter)
+app.use('/admin', adminRouter)
 
 // simple route
 app.get("/", (req: express.Request, res: express.Response) => {
@@ -98,7 +98,6 @@ app.patch("/student", (req: express.Request, res: express.Response) => {
     studentController.resetStudents(req, res);
 });
 
-// app.use(checkLoginStatus);
 
 function sequelizeSync(): void {
     config.config({ path: './config.env' });
