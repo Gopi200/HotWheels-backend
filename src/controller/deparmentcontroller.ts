@@ -13,7 +13,6 @@ export class DepartmentListClassController {
         const [errorcode, errormessage] = response.get_err();
         res.status(errorcode).json(errormessage);
       }
-      
     } catch (error) {
       res.status(500).json("Internal server error");
     }
