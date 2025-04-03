@@ -1,7 +1,7 @@
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
-import { UserObject } from "../../util/jsonobjects";
+import { UserCount, UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { col } from "sequelize";
@@ -55,18 +55,22 @@ export class UserSequilize implements UserDatabase {
             const userSequelize = await UserSequelizeObject.findAll({
                 include: [{
                     model: PasswordSequelizeObject,
-                    attributes: ['hash']
+                    attributes: [],
+                    as: '_password'
                 }],
                 order: [
                     ['lastName', 'ASC'],
                     ['firstName', 'ASC']
                 ],
+                attributes: {
+                    include: [[col("_password.hash"), "hash"]]
+                },
                 limit: 50,
                 offset: offset,
             });
 
             if (userSequelize) {
-                const user: UserObject[] = this.getHashOutArrayObj(userSequelize);
+                const user: UserObject[] = userSequelize.map(user => user.get());
                 return new Ok((user).map((user) => { return new UserData(user.email, user.hash, user.UserRole_name, user.firstName, user.lastName, user.Department_name); }));
             }
             return new Err(401, "Invalid email/password");
@@ -75,12 +79,11 @@ export class UserSequilize implements UserDatabase {
         }
     }
 
-    private getHashOutArrayObj(userSequelize: UserSequelizeObject[]): UserObject[] {
-        return userSequelize.map(userSequelize => {
-            const user = userSequelize.get({ plain: true });
-            user["hash"] = user["PasswordSequelizeObject"]["hash"];
-            delete user["PasswordSequelizeObject"];
-            return user as UserObject;
+    public async getUsersAmount(): Promise<Result<UserCount>> {
+        const count = await UserSequelizeObject.count({
+            col: 'email'
         });
+        const userCount: UserCount = { count };
+        return new Ok(userCount);
     }
 }

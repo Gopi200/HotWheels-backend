@@ -45,3 +45,13 @@ export interface UserObject {
     Department_name: string,
     hash: string;
 }
+
+/**
+ * Is the interface for the total users count from the database.
+ * @author Finn Tigchelaar
+ * @export
+ * @interface UserCount
+ */
+export interface UserCount {
+    count: number;
+}

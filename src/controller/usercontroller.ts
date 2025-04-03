@@ -1,6 +1,7 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
 import { RequestBodyLogin } from "../util/jsonobjects";
+import { cookieParser } from "../middleware/cookies";
 
 /**
  * This is controller class for the user.
@@ -44,7 +45,8 @@ export class UserController {
 
     public async accountListData(req: Request, res: Response): Promise<void> {
         try {
-            const response = await this.userService.handleAccounts(req.body.id);
+            const setNumber = +req.params.setNumber;
+            const response = await this.userService.handleAccounts(setNumber);
 
             if (response.is_ok()) {
                 res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role }; }));
@@ -53,12 +55,25 @@ export class UserController {
                 res.status(errorcode).json(errormessage);
             }
         } catch (error) {
+            console.error(error);
             res.status(500).json("Internal server error");
         }
     }
 
-    // public async accountListAmount();
+    public async accountListAmount(req: Request, res: Response): Promise<void> {
+        try {
+            const response = await this.userService.handleAccountAmount();
 
+            if (response.is_ok()) {
+                res.status(200).json(response.unwrap());
+            } else {
+                const [errorcode, errormessage] = response.get_err();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch (error) {
+            res.status(500).json("Internal server error");
+        }
+    }
 
     /**
      * Deletes the given session

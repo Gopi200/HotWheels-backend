@@ -65,13 +65,14 @@ app.post("/login", (req: express.Request, res: express.Response) => {
     userController.login(req, res);
 });
 
+app.get("/accountlist/amount", (req: express.Request, res: express.Response) => {
+    userController.accountListAmount(req, res);
+});
+
 app.get("/accountlist/:setNumber", (req: express.Request, res: express.Response) => {
     userController.accountListData(req, res);
 });
 
-// app.get("/accountlist/amount", (req: express.Request, res: express.Response) => {
-//     userController.accountListAmount(req, res);
-// });
 /**
  * Endpoint used for deleting user sessions
  * @author Robin Walthuis

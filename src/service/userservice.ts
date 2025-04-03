@@ -4,7 +4,7 @@ import { Err, Ok, Result } from "../util/result";
 import { SessionManager } from "../util/sessionmanager";
 import { UserMysql } from "../data/models/usermysql";
 import { UserSequilize } from "../data/models/user.sequelize";
-import { ResponseBodyLogin } from "../util/jsonobjects";
+import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 
 
@@ -62,9 +62,13 @@ export class UserService {
 
     public async handleAccounts(id: number): Promise<Result<UserData[]>> {
         const offset: number = id * 50;
-        return await this.databaseUserObject.getUsers(offset);
-
+        return this.databaseUserObject.getUsers(offset);
     }
+
+    public async handleAccountAmount(): Promise<Result<UserCount>> {
+        return this.databaseUserObject.getUsersAmount();
+    }
+
     /**
      * Deletes a session from the session manager
      * @param sessionId The id of the session to be deleted
