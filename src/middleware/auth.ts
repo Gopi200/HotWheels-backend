@@ -29,13 +29,16 @@ export function checkLoginStatus(req: express.Request, res: express.Response, ne
 		return;
 	}
 
-	const sessionValue: Session = SessionManager.initializer().getInfoBySession(sessionId);
+	const sessionManager: SessionManager = SessionManager.initializer();
+	const isValid: boolean = sessionManager.validateSession(sessionId);
 
-	if (!sessionValue) {
+	if (!isValid) {
 		//checks if there is an session in memory in the backend and checks if the role is correct
 		res.status(401).json("Not authorized");
 		return;
 	}
+
+	const sessionValue: Session = sessionManager.getInfoBySession(sessionId);
 
 	if (!roles.includes(sessionValue.role)) {
 		res.sendStatus(403).json("Forbidden");
