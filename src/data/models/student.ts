@@ -78,6 +78,7 @@ export namespace mysqlData {
                         ("SELECT * FROM `student`");
                     returnValueArray = StudentSingleton.initializer().createStudents(results as StudentData[]);
                 }
+                
             } catch (error) {
 
             }

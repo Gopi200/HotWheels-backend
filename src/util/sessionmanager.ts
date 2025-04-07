@@ -6,7 +6,7 @@ import { Err, Ok, Result } from './result';
  * @author Finn Tigchelaar
  * @interface Session
  */
-interface Session {
+export interface Session {
     email: string;
     role: string;
     expiryTime: number;
