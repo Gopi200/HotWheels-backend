@@ -9,41 +9,37 @@ import { col } from "sequelize";
 /**
  * The sequelize class for users.
  * @author Finn Tigchelaar
- * @export
- * @class UserSequilize
- * @implements {UserDatabase}
  */
 export class UserSequilize implements UserDatabase {
+	public constructor() {}
 
-    constructor() { }
+	/**
+	 * Function to get the data of a user.
+	 * @param email The email of the user being requested from the database
+	 * @returns A result containing user data
+	 * @author Finn Tigchelaar
+	 */
+	public async getUserByEmail(email: string): Promise<Result<UserData>> {
+		const userSequelize: UserSequelizeObject | null = await UserSequelizeObject.findOne({
+			include: [
+				{
+					model: PasswordSequelizeObject,
+					attributes: [],
+					as: "Password"
+				}
+			],
+			where: {
+				email: email
+			},
+			attributes: [[col("Password.hash"), "hash"], "email", "firstName", "lastName", ["UserRole_name", "role"], ["Department_name", "department"]]
+		});
 
-    /**
-     * Function to get the data of a user.
-     * @author Finn Tigchelaar
-     * @param {string} email
-     * @return {*}  {Promise<Result<UserData>>}
-     * @memberof UserSequilize
-     */
-    public async readUser(email: string): Promise<Result<UserData>> {
-        const userSequelize = await UserSequelizeObject.findOne({
-            include: [{
-                model: PasswordSequelizeObject,
-                attributes: [],
-                as: '_password'
-            }],
-            where: {
-                email: email
-            },
-            attributes: {
-                include: [[col("_password.hash"), "hash"]]
-            }
-        });
+		if (userSequelize) {
+			const user: UserObject = userSequelize.get();
+			const result: UserData = new UserData(user.email, user.hash, user.role);
+			return new Ok(result);
+		}
 
-        if (userSequelize) {
-            const user: UserObject = userSequelize.get();
-            const result: UserData = new UserData(user.email, user.hash, user.UserRole_name);
-            return new Ok(result);
-        }
-        return new Err(401, "Invalid email/password");
-    }
+		return new Err(401, "Invalid email/password");
+	}
 }
