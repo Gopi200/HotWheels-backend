@@ -28,7 +28,39 @@ export class UserController {
                 const [errorcode, errormessage] = response.getErr();
                 res.status(errorcode).json(errormessage);
             }
-        } catch {
+        } catch (error) {
+            res.status(500).json("Internal server error");
+        }
+    }
+
+    public async accountListData(req: Request, res: Response): Promise<void> {
+        try {
+            const setNumber = +req.params.setNumber;
+            const response = await this.userService.handleAccounts(setNumber);
+
+            if (response.isOk()) {
+                res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role }; }));
+            } else {
+                const [errorcode, errormessage] = response.getErr();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch (error) {
+            console.error(error);
+            res.status(500).json("Internal server error");
+        }
+    }
+
+    public async accountListAmount(req: Request, res: Response): Promise<void> {
+        try {
+            const response = await this.userService.handleAccountAmount();
+
+            if (response.isOk()) {
+                res.status(200).json(response.unwrap());
+            } else {
+                const [errorcode, errormessage] = response.getErr();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch (error) {
             res.status(500).json("Internal server error");
         }
     }

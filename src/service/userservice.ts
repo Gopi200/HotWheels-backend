@@ -46,11 +46,10 @@ export class UserService {
                     const session: ReturnBody = sessions.createSession(result.unwrap().email, result.unwrap().role).unwrap();
                     const response: ResponseBodyLogin = { sessionId: session.sessionId, expiryTime: session.expiryTime, role: result.unwrap().role };
                     return new Ok(response);
-                } else {
-                    return new Err(401, "Invalid email/password");
                 }
             }
         }
+        return new Err(401, "Invalid email/password");
     }
 
     public async handleAccounts(id: number): Promise<Result<UserData[]>> {
