@@ -1,5 +1,3 @@
-//TODO babel installeren???
-
 import express from "express";
 import config from "dotenv";
 import { SequelizeDatabase } from "./data/ormdatabase";
@@ -40,8 +38,7 @@ app.post("/login", (req: express.Request, res: express.Response) => {
  * Endpoint used for deleting user sessions
  * @author Robin Walthuis
  */
-app.use("/session", cookieParser);
-app.delete("/session", (req: express.Request, res: express.Response) => {
+app.delete("/session", cookieParser, (req: express.Request, res: express.Response) => {
 	userController.logout(req, res);
 });
 
