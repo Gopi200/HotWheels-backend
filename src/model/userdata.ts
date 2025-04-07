@@ -3,8 +3,6 @@ import { isEmail } from "validator";
 /**
  * Is the class to make an userobject.
  * @author Finn Tigchelaar
- * @export
- * @class UserData
  */
 export class UserData {
     private _email: string;
@@ -83,10 +81,8 @@ export class UserData {
 
     /**
      * Verifies the email using the isEmail function.
+     * @returns Whether the email is valid
      * @author Finn Tigchelaar
-     * @private
-     * @return {*}  {boolean}
-     * @memberof UserData
      */
     private emailVerifier(): boolean {
         if (this.email !== null) {
@@ -97,10 +93,8 @@ export class UserData {
 
     /**
      * Verifies the password of a user.
+     * @returns Whether the password is valid
      * @author Finn Tigchelaar
-     * @private
-     * @return {*}  {boolean}
-     * @memberof UserData
      */
     private passwordVerifier(): boolean {
         const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
@@ -109,9 +103,8 @@ export class UserData {
 
     /**
      * Calls the emailverifier and passwordverifier function to verify the data in the object.
+     * @returns Whether both the email and password are valid
      * @author Finn Tigchelaar
-     * @return {*}  {boolean}
-     * @memberof UserData
      */
     public verify(): boolean {
         return this.emailVerifier() && this.passwordVerifier();

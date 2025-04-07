@@ -1,18 +1,6 @@
-export interface StudentData {
-    idstudent: number;
-    name: string;
-}
-
-export interface iStudent {
-    name: string,
-    studentNumber: number;
-};
-
 /**
  * Interface for response to controller.
  * @author Finn Tigchelaar
- * @export
- * @interface ResponseBodyLogin
  */
 export interface ResponseBodyLogin {
     sessionId: string;
@@ -23,19 +11,15 @@ export interface ResponseBodyLogin {
 /**
  * Interface for request from the frontend.
  * @author Finn Tigchelaar
- * @export
- * @interface RequestBodyLogin
  */
 export interface RequestBodyLogin {
-    _email: string;
-    _password: string;
+    email: string;
+    password: string;
 }
 
 /**
  * Is the interface for the data that comes out of the database.
  * @author Finn Tigchelaar
- * @export
- * @interface UserObject
  */
 export interface UserObject {
     email: string,

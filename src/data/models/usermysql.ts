@@ -4,53 +4,34 @@ import { RowDataPacket } from "mysql2";
 import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
-import { UserCount } from "../../util/jsonobjects";
+import { UserObject } from "../../util/jsonobjects";
 
 /**
  * This is the mysql user class.
  * @author Finn Tigchelaar
- * @export
- * @class UserMysql
- * @implements {UserDatabase}
  */
 export class UserMysql implements UserDatabase {
-    public async readUser(email: string): Promise<Result<UserData>> {
-        let pool: Pool = RelationalDatabase.getPool() as Pool;
+    /**
+     * Gets user data from the MySQL database.
+     * @param email The email of the user being requested
+     * @returns A result containing the data of the user
+     * @author Finn Tigchelaar
+     */
+    public async getUserByEmail(email: string): Promise<Result<UserData>> {
+        const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-        const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.hash FROM User JOIN Password ON Password.User_email = User.email WHERE User.email = ?;", [email]);
+        const [results] = await pool
+            .promise()
+            .execute<
+                RowDataPacket[]
+            >("SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department, Password.hash FROM User JOIN Password ON Password.User_email = User.email WHERE User.email = ?;", [email]);
+        const result: UserObject = results[0] as UserObject;
 
-        if (results[0] != null || results[0] != undefined) {
-            const result: UserData = new UserData(results[0].email, results[0].hash, results[0].UserRole_name);
-            return new Ok(result);
+        if (result != null || result != undefined) {
+            const userData: UserData = new UserData(result.email, result.hash, result.role);
+            return new Ok(userData);
         }
+
         return new Err(401, "Invalid email/password");
-    }
-
-    public async getUsers(offset: number): Promise<Result<UserData[]>> {
-        let pool: Pool | null = RelationalDatabase.getPool();
-
-        if (pool != null) {
-            const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.hash FROM User JOIN Password ON Password.User_email = User.email ORDER BY lastName, firstName LIMIT 50 OFFSET ?;", [offset.toString()]);
-
-            if (results != null && results != undefined) {
-                return new Ok((results).map((user) => { return new UserData(user.email, user.hash, user.UserRole_name, user.firstName, user.lastName, user.Department_name); }));
-            }
-            return new Err(204, "No accounts retrieved");
-        }
-        return new Err(500, "Internal server error");
-    }
-
-    public async getUsersAmount(): Promise<Result<UserCount>> {
-        let pool: Pool | null = RelationalDatabase.getPool();
-
-        if (pool != null) {
-            const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
-
-            if (results[0] != null && results[0] != undefined) {
-                return new Ok(results[0] as UserCount);
-            }
-            return new Err(204, "No count retrieved");
-        }
-        return new Err(500, "Internal server error");
     }
 }

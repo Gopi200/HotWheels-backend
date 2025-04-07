@@ -6,30 +6,30 @@ import { PasswordSequelizeObject } from "./password";
 /**
  * ORM user table.
  * @author Finn Tigchelaar
- * @export
- * @class UserSequelizeObject
- * @extends {Model}
  */
 @Table({ tableName: "_user", timestamps: false })
 export class UserSequelizeObject extends Model {
     @PrimaryKey
     @Column({ type: DataType.STRING(320) })
-    declare email: string;
+    declare public email: string;
 
     @Column({ type: DataType.STRING })
-    declare firstName: string;
+    declare public firstName: string;
 
     @Column({ type: DataType.STRING })
-    declare lastName: string;
+    declare public lastName: string;
 
     @ForeignKey(() => UserRoleSequelizeObject)
     @Column({ type: DataType.STRING(45) })
-    declare UserRole_name: string;
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    declare public UserRole_name: string;
 
     @ForeignKey(() => DepartmentSequelizeObject)
     @Column({ type: DataType.STRING(45) })
-    declare Department_name: string;
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    declare public Department_name: string;
 
     @HasOne(() => PasswordSequelizeObject)
-    declare _password: string;
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    declare public Password: string;
 }
