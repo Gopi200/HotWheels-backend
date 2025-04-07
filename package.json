@@ -9,7 +9,7 @@
     "debug": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts",
     "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test \"test/**/*.{ts,tsx}\"",
     "build:live": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts",
-    "lint": "npx eslint --fix; npx prettier --write src/\"**/*\".ts;"
+    "lint": "npx eslint --fix\nnpx prettier --write src/\"**/*\".ts;"
   },
   "keywords": [],
   "author": "",
