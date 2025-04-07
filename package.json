@@ -1,5 +1,5 @@
 {
-  "name": "heroes-back-end",
+  "name": "hot-wheels-back-end",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,7 +8,8 @@
     "build": "npx tsc --watch",
     "debug": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node\" src/index.ts",
     "test": "mocha --require ts-node/register --extensions ts,tsx --watch --watch-files src,test \"test/**/*.{ts,tsx}\"",
-    "build:live": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts"
+    "build:live": "nodemon --watch 'src/**/*.ts' --exec \"ts-node\" src/index.ts --file test/mocha-setup.ts",
+    "lint": "npx eslint --fix\nnpx prettier --write src/\"**/*\".ts;"
   },
   "keywords": [],
   "author": "",
@@ -36,15 +37,23 @@
     "supertest": "^7.0.0",
     "ts-sinon": "^2.0.2",
     "typescript": "^5.5.3",
+    "uuid": "^11.1.0",
     "uuidv4": "^6.2.13",
     "validator": "^13.12.0"
   },
   "devDependencies": {
+    "@stylistic/eslint-plugin-js": "^4.2.0",
     "@types/chai": "^4.3.14",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.13.5",
     "@types/validator": "^13.12.2",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-decorator-position": "^6.0.0",
+    "eslint-plugin-jsdoc": "^50.6.6",
     "mocha": "^11.1.0",
-    "ts-node": "^10.9.2"
+    "prettier": "3.5.3",
+    "ts-node": "^10.9.2",
+    "typescript-eslint": "^8.26.1"
   }
 }

@@ -4,16 +4,14 @@ import { UserSequelizeObject } from "./user";
 /**
  * ORM department table.
  * @author Finn Tigchelaar
- * @export
- * @class DepartmentSequelizeObject
- * @extends {Model}
  */
 @Table({ tableName: "_department", timestamps: false })
 export class DepartmentSequelizeObject extends Model {
-    @PrimaryKey
-    @Column({ type: DataType.STRING(45) })
-    declare name: string;
+	@PrimaryKey
+	@Column({ type: DataType.STRING(45) })
+	declare public name: string;
 
-    @HasOne(() => UserSequelizeObject)
-    declare _user: string;
+	@HasOne(() => UserSequelizeObject)
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	declare public User: string;
 }
