@@ -32,8 +32,8 @@ describe("UserMysql", () => {
             email: "test@example.com",
             firstName: "Test",
             lastName: "User",
-            UserRole_name: "USER",
-            Department_name: "software",
+            role: "USER",
+            department: "software",
             hash: "$2b$10$hashedpassword"
         };
         const rowDataPacket: RowDataPacket[] = [userObject as RowDataPacket];

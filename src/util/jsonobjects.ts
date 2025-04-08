@@ -25,16 +25,14 @@ export interface UserObject {
     email: string,
     firstName: string,
     lastName: string,
-    UserRole_name: string,
-    Department_name: string,
+    role: string,
+    department: string,
     hash: string;
 }
 
 /**
  * Is the interface for the total users count from the database.
  * @author Finn Tigchelaar
- * @export
- * @interface UserCount
  */
 export interface UserCount {
     count: number;

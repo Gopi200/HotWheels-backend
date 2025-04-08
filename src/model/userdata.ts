@@ -13,12 +13,14 @@ export class UserData {
     private _department?: string;
 
     /**
-     * Creates an instance of UserData.
+     * Creates a instance of userdata.
+     * @param email is the email of the user.
+     * @param password is the password of the user.
+     * @param role is the role of the user.
+     * @param firstname is the firstname of the user.
+     * @param lastname is the lastname of the user.
+     * @param department is the department of the user.
      * @author Finn Tigchelaar
-     * @param {string} email
-     * @param {string} password
-     * @param {string} [role]
-     * @memberof UserData
      */
     public constructor(email: string, password: string, role?: string, firstname?: string, lastname?: string, department?: string) {
         this._email = email;
@@ -45,6 +47,7 @@ export class UserData {
         if (this._role !== undefined) {
             return this._role;
         }
+
         throw new Error("Used role when undefined");
     }
     private set role(value: string) {
@@ -54,6 +57,7 @@ export class UserData {
         if (this._firstname !== undefined) {
             return this._firstname;
         }
+
         throw new Error("Used firstname when undefined");
     }
     private set firstname(value: string) {
@@ -63,6 +67,7 @@ export class UserData {
         if (this._lastname !== undefined) {
             return this._lastname;
         }
+
         throw new Error("Used lastname when undefined");
     }
     private set lastname(value: string) {
@@ -72,6 +77,7 @@ export class UserData {
         if (this._department !== undefined) {
             return this._department;
         }
+
         throw new Error("Used department when undefined");
     }
     private set department(value: string) {
@@ -88,6 +94,7 @@ export class UserData {
         if (this.email !== null) {
             return isEmail(this.email);
         }
+
         return false;
     }
 

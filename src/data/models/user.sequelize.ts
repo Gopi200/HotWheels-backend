@@ -36,48 +36,56 @@ export class UserSequilize implements UserDatabase {
 
         if (userSequelize) {
             const user: UserObject = userSequelize.get();
-            const result: UserData = new UserData(user.email, user.hash, user.UserRole_name);
+            const result: UserData = new UserData(user.email, user.hash, user.role);
             return new Ok(result);
         }
 
         return new Err(401, "Invalid email/password");
     }
 
+    /**
+     * Function to get all users.
+     * @param offset Is the number to choose which set of accounts to pick.
+     * @returns A result containing userdata array.
+     * @author Finn Tigchelaar
+     */
     public async getUsers(offset: number): Promise<Result<UserData[]>> {
-        try {
-            UserSequelizeObject.hasOne(PasswordSequelizeObject, { foreignKey: 'User_email' });
-            PasswordSequelizeObject.belongsTo(UserSequelizeObject, { foreignKey: 'User_email' });
+        UserSequelizeObject.hasOne(PasswordSequelizeObject, { foreignKey: "User_email" });
+        PasswordSequelizeObject.belongsTo(UserSequelizeObject, { foreignKey: "User_email" });
 
-            const userSequelize = await UserSequelizeObject.findAll({
-                include: [{
-                    model: PasswordSequelizeObject,
-                    attributes: [],
-                    as: '_password'
-                }],
-                order: [
-                    ['lastName', 'ASC'],
-                    ['firstName', 'ASC']
-                ],
-                attributes: {
-                    include: [[col("_password.hash"), "hash"]]
-                },
-                limit: 50,
-                offset: offset,
-            });
+        const userSequelize: UserSequelizeObject[] = await UserSequelizeObject.findAll({
+            include: [{
+                model: PasswordSequelizeObject,
+                attributes: [],
+                as: "_password"
+            }],
+            order: [
+                ["lastName", "ASC"],
+                ["firstName", "ASC"]
+            ],
+            attributes: {
+                include: [[col("_password.hash"), "hash"]]
+            },
+            limit: 50,
+            offset: offset,
+        });
 
-            if (userSequelize) {
-                const user: UserObject[] = userSequelize.map(user => user.get());
-                return new Ok((user).map((user) => { return new UserData(user.email, user.hash, user.UserRole_name, user.firstName, user.lastName, user.Department_name); }));
-            }
-            return new Err(401, "Invalid email/password");
-        } catch (error) {
-            return new Err(500, "Internal server error");
+        if (userSequelize) {
+            const user: UserObject[] = userSequelize.map(user => user.get());
+            return new Ok((user).map((user) => { return new UserData(user.email, user.hash, user.department, user.firstName, user.lastName, user.department); }));
         }
+
+        return new Err(401, "Invalid email/password");
     }
 
+    /**
+     * Function to get amount of users.
+     * @returns a result containing a usercount.
+     * @author Finn Tigchelaar
+     */
     public async getUsersAmount(): Promise<Result<UserCount>> {
-        const count = await UserSequelizeObject.count({
-            col: 'email'
+        const count: number = await UserSequelizeObject.count({
+            col: "email"
         });
         const userCount: UserCount = { count };
         return new Ok(userCount);

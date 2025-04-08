@@ -49,26 +49,39 @@ export class UserService {
                 }
             }
         }
+
         return new Err(401, "Invalid email/password");
     }
 
+    /**
+     * Handles the business logic of the accountlist.
+     * @param id is the id of the page in the frontend.
+     * @returns a userdata object array
+     * @author Finn Tigchelaar
+     */
     public async handleAccounts(id: number): Promise<Result<UserData[]>> {
         const offset: number = id * 50;
         return this.databaseUserObject.getUsers(offset);
     }
 
+    /**
+     * Handles the business logic of the accountlistamount.
+     * @returns a usercount object.
+     * @author Finn Tigchelaar
+     */
     public async handleAccountAmount(): Promise<Result<UserCount>> {
         return this.databaseUserObject.getUsersAmount();
     }
 
     /**
-     * Deletes a session from the session manager
+     * Deletes a session from the session manager.
      * @param sessionId The id of the session to be deleted
      * @returns Whether a session exists
      * @author Robin Walthuis
      */
     public handleLogout(sessionId: string): Result {
-        const sessionManager = SessionManager.initializer();
+        const sessionManager: SessionManager = SessionManager.initializer();
+
         if (sessionManager.validateSession(sessionId)) {
             SessionManager.initializer().deleteSession(sessionId);
             return new Ok();
