@@ -8,7 +8,6 @@ import { RelationalDatabase } from "./data/relationaldatabase";
 import adminRouter from "./routes/adminroutes";
 import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
-import { Server } from "http";
 import employee from "./routes/employeeroutes";
 
 sequelizeSync();
@@ -69,7 +68,9 @@ function sequelizeSync(): void {
 }
 
 // set port, listen for requests
-const port: number | string = process.env.PORT || 3002;
-export const server: Server = app.listen(port, () => {
-	console.log(`Server is running on localhost:${port}`);
-});
+if (process.env.NODE_ENV !== "test") {
+	const port: number | string = process.env.PORT || 3002;
+	app.listen(port, () => {
+		console.log(`Server is running on localhost:${port}`);
+	});
+}
