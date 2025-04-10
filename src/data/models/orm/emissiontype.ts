@@ -2,8 +2,8 @@ import { Column, DataType, HasMany, Model, PrimaryKey, Table } from "sequelize-t
 import { TripSequelizeObject } from "./trip";
 
 /**
- * ORM department table.
- * @author Finn Tigchelaar
+ * ORM EmissionType table.
+ * @author Robin Walthuis
  */
 @Table({ tableName: "_emissiontype", timestamps: false })
 export class EmissionTypeSequelizeObject extends Model {

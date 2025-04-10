@@ -3,8 +3,8 @@ import { UserSequelizeObject } from "./user";
 import { EmissionTypeSequelizeObject } from "./emissiontype";
 
 /**
- * ORM department table.
- * @author Finn Tigchelaar
+ * ORM Trip table.
+ * @author Robin Walthuis
  */
 @Table({ tableName: "_trip", timestamps: false })
 export class TripSequelizeObject extends Model {
