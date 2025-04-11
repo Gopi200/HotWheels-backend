@@ -9,11 +9,14 @@ import { ReturnBody, SessionManager } from "../../src/util/sessionmanager";
 import * as passwordUtil from "../../src/util/password";
 import { StubbedInstance } from "ts-sinon";
 import { ResponseBodyLogin } from "../util/jsonobjects";
+import { LoginData } from "../../src/model/logindata";
+import { AccountCreationData } from "../../src/model/accountcreationdata";
 
 describe("UserService", () => {
     let userService: UserService;
     let mysqlUserObject: sinon.SinonStubbedInstance<UserMysql>;
     let sessionManager: sinon.SinonStubbedInstance<SessionManager>;
+    let accountCreationData: sinon.SinonStubbedInstance<AccountCreationData>;
 
     // Initialize the UserService and mock dependencies before each test
     beforeEach(() => {
@@ -21,6 +24,9 @@ describe("UserService", () => {
         sessionManager = sinon.createStubInstance(SessionManager);
         sinon.stub(SessionManager, "initializer").returns(sessionManager as unknown as StubbedInstance<SessionManager>);
         userService = new UserService(mysqlUserObject);
+        accountCreationData = sinon.createStubInstance(AccountCreationData);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        sinon.stub<any, any>(AccountCreationData.prototype, "constructor").returns(accountCreationData);
     });
 
     // Restore the original methods after each test
@@ -30,8 +36,7 @@ describe("UserService", () => {
 
     it("Should return a session ID and role on successful login", async () => {
         // Mock UserData and verifyPasswordWithArgon
-        const userData: UserData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER");
-        sinon.stub(userData, "verify").returns(true);
+        const userData: UserData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software");
         sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(true);
 
         // Mock mysqlUserObject.readUser method
@@ -53,12 +58,9 @@ describe("UserService", () => {
 
     it("Should return an error if password verification fails", async () => {
         // Mock UserData and verifyPasswordWithArgon
-        const userData: UserData = new UserData("test@example.com", "WrongPassword");
+        const userData: LoginData = new LoginData("test@example.com", "WrongPassword");
         sinon.stub(userData, "verify").returns(true);
         sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(false);
-
-        // Mock mysqlUserObject.readUser method
-        mysqlUserObject.getUserByEmail.resolves(new Ok(userData));
 
         // Call the handleLogin method
         const result: Result<ResponseBodyLogin> = await userService.handleLogin("test@example.com", "WrongPassword");
@@ -86,11 +88,11 @@ describe("UserService", () => {
 
     it("Should return an error if UserData verification fails", async () => {
         // Mock UserData
-        const userData: UserData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER");
+        const userData: LoginData = new LoginData("test@example.com", "$2b$10$hashedpassword");
         sinon.stub(userData, "verify").returns(false);
 
         // Mock mysqlUserObject.readUser method
-        mysqlUserObject.getUserByEmail.resolves(new Ok(userData));
+        mysqlUserObject.getUserByEmail.resolves(new Ok(new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software")));
 
         // Call the handleLogin method
         const result: Result<ResponseBodyLogin> = await userService.handleLogin("test@example.com", "Password123");
@@ -112,11 +114,26 @@ describe("UserService", () => {
         expect(errorCode).to.equal(401);
     });
 
-    it("Should return an ok if the session exists", async () => {
-        sessionManager.getInfoBySession.returns({email: "user@domain.tld", role: "ADMIN", expiryTime: 0});
+    it("Should return an error if data is not correct", async () => {
+        const newAccount: AccountCreationData = new AccountCreationData("test@example", "test", "example", "software");
+        sinon.stub(newAccount, "newAccountVerify").returns(false);
 
-        const result: Result = userService.handleLogout("nonexistentsession");
+        const result: Result<{ password: string; }> = await userService.handleAccountCreation("test@example", "test", "example", "software");
+
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode, errormessage] = result.getErr();
+        expect(errorCode).to.equal(400);
+        expect(errormessage).to.equal("Invalid credentials");
+    });
+
+    it("Should return an password if data is correct", async () => {
+        mysqlUserObject.createUser.resolves(new Ok);
+
+        const result: Result<{ password: string; }> = await userService.handleAccountCreation("test@example.nl", "test", "example", "software");
 
         expect(result).to.be.instanceOf(Ok);
+        const data: { password: string; } = result.unwrap();
+        expect(data).to.have.property("password");
+        expect(data.password).to.be.a("string").with.length.greaterThan(0);
     });
 });

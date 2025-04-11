@@ -99,7 +99,7 @@ export class UserMysql implements UserDatabase {
         } catch (error) {
             const mysqlErr: MysqlError = error as MysqlError;
 
-            if (mysqlErr.errno == 1062) {
+            if (mysqlErr.errno === 1062) {
                 return new Err(409, "User already exists");
             }
 

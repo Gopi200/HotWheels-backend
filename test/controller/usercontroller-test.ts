@@ -11,6 +11,7 @@ describe("UserController", () => {
     let app: express.Application;
     let userService: sinon.SinonStubbedInstance<UserService>;
 
+
     // Initialize the app and mock the UserService before each test
     beforeEach(() => {
         userService = sinon.createStubInstance(UserService);
@@ -19,6 +20,7 @@ describe("UserController", () => {
         app = express();
         app.use(express.json());
         app.post("/login", (req, res) => userController.login(req, res));
+        app.post("/account-creation", (req, res) => userController.accountCreation(req, res));
     });
 
     it("Should login successfully and set a cookie", async () => {
@@ -38,7 +40,7 @@ describe("UserController", () => {
         expect(response.body.role).to.equal("USER");
 
         // Check if the session-cookie is set
-        const cookies:string = response.headers["set-cookie"];
+        const cookies: string = response.headers["set-cookie"];
         expect(cookies).to.be.an("array");
         expect(cookies[0]).to.include("sessionId=12345");
     });
@@ -59,7 +61,7 @@ describe("UserController", () => {
         expect(response.body).to.equal("Invalid email/password");
     });
 
-    it("Should return 500 if an exception occurs", async () => {
+    it("Should return 500 if an exception occurs on login", async () => {
         userService.handleLogin.rejects(new Error("Internal server error"));
 
         const response: Response = await request(app)
@@ -67,6 +69,62 @@ describe("UserController", () => {
             .send({
                 _email: "test@example.com",
                 _password: "Password123"
+            });
+
+        // Check if the status code is 500
+        expect(response.status).to.equal(500);
+        // Check if the response data is "Internal server error"
+        expect(response.body).to.equal("Internal server error");
+    });
+
+    it("Should successfully create a account", async () => {
+        userService.handleAccountCreation.resolves(new Ok({ password: "ASDASDasdada1" }));
+
+        const response: Response = await request(app)
+            .post("/account-creation")
+            .send({
+                email: "test@example.nl",
+                firstname: "test",
+                lastname: "example",
+                department: "Software"
+            });
+
+        // Check if the status code is 200
+        expect(response.status).to.equal(200);
+
+        // Check if the response data is "ASDASDasdada1"
+        expect(response.body.password).to.equal("ASDASDasdada1");
+    });
+
+
+    it("Should return an error if account creation fails", async () => {
+        userService.handleAccountCreation.resolves(new Err(400, "Invalid credentials"));
+
+        const response: Response = await request(app)
+            .post("/account-creation")
+            .send({
+                email: "test@example.nl",
+                firstname: "test",
+                lastname: "example",
+                department: "Software"
+            });
+
+        // Check if the status code is 401
+        expect(response.status).to.equal(400);
+        // Check if the response data is "Invalid email/password"
+        expect(response.body).to.equal("Invalid credentials");
+    });
+
+    it("Should return 500 if an exception occurs on account creation", async () => {
+        userService.handleAccountCreation.rejects(new Error("Internal server error"));
+
+        const response: Response = await request(app)
+            .post("/account-creation")
+            .send({
+                email: "test@example.nl",
+                firstname: "test",
+                lastname: "example",
+                department: "Software"
             });
 
         // Check if the status code is 500

@@ -9,6 +9,8 @@ import { RowDataPacket, Pool } from "mysql2";
 import { UserObject } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 import { Pool as PromisePool } from "mysql2/promise";
+import { AccountCreationData } from "../../src/model/accountcreationdata";
+import { MysqlError } from "../../src/data/interfaces/mysqlerror";
 
 describe("UserMysql", () => {
     let userMysql: UserMysql;
@@ -65,5 +67,55 @@ describe("UserMysql", () => {
         const [errorCode, errorMessage] = result.getErr();
         expect(errorCode).to.equal(401);
         expect(errorMessage).to.equal("Invalid email/password");
+    });
+
+    it("Should return an empty Ok on successfully creating a user", async () => {
+        const newUserObject: AccountCreationData = {
+            email: "test@example.nl",
+            firstname: "test",
+            lastname: "example",
+            department: "Software",
+            password: "Password123",
+            hash: "ThisIsAHash123",
+        } as AccountCreationData;
+
+        pool.promise.returns({
+            query: sinon.stub().resolves([[], []])
+        } as unknown as PromisePool);
+
+        const result: Result<void> = await userMysql.createUser(newUserObject);
+
+        expect(result).to.be.instanceOf(Ok);
+    });
+
+    it("Should return an Err when there is a duplicate entry", async () => {
+        const newUserObject: AccountCreationData = {
+            email: "test@example.nl",
+            firstname: "test",
+            lastname: "example",
+            department: "Software",
+            password: "Password123",
+            hash: "ThisIsAHash123",
+        } as AccountCreationData;
+
+        const duplicateEntryError: MysqlError = {
+            error: "duplicate entry",
+            code: "1062",
+            errno: 1062,
+            sql: "test",
+            sqlstate: "terrible",
+            sqlmessage: "duplicatie entry",
+        };
+
+        pool.promise.returns({
+            query: sinon.stub().rejects(duplicateEntryError) // Pass a single error object
+        } as unknown as PromisePool);
+
+        const result: Result<void> = await userMysql.createUser(newUserObject);
+
+        expect(result).to.be.instanceOf(Err);
+        const [errorCode, errorMessage] = result.getErr();
+        expect(errorCode).to.equal(409);
+        expect(errorMessage).to.equal("User already exists");
     });
 });
