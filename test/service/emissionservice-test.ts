@@ -25,28 +25,28 @@ describe("EmissionService", () => {
 
     it("should return an error on a NaN year", async () => {
         sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", "Not a number");
+        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", +"Not a number");
         expect(result).to.be.instanceOf(Err);
         expect(result.getErr()[0]).to.equal(400);
     });
 
     it("should return an error on an out of bounds year", async () => {
         sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", "Infinity");
+        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", Infinity);
         expect(result).to.be.instanceOf(Err);
         expect(result.getErr()[0]).to.equal(400);
     });
 
     it("should return an error on a decimal year", async () => {
         sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", "3.1415");
+        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", 3.1415);
         expect(result).to.be.instanceOf(Err);
         expect(result.getErr()[0]).to.equal(400);
     });
 
     it("should return an ok on a valid year", async () => {
         sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", "2025");
+        const result: Result<UserEmission> = await service.getEmissionByUserYear("sessionId", 2025);
         expect(result).to.be.instanceOf(Ok);
     });
 });
