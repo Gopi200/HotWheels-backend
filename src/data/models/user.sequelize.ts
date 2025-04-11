@@ -5,6 +5,8 @@ import { UserCount, UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { col } from "sequelize";
+import { AccountCreationData } from "../../model/accountcreationdata";
+import { MysqlError } from "../interfaces/mysqlerror";
 
 /**
  * The sequelize class for users.
@@ -36,7 +38,7 @@ export class UserSequilize implements UserDatabase {
 
         if (userSequelize) {
             const user: UserObject = userSequelize.get();
-            const result: UserData = new UserData(user.email, user.hash, user.role);
+            const result: UserData = new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department);
             return new Ok(result);
         }
 
@@ -89,5 +91,39 @@ export class UserSequilize implements UserDatabase {
         });
         const userCount: UserCount = { count };
         return new Ok(userCount);
+    }
+
+    /**
+     * Creates a new account in the database.
+     * @param newAccount data of the new account.
+     * @returns a Ok or Err.
+     * @author Finn Tigchelaar
+     */
+    public async createUser(newAccount: AccountCreationData): Promise<Result<void>> {
+        try {
+            await UserSequelizeObject.create({
+                email: newAccount.email,
+                firstname: newAccount.firstname,
+                lastname: newAccount.lastname,
+                // eslint-disable-next-line @typescript-eslint/naming-convention
+                Department_name: newAccount.department
+            });
+
+            await PasswordSequelizeObject.create({
+                hash: newAccount.hash,
+                // eslint-disable-next-line @typescript-eslint/naming-convention
+                User_email: newAccount.email
+            });
+
+            return new Ok();
+        } catch (error) {
+            const mysqlErr: MysqlError = error as MysqlError;
+
+            if (mysqlErr.errno == 1062) {
+                return new Err(409, "User already exists");
+            }
+
+            return new Err(500, "Internal server error");
+        }
     }
 }

@@ -1,5 +1,3 @@
-import { isEmail } from "validator";
-
 /**
  * Is the class to make an userobject.
  * @author Finn Tigchelaar
@@ -7,10 +5,10 @@ import { isEmail } from "validator";
 export class UserData {
     private _email: string;
     private _password: string;
-    private _role?: string;
-    private _firstname?: string;
-    private _lastname?: string;
-    private _department?: string;
+    private _role: string;
+    private _firstname: string;
+    private _lastname: string;
+    private _department: string;
 
     /**
      * Creates a instance of userdata.
@@ -22,7 +20,7 @@ export class UserData {
      * @param department is the department of the user.
      * @author Finn Tigchelaar
      */
-    public constructor(email: string, password: string, role?: string, firstname?: string, lastname?: string, department?: string) {
+    public constructor(email: string, password: string, role: string, firstname: string, lastname: string, department: string) {
         this._email = email;
         this._password = password;
         this._role = role;
@@ -44,76 +42,27 @@ export class UserData {
         this._password = value;
     }
     public get role(): string {
-        if (this._role !== undefined) {
-            return this._role;
-        }
-
-        throw new Error("Used role when undefined");
+        return this._role;
     }
     private set role(value: string) {
         this._role = value;
     }
     public get firstname(): string {
-        if (this._firstname !== undefined) {
-            return this._firstname;
-        }
-
-        throw new Error("Used firstname when undefined");
+        return this._firstname;
     }
     private set firstname(value: string) {
         this._firstname = value;
     }
     public get lastname(): string {
-        if (this._lastname !== undefined) {
-            return this._lastname;
-        }
-
-        throw new Error("Used lastname when undefined");
+        return this._lastname;
     }
     private set lastname(value: string) {
         this._lastname = value;
     }
     public get department(): string {
-        if (this._department !== undefined) {
-            return this._department;
-        }
-
-        throw new Error("Used department when undefined");
+        return this._department;
     }
     private set department(value: string) {
         this._department = value;
-    }
-
-
-    /**
-     * Verifies the email using the isEmail function.
-     * @returns Whether the email is valid
-     * @author Finn Tigchelaar
-     */
-    private emailVerifier(): boolean {
-        if (this.email !== null) {
-            return isEmail(this.email);
-        }
-
-        return false;
-    }
-
-    /**
-     * Verifies the password of a user.
-     * @returns Whether the password is valid
-     * @author Finn Tigchelaar
-     */
-    private passwordVerifier(): boolean {
-        const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
-        return regex.test(this.password);
-    }
-
-    /**
-     * Calls the emailverifier and passwordverifier function to verify the data in the object.
-     * @returns Whether both the email and password are valid
-     * @author Finn Tigchelaar
-     */
-    public verify(): boolean {
-        return this.emailVerifier() && this.passwordVerifier();
     }
 }

@@ -5,6 +5,8 @@ import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { UserCount, UserObject } from "../../util/jsonobjects";
+import { AccountCreationData } from "../../model/accountcreationdata";
+import { MysqlError } from "../interfaces/mysqlerror";
 
 /**
  * This is the mysql user class.
@@ -28,7 +30,7 @@ export class UserMysql implements UserDatabase {
         const result: UserObject = results[0] as UserObject;
 
         if (result != null || result != undefined) {
-            const userData: UserData = new UserData(result.email, result.hash, result.role);
+            const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
             return new Ok(userData);
         }
 
@@ -76,5 +78,32 @@ export class UserMysql implements UserDatabase {
         }
 
         return new Err(500, "Internal server error");
+    }
+
+    /**
+     * Creates a new account in the database.
+     * @param newAccount data of the new account.
+     * @returns a Ok or Err.
+     * @author Finn Tigchelaar
+     */
+    public async createUser(newAccount: AccountCreationData): Promise<Result<void>> {
+        try {
+            const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+            await pool.promise().query<RowDataPacket[]>(
+                `INSERT INTO user(email, firstname, lastname, Department_name) VALUES(?, ?, ?, ?);
+                INSERT INTO password(hash, User_email) VALUES(?, ?);`,
+                [newAccount.email, newAccount.firstname, newAccount.lastname, newAccount.department, newAccount.hash, newAccount.email]
+            );
+            return new Ok();
+        } catch (error) {
+            const mysqlErr: MysqlError = error as MysqlError;
+
+            if (mysqlErr.errno == 1062) {
+                return new Err(409, "User already exists");
+            }
+
+            return new Err(500, "Internal server error");
+        }
     }
 }

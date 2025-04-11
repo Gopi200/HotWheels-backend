@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
+import { RequestBodyAccountCreation, RequestBodyLogin, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 
@@ -67,6 +67,28 @@ export class UserController {
     public async accountListAmount(_req: Request, res: Response): Promise<void> {
         try {
             const response: Result<UserCount> = await this.userService.handleAccountAmount();
+
+            if (response.isOk()) {
+                res.status(200).json(response.unwrap());
+            } else {
+                const [errorcode, errormessage] = response.getErr();
+                res.status(errorcode).json(errormessage);
+            }
+        } catch {
+            res.status(500).json("Internal server error");
+        }
+    }
+
+    /**
+     * This will get the request with account creation data and will sent a response with a password.
+     * @param req The express request object
+     * @param res The express response object
+     * @author Finn Tigchelaar 
+     */
+    public async accountCreation(req: Request, res: Response): Promise<void> {
+        try {
+            const requestBody: RequestBodyAccountCreation = req.body;
+            const response: Result<{ password: string; }> = await this.userService.handleAccountCreation(requestBody.email, requestBody.firstname, requestBody.lastname, requestBody.department);
 
             if (response.isOk()) {
                 res.status(200).json(response.unwrap());

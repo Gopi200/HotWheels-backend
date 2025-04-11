@@ -37,3 +37,10 @@ export interface UserObject {
 export interface UserCount {
     count: number;
 }
+
+export interface RequestBodyAccountCreation {
+    email: string,
+    firstname: string,
+    lastname: string,
+    department: string;
+}
