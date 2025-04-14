@@ -1,0 +1,46 @@
+import { EmissionDatabase } from "../interfaces/emissiondatabase";
+import { UserEmission } from "../../model/useremission";
+import { Ok, Result } from "../../util/result";
+import { TripSequelizeObject } from "./orm/trip";
+import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
+import { col, fn, literal, Op, where } from "sequelize";
+import { EmissionData } from "../../util/jsonobjects";
+
+export class EmissionSequelize implements EmissionDatabase {
+	public constructor() {}
+
+	/**
+	 * Gets all emission of a user in the specified year from the Mysql database.
+	 * @param email The email of the user whose emission is being requested.
+	 * @param year The year in which the emission was emitted.
+	 * @returns A UserEmission object containing the emission and distance driven of the user.
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionByUserYear(email: string, year: number): Promise<Result<UserEmission>> {
+		const result: TripSequelizeObject | null = await TripSequelizeObject.findOne({
+			include: [
+				{
+					model: EmissionTypeSequelizeObject,
+					attributes: []
+				}
+			],
+			where: {
+				[Op.and]: [
+					{
+						// eslint-disable-next-line @typescript-eslint/naming-convention
+						User_email: email
+					},
+					where(fn("YEAR", col("date")), year)
+				]
+			},
+			attributes: [
+				[fn("SUM", col("distance")), "distance"],
+				[literal("ROUND(SUM(distance * emission)/1000, 1)"), "emission"]
+			]
+		});
+		const resultData: EmissionData = result?.get();
+		const userEmission: UserEmission = new UserEmission(resultData.emission, resultData.distance);
+
+		return new Ok(userEmission);
+	}
+}

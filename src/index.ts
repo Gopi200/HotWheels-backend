@@ -1,11 +1,14 @@
-import express from "express";
 import config from "dotenv";
+
+config.config({ path: "./config.env" });
+
+import express from "express";
 import { SequelizeDatabase } from "./data/ormdatabase";
 import { RelationalDatabase } from "./data/relationaldatabase";
 import adminRouter from "./routes/adminroutes";
 import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
-import { Server } from "http";
+import employee from "./routes/employeeroutes";
 
 sequelizeSync();
 
@@ -27,6 +30,9 @@ app.use(express.urlencoded({ extended: true }));
 
 //Uses de Admin Routes.
 app.use("/admin", adminRouter);
+
+//Use the employee router
+app.use("/employee", employee);
 
 const userController: UserController = new UserController();
 
@@ -61,10 +67,10 @@ function sequelizeSync(): void {
 		});
 }
 
-config.config({ path: "./config.env" });
-
 // set port, listen for requests
-const port: number | string = process.env.PORT || 3002;
-export const server: Server = app.listen(port, () => {
-	console.log(`Server is running on localhost:${port}`);
-});
+if (process.env.NODE_ENV !== "test") {
+	const port: number | string = process.env.PORT || 3002;
+	app.listen(port, () => {
+		console.log(`Server is running on localhost:${port}`);
+	});
+}

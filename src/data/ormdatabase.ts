@@ -4,6 +4,8 @@ import { UserRoleSequelizeObject } from "./models/orm/userrole";
 import { UserSequelizeObject } from "./models/orm/user";
 import { DepartmentSequelizeObject } from "./models/orm/department";
 import { PasswordSequelizeObject } from "./models/orm/password";
+import { TripSequelizeObject } from "./models/orm/trip";
+import { EmissionTypeSequelizeObject } from "./models/orm/emissiontype";
 
 export class SequelizeDatabase {
 	private static sequelize: Sequelize | null = null;
@@ -38,7 +40,7 @@ export class SequelizeDatabase {
 				dialect: "mysql",
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,
-				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject],
+				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject],
 				logging: false
 			});
 		} catch (error) {

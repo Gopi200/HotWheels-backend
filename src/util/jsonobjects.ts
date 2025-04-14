@@ -29,3 +29,12 @@ export interface UserObject {
 	department: string;
 	hash: string;
 }
+
+/**
+ * An interface for the emission data of a user as received from the database.
+ * @author Robin Walthuis
+ */
+export interface EmissionData {
+	emission: number;
+	distance: number;
+}
