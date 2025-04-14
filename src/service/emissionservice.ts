@@ -23,14 +23,13 @@ export class EmissionService {
 	 * @returns A result containing the emission of a user.
 	 * @author Robin Walthuis
 	 */
-	public async getEmissionByUserYear(sessionId: string, year: string): Promise<Result<UserEmission>> {
+	public async getEmissionByUserYear(sessionId: string, year: number): Promise<Result<UserEmission>> {
 		const session: Session = SessionManager.initializer().getInfoBySession(sessionId);
-		const yearNumber: number = +year;
 
-		if (Number.isNaN(yearNumber) || !Number.isFinite(yearNumber) || !Number.isInteger(yearNumber)) {
+		if (Number.isNaN(year) || !Number.isFinite(year) || !Number.isInteger(year)) {
 			return new Err(400);
 		} else {
-			return this.emissionDatabase.getEmissionByUserYear(session.email, yearNumber);
+			return this.emissionDatabase.getEmissionByUserYear(session.email, year);
 		}
 	}
 }
