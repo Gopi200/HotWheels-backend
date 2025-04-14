@@ -28,7 +28,7 @@ export class UserMysql implements UserDatabase {
         const result: UserObject = results[0] as UserObject;
 
         if (result != null || result != undefined) {
-            const userData: UserData = new UserData(result.email, result.hash, result.role);
+            const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
             return new Ok(userData);
         }
 
@@ -45,10 +45,18 @@ export class UserMysql implements UserDatabase {
         const pool: Pool | null = RelationalDatabase.getPool();
 
         if (pool != null) {
-            const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.hash FROM User JOIN Password ON Password.User_email = User.email ORDER BY lastName, firstName LIMIT 50 OFFSET ?;", [offset.toString()]);
+            const [results] = await pool.promise().execute<RowDataPacket[]>(
+                `SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department , Password.hash, (
+                SELECT ROUND(SUM(distance * emission)/1000, 1) FROM HotWheels.Trip, HotWheels.EmissionType 
+                WHERE User_email=User.email AND HotWheels.EmissionType.name = EmissionType_name) AS emission FROM User
+                JOIN Password ON Password.User_email = User.email
+                ORDER BY lastName, firstName
+                LIMIT 50 OFFSET 0;`,
+                [offset.toString()]);
+            const result: UserObject[] = results as UserObject[];
 
-            if (results != null && results != undefined) {
-                return new Ok((results).map((user) => { return new UserData(user.email, user.hash, user.UserRole_name, user.firstName, user.lastName, user.Department_name); }));
+            if (result != null && result != undefined) {
+                return new Ok((result).map((user) => { return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission); }));
             }
 
             return new Err(204, "No accounts retrieved");

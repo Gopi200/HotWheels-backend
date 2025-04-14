@@ -35,7 +35,7 @@ export class UserService {
      * @author Finn Tigchelaar
      */
     public async handleLogin(email: string, password: string): Promise<Result<ResponseBodyLogin>> {
-        const loginData: UserData = new UserData(email, password);
+        const loginData: UserData = new UserData(email, password, "", "", "", "");
         const sessions: SessionManager = SessionManager.initializer();
 
         if (loginData.verify()) {

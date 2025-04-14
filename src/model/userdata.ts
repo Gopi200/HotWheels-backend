@@ -7,10 +7,11 @@ import { isEmail } from "validator";
 export class UserData {
     private _email: string;
     private _password: string;
-    private _role?: string;
-    private _firstname?: string;
-    private _lastname?: string;
-    private _department?: string;
+    private _role: string;
+    private _firstname: string;
+    private _lastname: string;
+    private _department: string;
+    private _emission?: number;
 
     /**
      * Creates a instance of userdata.
@@ -20,15 +21,17 @@ export class UserData {
      * @param firstname is the firstname of the user.
      * @param lastname is the lastname of the user.
      * @param department is the department of the user.
+     * @param emission is the emission of the user.
      * @author Finn Tigchelaar
      */
-    public constructor(email: string, password: string, role?: string, firstname?: string, lastname?: string, department?: string) {
+    public constructor(email: string, password: string, role: string, firstname: string, lastname: string, department: string, emission?: number) {
         this._email = email;
         this._password = password;
         this._role = role;
         this._firstname = firstname;
         this._lastname = lastname;
         this._department = department;
+        this._emission = emission ?? 0;
     }
 
     public get email(): string {
@@ -82,6 +85,16 @@ export class UserData {
     }
     private set department(value: string) {
         this._department = value;
+    }
+    public get emission(): number | undefined {
+        if (this._emission !== undefined) {
+            return this._emission;
+        }
+
+        throw new Error("Used department when undefined");
+    }
+    private set emission(value: number | undefined) {
+        this._emission = value;
     }
 
 

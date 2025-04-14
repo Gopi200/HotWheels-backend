@@ -36,7 +36,7 @@ export class UserSequilize implements UserDatabase {
 
         if (userSequelize) {
             const user: UserObject = userSequelize.get();
-            const result: UserData = new UserData(user.email, user.hash, user.role);
+            const result: UserData = new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department);
             return new Ok(result);
         }
 

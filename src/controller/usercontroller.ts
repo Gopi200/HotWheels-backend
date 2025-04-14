@@ -47,7 +47,7 @@ export class UserController {
             const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
 
             if (response.isOk()) {
-                res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role }; }));
+                res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role, emission: user.emission }; }));
             } else {
                 const [errorcode, errormessage] = response.getErr();
                 res.status(errorcode).json(errormessage);

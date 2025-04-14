@@ -27,7 +27,8 @@ export interface UserObject {
     lastName: string,
     role: string,
     department: string,
-    hash: string;
+    hash: string,
+    emission?: number;
 }
 
 /**
@@ -43,20 +44,20 @@ export interface UserCount {
  * @author Robin Walthuis
  */
 export interface EmissionData {
-	emission: number;
-	distance: number;
+    emission: number;
+    distance: number;
 }
 
 export interface TripData {
-	distance: number;
-	business: number;
-	emissionType: string;
-	date: number;
+    distance: number;
+    business: number;
+    emissionType: string;
+    date: number;
 }
 
 export interface TripResponseData {
-	distance: number;
-	business: boolean;
-	emissionType: string;
-	date: number;
+    distance: number;
+    business: boolean;
+    emissionType: string;
+    date: number;
 }
