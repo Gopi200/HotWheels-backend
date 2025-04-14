@@ -1,10 +1,10 @@
 
-interface Vehicle {
+export interface Vehicle {
     benzine: number
     electric: number
 }
 
-interface Car extends Vehicle {
+export interface Car extends Vehicle {
     hybrid: number
     diesel: number
     other: number
@@ -21,6 +21,11 @@ export interface VehicleColumn {
 export interface YearReportInterface {
     businessVehicles: VehicleColumn
     commutingVehicles: VehicleColumn
+    
+}
+
+export interface YearReportEmissionData{
+    totalEmission: number
 }
 
 export class YearReportResponseData implements YearReportInterface {
@@ -42,8 +47,18 @@ export class YearReportResponseData implements YearReportInterface {
         this._commutingVehicles = value;
     }
 
-    public constructor(businessVehicles: VehicleColumn, commutingVehicles: VehicleColumn) {
+    private _totalEmission: YearReportEmissionData;
+    public get totalEmission(): YearReportEmissionData {
+        return this._totalEmission;
+    }
+    public set totalEmission(value: YearReportEmissionData) {
+        this._totalEmission = value;
+    }
+
+    public constructor(businessVehicles: VehicleColumn, commutingVehicles: VehicleColumn, totalEmission: YearReportEmissionData) {
         this._businessVehicles = businessVehicles;
         this._commutingVehicles = commutingVehicles;
+        this._totalEmission = totalEmission;
+
     }
 }

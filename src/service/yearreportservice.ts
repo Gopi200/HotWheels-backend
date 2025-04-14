@@ -1,6 +1,7 @@
 import { Result } from "../util/result";
 import { YearReportResponseData } from "../model/yearreport";
 import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdatabse";
+import { MysqlYearReportObject } from "../data/models/yearreport";
 
 
 
