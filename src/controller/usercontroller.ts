@@ -29,8 +29,7 @@ export class UserController {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
 			}
-		} catch (error: unknown) {
-			console.error(error);
+		} catch {
 			res.status(500).json("Internal server error");
 		}
 	}

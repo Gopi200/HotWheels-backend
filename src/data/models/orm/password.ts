@@ -14,6 +14,7 @@ export class PasswordSequelizeObject extends Model {
 	declare public User_email: string;
 
 	@BelongsTo(() => UserSequelizeObject)
+	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public User: UserSequelizeObject;
 
 	@Column({ type: DataType.STRING(200) })

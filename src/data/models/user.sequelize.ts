@@ -57,6 +57,7 @@ export class UserSequilize implements UserDatabase {
 
 		const userSequelize: UserSequelizeObject[] = await UserSequelizeObject.findAll({
 			attributes: [
+				[col("Password.hash"), "hash"],
 				"email",
 				"firstName",
 				"lastName",

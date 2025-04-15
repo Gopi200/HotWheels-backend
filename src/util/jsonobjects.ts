@@ -3,9 +3,9 @@
  * @author Finn Tigchelaar
  */
 export interface ResponseBodyLogin {
-    sessionId: string;
-    expiryTime: number;
-    role: string;
+	sessionId: string;
+	expiryTime: number;
+	role: string;
 }
 
 /**
@@ -13,8 +13,8 @@ export interface ResponseBodyLogin {
  * @author Finn Tigchelaar
  */
 export interface RequestBodyLogin {
-    email: string;
-    password: string;
+	email: string;
+	password: string;
 }
 
 /**
@@ -22,13 +22,13 @@ export interface RequestBodyLogin {
  * @author Finn Tigchelaar
  */
 export interface UserObject {
-    email: string,
-    firstName: string,
-    lastName: string,
-    role: string,
-    department: string,
-    hash: string,
-    emission?: number;
+	email: string;
+	firstName: string;
+	lastName: string;
+	role: string;
+	department: string;
+	hash: string;
+	emission?: number;
 }
 
 /**
@@ -36,7 +36,7 @@ export interface UserObject {
  * @author Finn Tigchelaar
  */
 export interface UserCount {
-    count: number;
+	count: number;
 }
 
 /**
@@ -44,20 +44,20 @@ export interface UserCount {
  * @author Robin Walthuis
  */
 export interface EmissionData {
-    emission: number;
-    distance: number;
+	emission: number;
+	distance: number;
 }
 
 export interface TripData {
-    distance: number;
-    business: number;
-    emissionType: string;
-    date: number;
+	distance: number;
+	business: number;
+	emissionType: string;
+	date: number;
 }
 
 export interface TripResponseData {
-    distance: number;
-    business: boolean;
-    emissionType: string;
-    date: number;
+	distance: number;
+	business: boolean;
+	emissionType: string;
+	date: number;
 }

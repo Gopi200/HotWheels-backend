@@ -6,19 +6,29 @@ import request, { Response } from "supertest";
 import express from "express";
 import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
+import { SessionManager } from "../../src/util/sessionmanager";
+import { app as index } from "../../src";
 
 describe("UserController", () => {
 	let app: express.Application;
 	let userService: sinon.SinonStubbedInstance<UserService>;
+	let sessionId: string;
 
 	// Initialize the app and mock the UserService before each test
 	beforeEach(() => {
 		userService = sinon.createStubInstance(UserService);
 		const userController: UserController = new UserController(userService as unknown as UserService);
+		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 
 		app = express();
 		app.use(express.json());
 		app.post("/login", (req, res) => userController.login(req, res));
+		app.get("/admin/accountlist/:setNumber", (req, res) => userController.accountListData(req, res));
+		app.get("/admin/accountlist/amount", (req, res) => userController.accountListAmount(req, res));
+	});
+
+	afterEach(() => {
+		SessionManager.initializer().deleteSession(sessionId);
 	});
 
 	it("Should login successfully and set a cookie", async () => {
@@ -67,5 +77,21 @@ describe("UserController", () => {
 		expect(response.status).to.equal(500);
 		// Check if the response data is "Internal server error"
 		expect(response.body).to.equal("Internal server error");
+	});
+
+	it("Should return the amount of users", async () => {
+		const response: Response = await request(index)
+			.get("/admin/accountlist/amount")
+			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return the list of users", async () => {
+		const response: Response = await request(index)
+			.get("/admin/accountlist/0")
+			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		expect(response.status).to.equal(200);
 	});
 });

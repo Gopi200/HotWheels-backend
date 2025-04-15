@@ -8,43 +8,43 @@ import { TripSequelizeObject } from "./models/orm/trip";
 import { EmissionTypeSequelizeObject } from "./models/orm/emissiontype";
 
 export class SequelizeDatabase {
-    private static sequelize: Sequelize | null = null;
+	private static sequelize: Sequelize | null = null;
 
-    /**
-     * Gets the sequelize database singleton object.
-     * @returns The sequelize database object.
-     * @author Martijn Thorig
-     */
-    public static getSequelize(): Sequelize | null {
-        try {
-            if (SequelizeDatabase.sequelize === null) {
-                SequelizeDatabase.initializeSequelizeDatabase();
-            }
-        } catch (error) {
-            console.log(error);
-        }
+	/**
+	 * Gets the sequelize database singleton object.
+	 * @returns The sequelize database object.
+	 * @author Martijn Thorig
+	 */
+	public static getSequelize(): Sequelize | null {
+		try {
+			if (SequelizeDatabase.sequelize === null) {
+				SequelizeDatabase.initializeSequelizeDatabase();
+			}
+		} catch (error) {
+			console.log(error);
+		}
 
-        return SequelizeDatabase.sequelize;
-    }
+		return SequelizeDatabase.sequelize;
+	}
 
-    /**
-     * Initializes the sequelize database.
-     * @author Martijn Thorig
-     */
-    private static initializeSequelizeDatabase(): void {
-        try {
-            config.config({ path: "./config.env" });
+	/**
+	 * Initializes the sequelize database.
+	 * @author Martijn Thorig
+	 */
+	private static initializeSequelizeDatabase(): void {
+		try {
+			config.config({ path: "./config.env" });
 
-            SequelizeDatabase.sequelize = new Sequelize({
-                database: process.env.SCHEMA_RELATIONAL_DB,
-                dialect: "mysql",
-                username: process.env.USER_RELATIONAL_DB,
-                password: process.env.PASSWORD_RELATIONAL_DB,
-                models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject],
-                logging: console.log
-            });
-        } catch (error) {
-            console.error(error);
-        }
-    }
+			SequelizeDatabase.sequelize = new Sequelize({
+				database: process.env.SCHEMA_RELATIONAL_DB,
+				dialect: "mysql",
+				username: process.env.USER_RELATIONAL_DB,
+				password: process.env.PASSWORD_RELATIONAL_DB,
+				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject],
+				logging: false
+			});
+		} catch (error) {
+			console.error(error);
+		}
+	}
 }

@@ -36,8 +36,11 @@ export class EmissionSequelize implements EmissionDatabase {
 			attributes: [
 				[fn("SUM", col("distance")), "distance"],
 				[literal("ROUND(SUM(distance * emission)/1000, 1)"), "emission"]
-			]
+			],
+
+			group: ["date"]
 		});
+
 		const resultData: EmissionData = result?.get();
 		const userEmission: UserEmission = new UserEmission(resultData.emission, resultData.distance);
 
