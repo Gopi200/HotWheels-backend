@@ -20,7 +20,8 @@ export class YearReportController{
             const response: Result<YearReportResponseData> = await this.yearreportService.getYearReport();
 
             if (response.isOk()) {
-                res.status(200).json(response);
+                const responseData: YearReportResponseData = response.unwrap();
+                res.status(200).json({ businessVehicles: responseData.businessVehicles, commutingVehicles: responseData.commutingVehicles, totalEmission: responseData.totalEmission });
             } else {
                 const [errorcode, errormessage] = response.getErr();
                 res.status(errorcode).json(errormessage);

@@ -1,22 +1,9 @@
 
-// export interface Vehicle {
-//     benzine: number
-//     electric: number
-// }
-
-// export interface Car extends Vehicle {
-//     hybrid: number
-//     diesel: number
-//     other: number
-// }
-
-// export interface VehicleColumn {
-//     car: Car
-//     motor: Vehicle
-//     scooter: Vehicle
-//     bike: number;
-//     publicTransport: number;
-// }
+export interface YearReportDistance {
+    name: string;
+    totalDistance: string;
+    business: number;
+}
 
 export interface YearReportInterface {
     businessVehicles: Record<string, number>
@@ -34,7 +21,7 @@ export class YearReportResponseData implements YearReportInterface {
         return this._businessVehicles;
     }
 
-    public set businessVehicles(value: Record<string, number>) {
+    private set businessVehicles(value: Record<string, number>) {
         this._businessVehicles = value;
     }
 
@@ -42,7 +29,7 @@ export class YearReportResponseData implements YearReportInterface {
     public get commutingVehicles(): Record<string, number> {
         return this._commutingVehicles;
     }
-    public set commutingVehicles(value: Record<string, number>) {
+    private set commutingVehicles(value: Record<string, number>) {
         this._commutingVehicles = value;
     }
 
@@ -50,7 +37,7 @@ export class YearReportResponseData implements YearReportInterface {
     public get totalEmission(): YearReportEmissionData {
         return this._totalEmission;
     }
-    public set totalEmission(value: YearReportEmissionData) {
+    private set totalEmission(value: YearReportEmissionData) {
         this._totalEmission = value;
     }
 
