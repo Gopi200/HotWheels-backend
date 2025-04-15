@@ -9,93 +9,96 @@ import { UserData } from "../model/userdata";
  * @author Finn Tigchelaar
  */
 export class UserController {
-    public constructor(private userService: UserService = new UserService()) { }
+	public constructor(private userService: UserService = new UserService()) {}
 
-    /**
-     * This will get the request and will sent a response for the login functionality.
-     * @param req The express request object
-     * @param res The express response object
-     * @author Finn Tigchelaar
-     */
-    public async login(req: Request, res: Response): Promise<void> {
-        try {
-            const requestBody: RequestBodyLogin = req.body;
-            const response: Result<ResponseBodyLogin> = await this.userService.handleLogin(requestBody.email, requestBody.password);
+	/**
+	 * This will get the request and will sent a response for the login functionality.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async login(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: RequestBodyLogin = req.body;
+			const response: Result<ResponseBodyLogin> = await this.userService.handleLogin(requestBody.email, requestBody.password);
 
-            if (response.isOk()) {
-                res.cookie("sessionId", response.unwrap().sessionId, { expires: new Date(response.unwrap().expiryTime) });
-                res.status(200).json({ role: response.unwrap().role });
-            } else {
-                const [errorcode, errormessage] = response.getErr();
-                res.status(errorcode).json(errormessage);
-            }
-        } catch (error: unknown) {
-            console.error(error);
-            res.status(500).json("Internal server error");
-        }
-    }
+			if (response.isOk()) {
+				res.cookie("sessionId", response.unwrap().sessionId, { expires: new Date(response.unwrap().expiryTime) });
+				res.status(200).json({ role: response.unwrap().role });
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch (error: unknown) {
+			console.error(error);
+			res.status(500).json("Internal server error");
+		}
+	}
 
-    /**
-     * This will get the request and will sent a response for the accountlist functionality.
-     * @param req The express request object
-     * @param res The express response object
-     * @author Finn Tigchelaar
-     */
-    public async accountListData(req: Request, res: Response): Promise<void> {
-        try {
-            const setNumber: number = +req.params.setNumber;
-            const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
+	/**
+	 * This will get the request and will sent a response for the accountlist functionality.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async accountListData(req: Request, res: Response): Promise<void> {
+		try {
+			const setNumber: number = +req.params.setNumber;
+			const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
 
-            if (response.isOk()) {
-                res.status(200).json(response.unwrap().map((user) => { return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role, emission: user.emission }; }));
-            } else {
-                const [errorcode, errormessage] = response.getErr();
-                res.status(errorcode).json(errormessage);
-            }
-        } catch (error) {
-            console.error(error);
-            res.status(500).json("Internal server error");
-        }
-    }
+			if (response.isOk()) {
+				res.status(200).json(
+					response.unwrap().map((user) => {
+						return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role, emission: user.emission };
+					})
+				);
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
 
-    /**
-     * This will get the request and will sent a response for the amount of the account list.
-     * @param _req The express request object
-     * @param res The express response object
-     * @author Finn Tigchelaar
-     */
-    public async accountListAmount(_req: Request, res: Response): Promise<void> {
-        try {
-            const response: Result<UserCount> = await this.userService.handleAccountAmount();
+	/**
+	 * This will get the request and will sent a response for the amount of the account list.
+	 * @param _req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async accountListAmount(_req: Request, res: Response): Promise<void> {
+		try {
+			const response: Result<UserCount> = await this.userService.handleAccountAmount();
 
-            if (response.isOk()) {
-                res.status(200).json(response.unwrap());
-            } else {
-                const [errorcode, errormessage] = response.getErr();
-                res.status(errorcode).json(errormessage);
-            }
-        } catch {
-            res.status(500).json("Internal server error");
-        }
-    }
+			if (response.isOk()) {
+				res.status(200).json(response.unwrap());
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
 
-    /**
-     * Deletes the given session.
-     * @param req The express request object
-     * @param res The express response object
-     * @author Robin Walthuis
-     */
-    public async logout(req: Request, res: Response): Promise<void> {
-        try {
-            const response: Result = this.userService.handleLogout(req.cookies.sessionId);
+	/**
+	 * Deletes the given session.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Robin Walthuis
+	 */
+	public async logout(req: Request, res: Response): Promise<void> {
+		try {
+			const response: Result = this.userService.handleLogout(req.cookies.sessionId);
 
-            if (response.isOk()) {
-                res.sendStatus(200);
-            } else {
-                res.sendStatus(response.getErr()[0]);
-            }
-        } catch {
-            res.sendStatus(500);
-        }
-    }
+			if (response.isOk()) {
+				res.sendStatus(200);
+			} else {
+				res.sendStatus(response.getErr()[0]);
+			}
+		} catch {
+			res.sendStatus(500);
+		}
+	}
 }
