@@ -3,6 +3,9 @@ import { getCookies } from "../util/cookies";
 import { Trip } from "../util/jsonobjects";
 import { TripService } from "../service/trip_service";
 
+/**
+ * @author Tin Nguyen
+ */
 export class TripController {
   private tripservice: TripService;
 

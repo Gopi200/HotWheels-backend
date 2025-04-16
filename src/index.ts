@@ -6,9 +6,9 @@ import adminRouter from "./routes/adminroutes";
 import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
 import { Server } from "http";
-import { TripController } from './controller/trip_controller';
-import { TripService } from './service/trip_service';
-import { TripMySql } from './data/models/trip_mysql';
+import { TripController } from "./controller/trip_controller";
+import { TripService } from "./service/trip_service";
+import { TripMySql } from "./data/models/trip_mysql";
 
 sequelizeSync();
 

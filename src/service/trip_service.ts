@@ -1,6 +1,9 @@
 import { Trip } from "../util/jsonobjects";
 import { TripMySql } from "../data/models/trip_mysql";
 
+/**
+ * @author Tin Nguyen
+ */
 export class TripService {
   private tripMySql: TripMySql;
 

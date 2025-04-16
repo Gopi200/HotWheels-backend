@@ -1,3 +1,7 @@
+/**
+ * @author Tin Nguyen
+ */
+
 export class TripBusinessModel {
   public email: string;
   public date: number;

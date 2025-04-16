@@ -29,3 +29,8 @@ export interface UserObject {
 	department: string;
 	hash: string;
 }
+
+export interface Trip {
+  days: { distance: number; emissionType: string; date: number }[];
+  business: boolean;
+}
