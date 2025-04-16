@@ -34,3 +34,26 @@ export interface Trip {
   days: { distance: number; emissionType: string; date: number }[];
   business: boolean;
 }
+
+/**
+ * An interface for the emission data of a user as received from the database.
+ * @author Robin Walthuis
+ */
+export interface EmissionData {
+	emission: number;
+	distance: number;
+}
+
+export interface TripData {
+	distance: number;
+	business: number;
+	emissionType: string;
+	date: number;
+}
+
+export interface TripResponseData {
+	distance: number;
+	business: boolean;
+	emissionType: string;
+	date: number;
+}

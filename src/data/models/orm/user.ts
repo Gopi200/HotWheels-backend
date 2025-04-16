@@ -1,7 +1,8 @@
-import { Column, DataType, ForeignKey, HasOne, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { Column, DataType, ForeignKey, HasMany, HasOne, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { DepartmentSequelizeObject } from "./department";
 import { UserRoleSequelizeObject } from "./userrole";
 import { PasswordSequelizeObject } from "./password";
+import { TripSequelizeObject } from "./trip";
 
 /**
  * ORM user table.
@@ -32,4 +33,8 @@ export class UserSequelizeObject extends Model {
 	@HasOne(() => PasswordSequelizeObject)
 	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Password: string;
+
+	@HasMany(() => TripSequelizeObject)
+	// eslint-disable-next-line @typescript-eslint/naming-convention
+	declare public Trip: string;
 }
