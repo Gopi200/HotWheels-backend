@@ -13,9 +13,9 @@ import { Session } from "./util/sessionmanager";
 
 declare module "express-serve-static-core" {
 	interface Request {
-	  session?: Session;
+		session?: Session;
 	}
-  }
+}
 
 sequelizeSync();
 

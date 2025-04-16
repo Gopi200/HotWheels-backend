@@ -27,7 +27,6 @@ export class EmissionSequelize implements EmissionDatabase {
 			where: {
 				[Op.and]: [
 					{
-						// eslint-disable-next-line @typescript-eslint/naming-convention
 						User_email: email
 					},
 					where(fn("YEAR", col("date")), year)

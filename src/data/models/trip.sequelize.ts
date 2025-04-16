@@ -16,7 +16,6 @@ export class TripSequelize implements TripDatabase {
 	public async getTripAmountByUser(email: string): Promise<Result<number>> {
 		const result: number = await TripSequelizeObject.count({
 			where: {
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				User_email: email
 			}
 		});
@@ -34,7 +33,6 @@ export class TripSequelize implements TripDatabase {
 	public async getTripSetByUser(email: string, setNumber: number): Promise<Result<Trip[]>> {
 		const resultArray: TripSequelizeObject[] = await TripSequelizeObject.findAll({
 			where: {
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				User_email: email
 			},
 			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], "date"],

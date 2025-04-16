@@ -5,7 +5,7 @@ import { TripSequelizeObject } from "./trip";
  * ORM EmissionType table.
  * @author Robin Walthuis
  */
-@Table({ tableName: "_emissiontype", timestamps: false })
+@Table({ tableName: "EmissionType", timestamps: false })
 export class EmissionTypeSequelizeObject extends Model {
 	@PrimaryKey
 	@Column({ type: DataType.STRING(45) })
@@ -15,6 +15,5 @@ export class EmissionTypeSequelizeObject extends Model {
 	declare public emission: number;
 
 	@HasMany(() => TripSequelizeObject)
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Trip: TripSequelizeObject[];
 }

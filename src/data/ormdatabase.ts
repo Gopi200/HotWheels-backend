@@ -36,7 +36,7 @@ export class SequelizeDatabase {
 			config.config({ path: "./config.env" });
 
 			SequelizeDatabase.sequelize = new Sequelize({
-				database: process.env.SCHEMA_RELATIONAL_DB,
+				database: process.env.SCHEMA_ORM_DB,
 				dialect: "mysql",
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,

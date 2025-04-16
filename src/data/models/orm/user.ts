@@ -8,7 +8,7 @@ import { TripSequelizeObject } from "./trip";
  * ORM user table.
  * @author Finn Tigchelaar
  */
-@Table({ tableName: "_user", timestamps: false })
+@Table({ tableName: "User", timestamps: false })
 export class UserSequelizeObject extends Model {
 	@PrimaryKey
 	@Column({ type: DataType.STRING(320) })
@@ -22,19 +22,15 @@ export class UserSequelizeObject extends Model {
 
 	@ForeignKey(() => UserRoleSequelizeObject)
 	@Column({ type: DataType.STRING(45) })
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public UserRole_name: string;
 
 	@ForeignKey(() => DepartmentSequelizeObject)
 	@Column({ type: DataType.STRING(45) })
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Department_name: string;
 
 	@HasOne(() => PasswordSequelizeObject)
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Password: string;
 
 	@HasMany(() => TripSequelizeObject)
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Trip: string;
 }

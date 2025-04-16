@@ -6,7 +6,7 @@ import { EmissionTypeSequelizeObject } from "./emissiontype";
  * ORM Trip table.
  * @author Robin Walthuis
  */
-@Table({ tableName: "_trip", timestamps: false })
+@Table({ tableName: "Trip", timestamps: false })
 export class TripSequelizeObject extends Model {
 	@Column({ type: DataType.INTEGER })
 	declare public distance: number;
@@ -17,21 +17,17 @@ export class TripSequelizeObject extends Model {
 
 	@ForeignKey(() => EmissionTypeSequelizeObject)
 	@Column({ type: DataType.STRING(45) })
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public EmissionType_name: string;
 
 	@BelongsTo(() => EmissionTypeSequelizeObject)
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public EmissionType: string;
 
 	@PrimaryKey
 	@ForeignKey(() => UserSequelizeObject)
 	@Column({ type: DataType.STRING(320) })
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public User_email: string;
 
 	@BelongsTo(() => UserSequelizeObject)
-	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public User: string;
 
 	@PrimaryKey
