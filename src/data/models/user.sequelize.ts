@@ -4,16 +4,15 @@ import { UserData } from "../../model/userdata";
 import { UserCount, UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
-import { col, Sequelize } from "sequelize";
+import { col, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
-import { SequelizeDatabase } from "../ormdatabase";
 
 /**
  * The sequelize class for users.
  * @author Finn Tigchelaar
  */
-export class UserSequilize implements UserDatabase {
+export class UserSequelize implements UserDatabase {
 	public constructor() {}
 
 	/**
@@ -53,8 +52,6 @@ export class UserSequilize implements UserDatabase {
 	 * @author Finn Tigchelaar
 	 */
 	public async getUsers(offset: number): Promise<Result<UserData[]>> {
-		const sequelize: Sequelize = SequelizeDatabase.getSequelize() as Sequelize;
-
 		const userSequelize: UserSequelizeObject[] = await UserSequelizeObject.findAll({
 			attributes: [
 				[col("Password.hash"), "hash"],
@@ -63,7 +60,7 @@ export class UserSequilize implements UserDatabase {
 				"lastName",
 				["UserRole_name", "role"],
 				["Department_name", "department"],
-				[sequelize.literal("ROUND(SUM(`Trip`.distance * `Trip->EmissionType`.emission)/1000, 1)"), "emission"]
+				[literal("ROUND(SUM(`Trip`.distance * `Trip->EmissionType`.emission)/1000, 1)"), "emission"]
 			],
 			include: [
 				{
@@ -93,17 +90,14 @@ export class UserSequilize implements UserDatabase {
 		});
 
 		if (userSequelize) {
-			const user: UserObject[] = userSequelize.map((user) => {
-				return user.get();
+			const users: UserData[] = userSequelize.map((user) => {
+				const u: UserObject = user.get();
+				return new UserData(u.email, u.hash, u.role, u.firstName, u.lastName, u.department, u.emission);
 			});
-			return new Ok(
-				user.map((user) => {
-					return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
-				})
-			);
+			return new Ok(users);
 		}
 
-		return new Err(401, "Invalid email/password");
+		return new Err(204);
 	}
 
 	/**

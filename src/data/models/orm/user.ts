@@ -37,7 +37,4 @@ export class UserSequelizeObject extends Model {
 	@HasMany(() => TripSequelizeObject)
 	// eslint-disable-next-line @typescript-eslint/naming-convention
 	declare public Trip: string;
-
-	declare public emission: number;
-	declare public something: number;
 }

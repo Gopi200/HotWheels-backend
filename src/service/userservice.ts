@@ -3,7 +3,7 @@ import * as passwordUtil from "../util/password";
 import { Err, Ok, Result } from "../util/result";
 import { ReturnBody, SessionManager } from "../util/sessionmanager";
 import { UserMysql } from "../data/models/usermysql";
-import { UserSequilize } from "../data/models/user.sequelize";
+import { UserSequelize } from "../data/models/user.sequelize";
 import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 
@@ -23,7 +23,7 @@ export class UserService {
 		if (databaseUserObject) {
 			this.databaseUserObject = databaseUserObject;
 		} else {
-			this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequilize() : new UserMysql();
+			this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequelize() : new UserMysql();
 		}
 	}
 
@@ -55,12 +55,12 @@ export class UserService {
 
 	/**
 	 * Handles the business logic of the accountlist.
-	 * @param id is the id of the page in the frontend.
+	 * @param pageId is the id of the page in the frontend.
 	 * @returns a userdata object array
 	 * @author Finn Tigchelaar
 	 */
-	public async handleAccounts(id: number): Promise<Result<UserData[]>> {
-		const offset: number = id * 50;
+	public async handleAccounts(pageId: number): Promise<Result<UserData[]>> {
+		const offset: number = pageId * 50;
 		return this.databaseUserObject.getUsers(offset);
 	}
 
@@ -82,8 +82,8 @@ export class UserService {
 	public handleLogout(sessionId: string): Result {
 		const sessionManager: SessionManager = SessionManager.initializer();
 
-		if (sessionManager.validateSession(sessionId)) {
-			SessionManager.initializer().deleteSession(sessionId);
+		if (sessionManager.getInfoBySession(sessionId)) {
+			sessionManager.deleteSession(sessionId);
 			return new Ok();
 		} else {
 			return new Err(401);

@@ -1,19 +1,19 @@
 import { expect } from "chai";
 import { it, describe, beforeEach, afterEach } from "mocha";
 import * as sinon from "sinon";
-import { UserSequilize } from "../../src/data/models/user.sequelize";
+import { UserSequelize } from "../../src/data/models/user.sequelize";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { Ok, Err, Result } from "../../src/util/result";
 import { UserObject } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 
 describe("UserSequilize", () => {
-	let userSequelize: UserSequilize;
+	let userSequelize: UserSequelize;
 	let findOneStub: sinon.SinonStub;
 
 	// Initialize the UserSequilize and mock dependencies before each test
 	beforeEach(() => {
-		userSequelize = new UserSequilize();
+		userSequelize = new UserSequelize();
 		findOneStub = sinon.stub(UserSequelizeObject, "findOne");
 	});
 

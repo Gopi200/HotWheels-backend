@@ -4,7 +4,6 @@ import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
 import { UserController } from "../controller/usercontroller";
 
-
 const admin: Router = Router();
 const departmentListController: DepartmentListClassController = new DepartmentListClassController();
 const userController: UserController = new UserController();
@@ -16,7 +15,7 @@ admin.use(loginMiddleware(["ADMIN"])); //if session Id does not Have ADMIN, not 
  * @author Noah Benabdallah
  */
 admin.get("/department-list", (req, res) => {
-    departmentListController.getDepartments(req, res);
+	departmentListController.getDepartments(req, res);
 });
 
 // admin.put("/department-list", (req, res) => {
@@ -28,11 +27,11 @@ admin.get("/department-list", (req, res) => {
 // });
 
 admin.get("/accountlist/amount", (req, res) => {
-    userController.accountListAmount(req, res);
+	userController.getAccountListAmount(req, res);
 });
 
 admin.get("/accountlist/:setNumber", (req, res) => {
-    userController.accountListData(req, res);
+	userController.getAccountListData(req, res);
 });
 
 export default admin;

@@ -40,7 +40,7 @@ export class UserController {
 	 * @param res The express response object
 	 * @author Finn Tigchelaar
 	 */
-	public async accountListData(req: Request, res: Response): Promise<void> {
+	public async getAccountListData(req: Request, res: Response): Promise<void> {
 		try {
 			const setNumber: number = +req.params.setNumber;
 			const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
@@ -66,7 +66,7 @@ export class UserController {
 	 * @param res The express response object
 	 * @author Finn Tigchelaar
 	 */
-	public async accountListAmount(_req: Request, res: Response): Promise<void> {
+	public async getAccountListAmount(_req: Request, res: Response): Promise<void> {
 		try {
 			const response: Result<UserCount> = await this.userService.handleAccountAmount();
 

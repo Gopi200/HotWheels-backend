@@ -9,7 +9,7 @@ describe("EmissionController", () => {
 
 	beforeEach(() => {
 		//TODO create a new user, give them some trips, test if the right trips get returned
-		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
+		sessionId = SessionManager.initializer().createSession("test@test.com", "ADMIN").expect("Could not create session").sessionId;
 	});
 
 	afterEach(() => {

@@ -11,78 +11,75 @@ import { UserCount, UserObject } from "../../util/jsonobjects";
  * @author Finn Tigchelaar
  */
 export class UserMysql implements UserDatabase {
-    /**
-     * Gets user data from the MySQL database.
-     * @param email The email of the user being requested
-     * @returns A result containing the data of the user
-     * @author Finn Tigchelaar
-     */
-    public async getUserByEmail(email: string): Promise<Result<UserData>> {
-        const pool: Pool = RelationalDatabase.getPool() as Pool;
+	/**
+	 * Gets user data from the MySQL database.
+	 * @param email The email of the user being requested
+	 * @returns A result containing the data of the user
+	 * @author Finn Tigchelaar
+	 */
+	public async getUserByEmail(email: string): Promise<Result<UserData>> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-        const [results] = await pool
-            .promise()
-            .execute<
-                RowDataPacket[]
-            >("SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department, Password.hash FROM User JOIN Password ON Password.User_email = User.email WHERE User.email = ?;", [email]);
-        const result: UserObject = results[0] as UserObject;
+		const [results] = await pool
+			.promise()
+			.execute<
+				RowDataPacket[]
+			>("SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department, Password.hash FROM User JOIN Password ON Password.User_email = User.email WHERE User.email = ?;", [email]);
+		const result: UserObject = results[0] as UserObject;
 
-        if (result != null || result != undefined) {
-            const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
-            return new Ok(userData);
-        }
+		if (result !== null && result !== undefined) {
+			const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
+			return new Ok(userData);
+		}
 
-        return new Err(401, "Invalid email/password");
-    }
+		return new Err(401, "Invalid email/password");
+	}
 
-    /**
-     * Function to get all users.
-     * @param offset Is the number to choose which set of accounts to pick.
-     * @returns A result containing userdata array.
-     * @author Finn Tigchelaar
-     */
-    public async getUsers(offset: number): Promise<Result<UserData[]>> {
-        const pool: Pool | null = RelationalDatabase.getPool();
+	/**
+	 * Function to get all users.
+	 * @param offset Is the number to choose which set of accounts to pick.
+	 * @returns A result containing userdata array.
+	 * @author Finn Tigchelaar
+	 */
+	public async getUsers(offset: number): Promise<Result<UserData[]>> {
+		const pool: Pool = RelationalDatabase.getPool()!;
 
-        if (pool != null) {
-            const [results] = await pool.promise().execute<RowDataPacket[]>(
-                `SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department , Password.hash, (
+		const [results] = await pool.promise().execute<RowDataPacket[]>(
+			`SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department , Password.hash, (
                 SELECT ROUND(SUM(distance * emission)/1000, 1) FROM HotWheels.Trip, HotWheels.EmissionType 
                 WHERE User_email=User.email AND HotWheels.EmissionType.name = EmissionType_name) AS emission FROM User
                 JOIN Password ON Password.User_email = User.email
                 ORDER BY lastName, firstName
-                LIMIT 50 OFFSET 0;`,
-                [offset.toString()]);
-            const result: UserObject[] = results as UserObject[];
+                LIMIT 50 OFFSET ?;`,
+			[offset.toString()]
+		);
+		const result: UserObject[] = results as UserObject[];
 
-            if (result != null && result != undefined) {
-                return new Ok((result).map((user) => { return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission); }));
-            }
+		if (result !== null && result !== undefined) {
+			return new Ok(
+				result.map((user) => {
+					return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
+				})
+			);
+		}
 
-            return new Err(204, "No accounts retrieved");
-        }
+		return new Err(204);
+	}
 
-        return new Err(500, "Internal server error");
-    }
+	/**
+	 * Function to get amount of users.
+	 * @returns a result containing a usercount.
+	 * @author Finn Tigchelaar
+	 */
+	public async getUsersAmount(): Promise<Result<UserCount>> {
+		const pool: Pool = RelationalDatabase.getPool()!;
 
-    /**
-     * Function to get amount of users.
-     * @returns a result containing a usercount.
-     * @author Finn Tigchelaar
-     */
-    public async getUsersAmount(): Promise<Result<UserCount>> {
-        const pool: Pool | null = RelationalDatabase.getPool();
+		const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
 
-        if (pool != null) {
-            const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
+		if (results[0] !== null && results[0] !== undefined) {
+			return new Ok(results[0] as UserCount);
+		}
 
-            if (results[0] != null && results[0] != undefined) {
-                return new Ok(results[0] as UserCount);
-            }
-
-            return new Err(204, "No count retrieved");
-        }
-
-        return new Err(500, "Internal server error");
-    }
+		return new Err(204);
+	}
 }

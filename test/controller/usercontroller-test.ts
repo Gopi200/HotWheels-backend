@@ -7,10 +7,10 @@ import express from "express";
 import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 import { SessionManager } from "../../src/util/sessionmanager";
-import { app as index } from "../../src";
+import { app } from "../../src";
 
 describe("UserController", () => {
-	let app: express.Application;
+	let application: express.Application;
 	let userService: sinon.SinonStubbedInstance<UserService>;
 	let sessionId: string;
 
@@ -20,11 +20,11 @@ describe("UserController", () => {
 		const userController: UserController = new UserController(userService as unknown as UserService);
 		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 
-		app = express();
-		app.use(express.json());
-		app.post("/login", (req, res) => userController.login(req, res));
-		app.get("/admin/accountlist/:setNumber", (req, res) => userController.accountListData(req, res));
-		app.get("/admin/accountlist/amount", (req, res) => userController.accountListAmount(req, res));
+		application = express();
+		application.use(express.json());
+		application.post("/login", (req, res) => userController.login(req, res));
+		application.get("/admin/accountlist/:setNumber", (req, res) => userController.getAccountListData(req, res));
+		application.get("/admin/accountlist/amount", (req, res) => userController.getAccountListAmount(req, res));
 	});
 
 	afterEach(() => {
@@ -34,7 +34,7 @@ describe("UserController", () => {
 	it("Should login successfully and set a cookie", async () => {
 		userService.handleLogin.resolves(new Ok({ sessionId: "12345", expiryTime: 111111111, role: "USER" }));
 
-		const response: Response = await request(app).post("/login").send({
+		const response: Response = await request(application).post("/login").send({
 			_email: "test@example.com",
 			_password: "Password123"
 		});
@@ -54,7 +54,7 @@ describe("UserController", () => {
 	it("Should return an error if login fails", async () => {
 		userService.handleLogin.resolves(new Err(401, "Invalid email/password"));
 
-		const response: Response = await request(app).post("/login").send({
+		const response: Response = await request(application).post("/login").send({
 			_email: "test@example.com",
 			_password: "WrongPassword"
 		});
@@ -68,7 +68,7 @@ describe("UserController", () => {
 	it("Should return 500 if an exception occurs on login", async () => {
 		userService.handleLogin.rejects(new Error("Internal server error"));
 
-		const response: Response = await request(app).post("/login").send({
+		const response: Response = await request(application).post("/login").send({
 			_email: "test@example.com",
 			_password: "Password123"
 		});
@@ -80,7 +80,7 @@ describe("UserController", () => {
 	});
 
 	it("Should return the amount of users", async () => {
-		const response: Response = await request(index)
+		const response: Response = await request(app)
 			.get("/admin/accountlist/amount")
 			.set("Cookie", [`sessionId=${sessionId}`]);
 
@@ -88,7 +88,7 @@ describe("UserController", () => {
 	});
 
 	it("Should return the list of users", async () => {
-		const response: Response = await request(index)
+		const response: Response = await request(app)
 			.get("/admin/accountlist/0")
 			.set("Cookie", [`sessionId=${sessionId}`]);
 
