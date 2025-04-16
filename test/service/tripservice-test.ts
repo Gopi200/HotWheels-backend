@@ -7,47 +7,47 @@ import { TripService } from "../../src/service/tripservice";
 import { Trip } from "../../src/model/trip";
 
 describe("TripService", () => {
-    let mockDatabase: TripDatabase;
-    let service: TripService;
-    let sessionManager: SessionManager;
+	let mockDatabase: TripDatabase;
+	let service: TripService;
+	let sessionManager: SessionManager;
 
-    beforeEach(() => {
-        mockDatabase = {
-            getTripAmountByUser: sinon.stub().resolves(new Ok),
-            getTripSetByUser: sinon.stub().resolves(new Ok)
-        };
-        service = new TripService(mockDatabase);
-        sessionManager = SessionManager.initializer();
-    });
+	beforeEach(() => {
+		mockDatabase = {
+			getTripAmountByUser: sinon.stub().resolves(new Ok()),
+			getTripSetByUser: sinon.stub().resolves(new Ok())
+		};
+		service = new TripService(mockDatabase);
+		sessionManager = SessionManager.initializer();
+	});
 
-    afterEach(() => {
-        sinon.restore();
-    });
+	afterEach(() => {
+		sinon.restore();
+	});
 
-    it("should return an error on a NaN set number", async () => {
-        sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", +"Not a number");
-        expect(result).to.be.instanceOf(Err);
-        expect(result.getErr()[0]).to.equal(400);
-    });
+	it("should return an error on a NaN set number", async () => {
+		sinon.stub(sessionManager, "getInfoBySession").returns({ email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity });
+		const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", +"Not a number");
+		expect(result).to.be.instanceOf(Err);
+		expect(result.getErr()[0]).to.equal(400);
+	});
 
-    it("should return an error on an out of bounds set number", async () => {
-        sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", Infinity);
-        expect(result).to.be.instanceOf(Err);
-        expect(result.getErr()[0]).to.equal(400);
-    });
+	it("should return an error on an out of bounds set number", async () => {
+		sinon.stub(sessionManager, "getInfoBySession").returns({ email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity });
+		const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", Infinity);
+		expect(result).to.be.instanceOf(Err);
+		expect(result.getErr()[0]).to.equal(400);
+	});
 
-    it("should return an error on a decimal set number", async () => {
-        sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", 3.1415);
-        expect(result).to.be.instanceOf(Err);
-        expect(result.getErr()[0]).to.equal(400);
-    });
+	it("should return an error on a decimal set number", async () => {
+		sinon.stub(sessionManager, "getInfoBySession").returns({ email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity });
+		const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", 3.1415);
+		expect(result).to.be.instanceOf(Err);
+		expect(result.getErr()[0]).to.equal(400);
+	});
 
-    it("should return an ok on a valid set number", async () => {
-        sinon.stub(sessionManager, "getInfoBySession").returns({email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity});
-        const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", 2025);
-        expect(result).to.be.instanceOf(Ok);
-    });
+	it("should return an ok on a valid set number", async () => {
+		sinon.stub(sessionManager, "getInfoBySession").returns({ email: "finn@hva.nl", role: "MEDEWERKER", expiryTime: Infinity });
+		const result: Result<Trip[]> = await service.getTripSetByUser("sessionId", 2025);
+		expect(result).to.be.instanceOf(Ok);
+	});
 });

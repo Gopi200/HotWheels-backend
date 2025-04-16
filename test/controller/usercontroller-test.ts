@@ -8,70 +8,64 @@ import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 
 describe("UserController", () => {
-    let app: express.Application;
-    let userService: sinon.SinonStubbedInstance<UserService>;
+	let app: express.Application;
+	let userService: sinon.SinonStubbedInstance<UserService>;
 
-    // Initialize the app and mock the UserService before each test
-    beforeEach(() => {
-        userService = sinon.createStubInstance(UserService);
-        const userController: UserController = new UserController(userService as unknown as UserService);
+	// Initialize the app and mock the UserService before each test
+	beforeEach(() => {
+		userService = sinon.createStubInstance(UserService);
+		const userController: UserController = new UserController(userService as unknown as UserService);
 
-        app = express();
-        app.use(express.json());
-        app.post("/login", (req, res) => userController.login(req, res));
-    });
+		app = express();
+		app.use(express.json());
+		app.post("/login", (req, res) => userController.login(req, res));
+	});
 
-    it("Should login successfully and set a cookie", async () => {
-        userService.handleLogin.resolves(new Ok({ sessionId: "12345", expiryTime: 111111111, role: "USER" }));
+	it("Should login successfully and set a cookie", async () => {
+		userService.handleLogin.resolves(new Ok({ sessionId: "12345", expiryTime: 111111111, role: "USER" }));
 
-        const response: Response = await request(app)
-            .post("/login")
-            .send({
-                _email: "test@example.com",
-                _password: "Password123"
-            });
+		const response: Response = await request(app).post("/login").send({
+			_email: "test@example.com",
+			_password: "Password123"
+		});
 
-        // Check if the status code is 200
-        expect(response.status).to.equal(200);
+		// Check if the status code is 200
+		expect(response.status).to.equal(200);
 
-        // Check if the response data is "USER"
-        expect(response.body.role).to.equal("USER");
+		// Check if the response data is "USER"
+		expect(response.body.role).to.equal("USER");
 
-        // Check if the session-cookie is set
-        const cookies:string = response.headers["set-cookie"];
-        expect(cookies).to.be.an("array");
-        expect(cookies[0]).to.include("sessionId=12345");
-    });
+		// Check if the session-cookie is set
+		const cookies: string = response.headers["set-cookie"];
+		expect(cookies).to.be.an("array");
+		expect(cookies[0]).to.include("sessionId=12345");
+	});
 
-    it("Should return an error if login fails", async () => {
-        userService.handleLogin.resolves(new Err(401, "Invalid email/password"));
+	it("Should return an error if login fails", async () => {
+		userService.handleLogin.resolves(new Err(401, "Invalid email/password"));
 
-        const response: Response = await request(app)
-            .post("/login")
-            .send({
-                _email: "test@example.com",
-                _password: "WrongPassword"
-            });
+		const response: Response = await request(app).post("/login").send({
+			_email: "test@example.com",
+			_password: "WrongPassword"
+		});
 
-        // Check if the status code is 401
-        expect(response.status).to.equal(401);
-        // Check if the response data is "Invalid email/password"
-        expect(response.body).to.equal("Invalid email/password");
-    });
+		// Check if the status code is 401
+		expect(response.status).to.equal(401);
+		// Check if the response data is "Invalid email/password"
+		expect(response.body).to.equal("Invalid email/password");
+	});
 
-    it("Should return 500 if an exception occurs", async () => {
-        userService.handleLogin.rejects(new Error("Internal server error"));
+	it("Should return 500 if an exception occurs", async () => {
+		userService.handleLogin.rejects(new Error("Internal server error"));
 
-        const response: Response = await request(app)
-            .post("/login")
-            .send({
-                _email: "test@example.com",
-                _password: "Password123"
-            });
+		const response: Response = await request(app).post("/login").send({
+			_email: "test@example.com",
+			_password: "Password123"
+		});
 
-        // Check if the status code is 500
-        expect(response.status).to.equal(500);
-        // Check if the response data is "Internal server error"
-        expect(response.body).to.equal("Internal server error");
-    });
+		// Check if the status code is 500
+		expect(response.status).to.equal(500);
+		// Check if the response data is "Internal server error"
+		expect(response.body).to.equal("Internal server error");
+	});
 });
