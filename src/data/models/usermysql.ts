@@ -91,7 +91,7 @@ export class UserMysql implements UserDatabase {
 	 * @returns a Ok or Err.
 	 * @author Finn Tigchelaar
 	 */
-	public async createUser(newAccount: AccountCreationData): Promise<Result<void>> {
+	public async createUser(newAccount: AccountCreationData): Promise<Result> {
 		try {
 			const pool: Pool = RelationalDatabase.getPool() as Pool;
 

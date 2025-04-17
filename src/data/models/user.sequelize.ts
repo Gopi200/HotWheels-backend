@@ -121,12 +121,12 @@ export class UserSequelize implements UserDatabase {
 	 * @returns a Ok or Err.
 	 * @author Finn Tigchelaar
 	 */
-	public async createUser(newAccount: AccountCreationData): Promise<Result<void>> {
+	public async createUser(newAccount: AccountCreationData): Promise<Result> {
 		try {
 			await UserSequelizeObject.create({
 				email: newAccount.email,
-				firstname: newAccount.firstname,
-				lastname: newAccount.lastname,
+				firstName: newAccount.firstname,
+				lastName: newAccount.lastname,
 				// eslint-disable-next-line @typescript-eslint/naming-convention
 				Department_name: newAccount.department
 			});

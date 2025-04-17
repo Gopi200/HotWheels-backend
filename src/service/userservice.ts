@@ -89,7 +89,7 @@ export class UserService {
 
 		if (newAccount.newAccountVerify()) {
 			await newAccount.makeHash(newAccount.password);
-			const result: Result<void> = await this.databaseUserObject.createUser(newAccount);
+			const result: Result = await this.databaseUserObject.createUser(newAccount);
 
 			if (result.isOk()) {
 				return new Ok({ password: newAccount.password });
