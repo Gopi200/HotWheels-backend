@@ -5,22 +5,22 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { expect } from "chai";
 
 describe("EmissionController", () => {
-    let sessionId: string;
-    
-    beforeEach(() => {
-        //TODO create a new user, give them some trips, test if the right trips get returned
-        sessionId = SessionManager.initializer().createSession("test@test.com", "ADMIN").expect("Could not create session").sessionId;
-    });
+	let sessionId: string;
 
-    afterEach(() => {
-        SessionManager.initializer().deleteSession(sessionId);
-    });
+	beforeEach(() => {
+		//TODO create a new user, give them some trips, test if the right trips get returned
+		sessionId = SessionManager.initializer().createSession("test@test.com", "ADMIN").expect("Could not create session").sessionId;
+	});
 
-    it("Should return the emission and distance of a user", async () => {
+	afterEach(() => {
+		SessionManager.initializer().deleteSession(sessionId);
+	});
 
-        const response: Response = await request(app).get("/employee/emission/2025")
-        .set("Cookie", [`sessionId=${sessionId}`]);
+	it("Should return the emission and distance of a user", async () => {
+		const response: Response = await request(app)
+			.get("/employee/emission/2025")
+			.set("Cookie", [`sessionId=${sessionId}`]);
 
-        expect(response.status).to.equal(200);
-    });
+		expect(response.status).to.equal(200);
+	});
 });
