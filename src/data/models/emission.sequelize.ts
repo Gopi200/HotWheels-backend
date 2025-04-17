@@ -40,7 +40,7 @@ export class EmissionSequelize implements EmissionDatabase {
 		});
 
 		if (result) {
-			const resultData: EmissionData = result?.get();
+			const resultData: EmissionData = result.get();
 			const userEmission: UserEmission = new UserEmission(resultData.emission, resultData.distance);
 			return new Ok(userEmission);
 		} else {

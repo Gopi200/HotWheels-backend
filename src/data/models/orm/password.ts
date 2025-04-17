@@ -7,11 +7,11 @@ import { UserSequelizeObject } from "./user";
  */
 @Table({ tableName: "Password", timestamps: false })
 export class PasswordSequelizeObject extends Model {
+	@Column({ type: DataType.STRING(200) })
+	declare public hash: string;
+
 	@PrimaryKey
 	@ForeignKey(() => UserSequelizeObject)
 	@Column({ type: DataType.STRING(320) })
 	declare public User_email: string;
-
-	@Column({ type: DataType.STRING(200) })
-	declare public hash: string;
 }
