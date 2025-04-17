@@ -3,66 +3,75 @@
  * @author Finn Tigchelaar
  */
 export class UserData {
-    private _email: string;
-    private _password: string;
-    private _role: string;
-    private _firstname: string;
-    private _lastname: string;
-    private _department: string;
+	private _email: string;
+	private _password: string;
+	private _role: string;
+	private _firstname: string;
+	private _lastname: string;
+	private _department: string;
+	private _emission?: number;
 
-    /**
-     * Creates a instance of userdata.
-     * @param email is the email of the user.
-     * @param password is the password of the user.
-     * @param role is the role of the user.
-     * @param firstname is the firstname of the user.
-     * @param lastname is the lastname of the user.
-     * @param department is the department of the user.
-     * @author Finn Tigchelaar
-     */
-    public constructor(email: string, password: string, role: string, firstname: string, lastname: string, department: string) {
-        this._email = email;
-        this._password = password;
-        this._role = role;
-        this._firstname = firstname;
-        this._lastname = lastname;
-        this._department = department;
-    }
+	/**
+	 * Creates a instance of userdata.
+	 * @param email is the email of the user.
+	 * @param password is the password of the user.
+	 * @param role is the role of the user.
+	 * @param firstname is the firstname of the user.
+	 * @param lastname is the lastname of the user.
+	 * @param department is the department of the user.
+	 * @param emission is the emission of the user.
+	 * @author Finn Tigchelaar
+	 */
+	public constructor(email: string, password: string, role: string, firstname: string, lastname: string, department: string, emission?: number) {
+		this._email = email;
+		this._password = password;
+		this._role = role;
+		this._firstname = firstname;
+		this._lastname = lastname;
+		this._department = department;
+		this._emission = emission ?? 0;
+	}
 
-    public get email(): string {
-        return this._email;
-    }
-    private set email(value: string) {
-        this._email = value;
-    }
-    public get password(): string {
-        return this._password;
-    }
-    private set password(value: string) {
-        this._password = value;
-    }
-    public get role(): string {
-        return this._role;
-    }
-    private set role(value: string) {
-        this._role = value;
-    }
-    public get firstname(): string {
-        return this._firstname;
-    }
-    private set firstname(value: string) {
-        this._firstname = value;
-    }
-    public get lastname(): string {
-        return this._lastname;
-    }
-    private set lastname(value: string) {
-        this._lastname = value;
-    }
-    public get department(): string {
-        return this._department;
-    }
-    private set department(value: string) {
-        this._department = value;
-    }
+	public get email(): string {
+		return this._email;
+	}
+	private set email(value: string) {
+		this._email = value;
+	}
+	public get password(): string {
+		return this._password;
+	}
+	private set password(value: string) {
+		this._password = value;
+	}
+	public get role(): string {
+		return this._role;
+	}
+	private set role(value: string) {
+		this._role = value;
+	}
+	public get firstname(): string {
+		return this._firstname;
+	}
+	private set firstname(value: string) {
+		this._firstname = value;
+	}
+	public get lastname(): string {
+		return this._lastname;
+	}
+	private set lastname(value: string) {
+		this._lastname = value;
+	}
+	public get department(): string {
+		return this._department;
+	}
+	private set department(value: string) {
+		this._department = value;
+	}
+	public get emission(): number | undefined {
+		return this._emission;
+	}
+	private set emission(value: number | undefined) {
+		this._emission = value;
+	}
 }

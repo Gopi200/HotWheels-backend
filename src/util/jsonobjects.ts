@@ -28,6 +28,7 @@ export interface UserObject {
 	role: string;
 	department: string;
 	hash: string;
+	emission?: number;
 }
 
 /**
