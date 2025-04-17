@@ -7,7 +7,7 @@ import { Result } from "../../util/result";
  * @author Finn Tigchelaar
  */
 export interface UserDatabase {
-    getUserByEmail(email: string): Promise<Result<UserData>>;
-    getUsers(offset: number): Promise<Result<UserData[]>>;
-    getUsersAmount(): Promise<Result<UserCount>>;
+	getUserByEmail(email: string): Promise<Result<UserData>>;
+	getUsers(offset: number): Promise<Result<UserData[]>>;
+	getUsersAmount(): Promise<Result<UserCount>>;
 }

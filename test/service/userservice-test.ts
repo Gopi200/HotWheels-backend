@@ -5,7 +5,7 @@ import { UserService } from "../../src/service/userservice";
 import { UserMysql } from "../../src/data/models/usermysql";
 import { UserData } from "../../src/model/userdata";
 import { Ok, Err, Result } from "../../src/util/result";
-import { ReturnBody, SessionManager } from "../../src/util/sessionmanager";
+import { ReturnBody, Session, SessionManager } from "../../src/util/sessionmanager";
 import * as passwordUtil from "../../src/util/password";
 import { StubbedInstance } from "ts-sinon";
 import { ResponseBodyLogin } from "../util/jsonobjects";
@@ -65,7 +65,7 @@ describe("UserService", () => {
 	});
 
 	it("Should return an error if the session does not exist", async () => {
-		sessionManager.validateSession.returns(false);
+		sessionManager.getInfoBySession.returns(undefined as unknown as Session);
 
 		const result: Result = userService.handleLogout("nonexistentsession");
 
