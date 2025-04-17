@@ -39,6 +39,13 @@ export interface UserCount {
 	count: number;
 }
 
+export interface RequestBodyAccountCreation {
+	email: string;
+	firstname: string;
+	lastname: string;
+	department: string;
+}
+
 /**
  * An interface for the emission data of a user as received from the database.
  * @author Robin Walthuis
