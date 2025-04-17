@@ -38,6 +38,7 @@ export class EmissionSequelize implements EmissionDatabase {
 				[literal("ROUND(SUM(distance * emission)/1000, 1)"), "emission"]
 			]
 		});
+
 		const resultData: EmissionData = result?.get();
 		const userEmission: UserEmission = new UserEmission(resultData.emission, resultData.distance);
 
