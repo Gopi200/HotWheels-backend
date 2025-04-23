@@ -41,7 +41,7 @@ export class SequelizeDatabase {
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,
 				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject],
-				logging: false
+				logging: console.log
 			});
 		} catch (error) {
 			console.error(error);
