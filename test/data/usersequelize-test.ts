@@ -1,19 +1,19 @@
 import { expect } from "chai";
 import { it, describe, beforeEach, afterEach } from "mocha";
 import * as sinon from "sinon";
-import { UserSequilize } from "../../src/data/models/user.sequelize";
+import { UserSequelize } from "../../src/data/models/user.sequelize";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { Ok, Err, Result } from "../../src/util/result";
 import { UserObject } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 
 describe("UserSequilize", () => {
-	let userSequilize: UserSequilize;
+	let userSequelize: UserSequelize;
 	let findOneStub: sinon.SinonStub;
 
 	// Initialize the UserSequilize and mock dependencies before each test
 	beforeEach(() => {
-		userSequilize = new UserSequilize();
+		userSequelize = new UserSequelize();
 		findOneStub = sinon.stub(UserSequelizeObject, "findOne");
 	});
 
@@ -38,7 +38,7 @@ describe("UserSequilize", () => {
 		findOneStub.resolves(userSequelizeInstance);
 
 		// Call the readUser method
-		const result: Result<UserData> = await userSequilize.getUserByEmail("test@example.com");
+		const result: Result<UserData> = await userSequelize.getUserByEmail("test@example.com");
 
 		// Check if the result is an Ok object with the correct data
 		expect(result).to.be.instanceOf(Ok);
@@ -52,7 +52,7 @@ describe("UserSequilize", () => {
 		findOneStub.resolves(null);
 
 		// Call the readUser method
-		const result: Result<UserData> = await userSequilize.getUserByEmail("nonexistent@example.com");
+		const result: Result<UserData> = await userSequelize.getUserByEmail("nonexistent@example.com");
 
 		// Check if the result is an Err object with the correct error message
 		expect(result).to.be.instanceOf(Err);

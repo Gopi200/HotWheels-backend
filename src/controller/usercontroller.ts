@@ -1,7 +1,8 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, ResponseBodyLogin } from "../util/jsonobjects";
+import { RequestBodyLogin, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { Result } from "../util/result";
+import { UserData } from "../model/userdata";
 
 /**
  * This is controller class for the user.
@@ -24,6 +25,53 @@ export class UserController {
 			if (response.isOk()) {
 				res.cookie("sessionId", response.unwrap().sessionId, { expires: new Date(response.unwrap().expiryTime) });
 				res.status(200).json({ role: response.unwrap().role });
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request and will sent a response for the accountlist functionality.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async getAccountListData(req: Request, res: Response): Promise<void> {
+		try {
+			const setNumber: number = +req.params.setNumber;
+			const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
+
+			if (response.isOk()) {
+				res.status(200).json(
+					response.unwrap().map((user) => {
+						return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role, emission: user.emission };
+					})
+				);
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request and will sent a response for the amount of the account list.
+	 * @param _req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async getAccountListAmount(_req: Request, res: Response): Promise<void> {
+		try {
+			const response: Result<UserCount> = await this.userService.handleAccountAmount();
+
+			if (response.isOk()) {
+				res.status(200).json(response.unwrap());
 			} else {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
