@@ -12,5 +12,5 @@ export class UserRoleSequelizeObject extends Model {
 	declare public name: string;
 
 	@HasOne(() => UserSequelizeObject)
-	declare public User: string;
+	declare public User: UserSequelizeObject;
 }

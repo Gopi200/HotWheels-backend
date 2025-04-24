@@ -1,4 +1,4 @@
-import { Column, DataType, ForeignKey, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { AllowNull, Column, DataType, ForeignKey, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { UserSequelizeObject } from "./user";
 
 /**
@@ -7,6 +7,7 @@ import { UserSequelizeObject } from "./user";
  */
 @Table({ tableName: "Password", timestamps: false })
 export class PasswordSequelizeObject extends Model {
+	@AllowNull(false)
 	@Column({ type: DataType.STRING(200) })
 	declare public hash: string;
 

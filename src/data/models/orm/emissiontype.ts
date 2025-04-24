@@ -1,5 +1,6 @@
-import { Column, DataType, HasMany, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { AllowNull, Column, DataType, HasMany, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { TripSequelizeObject } from "./trip";
+import { CarSequelizeObject } from "./car";
 
 /**
  * ORM EmissionType table.
@@ -11,9 +12,13 @@ export class EmissionTypeSequelizeObject extends Model {
 	@Column({ type: DataType.STRING(45) })
 	declare public name: string;
 
+	@AllowNull(false)
 	@Column({ type: DataType.INTEGER })
 	declare public emission: number;
 
 	@HasMany(() => TripSequelizeObject)
 	declare public Trip: TripSequelizeObject[];
+
+	@HasMany(() => CarSequelizeObject)
+	declare public Car: CarSequelizeObject[];
 }
