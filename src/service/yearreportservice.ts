@@ -4,8 +4,6 @@ import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdata
 import { MysqlYearReportObject } from "../data/models/yearreportmysql";
 import { YearReportSequelize } from "../data/models/yearreport.sequelize";
 
-
-
 export class YearReportService {
 	private mysqlYearReportObject: YearReportDatabaseInteraction;
 

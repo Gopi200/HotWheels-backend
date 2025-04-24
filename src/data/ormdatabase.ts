@@ -45,7 +45,19 @@ export class SequelizeDatabase {
 				dialect: "mysql",
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,
-				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject, CarSequelizeObject, CarTypeSequelizeObject, LocationSequelizeObject, RentalSequelizeObject, UnavailabilitySequelizeObject],
+				models: [
+					UserRoleSequelizeObject,
+					UserSequelizeObject,
+					DepartmentSequelizeObject,
+					PasswordSequelizeObject,
+					TripSequelizeObject,
+					EmissionTypeSequelizeObject,
+					CarSequelizeObject,
+					CarTypeSequelizeObject,
+					LocationSequelizeObject,
+					RentalSequelizeObject,
+					UnavailabilitySequelizeObject
+				],
 				logging: false
 			});
 		} catch (error) {

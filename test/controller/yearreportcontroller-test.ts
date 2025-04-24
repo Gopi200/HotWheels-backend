@@ -5,20 +5,21 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { expect } from "chai";
 
 describe("yearReportController", () => {
-    let sessionId: string;
+	let sessionId: string;
 
-    beforeEach(() => {
-        sessionId = SessionManager.initializer().createSession("japiekrekel@test.com", "ADMIN").expect("Could not find unique session id.").sessionId;
-    });
+	beforeEach(() => {
+		sessionId = SessionManager.initializer().createSession("japiekrekel@test.com", "ADMIN").expect("Could not find unique session id.").sessionId;
+	});
 
-    afterEach(() => {
-        SessionManager.initializer().deleteSession(sessionId);
-    });
+	afterEach(() => {
+		SessionManager.initializer().deleteSession(sessionId);
+	});
 
-    it("Should return the vehicles and the totaldistance per vehicle", async () => {
-        const response: Response = await request(app).get("/admin/yearreport").set("Cookie", [`sessionId=${sessionId}`]);
+	it("Should return the vehicles and the totaldistance per vehicle", async () => {
+		const response: Response = await request(app)
+			.get("/admin/yearreport")
+			.set("Cookie", [`sessionId=${sessionId}`]);
 
-        expect(response.status).to.equal(200);
-    });
-
+		expect(response.status).to.equal(200);
+	});
 });

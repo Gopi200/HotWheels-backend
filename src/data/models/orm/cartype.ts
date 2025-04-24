@@ -7,10 +7,10 @@ import { CarSequelizeObject } from "./car";
  */
 @Table({ tableName: "CarType", timestamps: false })
 export class CarTypeSequelizeObject extends Model {
-    @PrimaryKey
-    @Column({ type: DataType.STRING(50) })
-    declare public name: string;
+	@PrimaryKey
+	@Column({ type: DataType.STRING(50) })
+	declare public name: string;
 
-    @HasMany(() => CarSequelizeObject)
-    declare public Car: CarSequelizeObject[];
+	@HasMany(() => CarSequelizeObject)
+	declare public Car: CarSequelizeObject[];
 }
