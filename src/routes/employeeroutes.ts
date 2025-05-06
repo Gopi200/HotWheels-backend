@@ -18,11 +18,11 @@ employee.get("/emission/:year", (req: Request, res: Response) => {
 const tripController: TripController = new TripController();
 
 employee.get("/trips/amount", (req: Request, res: Response) => {
-	tripController.getTripAmount(req, res);
+	tripController.getTripAmountByUser(req, res);
 });
 
 employee.get("/trips/:setNumber", (req: Request, res: Response) => {
-	tripController.getTrips(req, res);
+	tripController.getTripSetByUser(req, res);
 });
 
 export default employee;

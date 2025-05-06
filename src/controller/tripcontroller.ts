@@ -12,9 +12,9 @@ export class TripController {
 	 * @param res The express response object.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmount(req: Request, res: Response): Promise<void> {
+	public async getTripAmountByUser(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<number> = await this.tripService.getTripAmount(req.cookies.sessionId);
+			const response: Result<number> = await this.tripService.getTripAmountByUser(req.session!.email);
 
 			if (response.isOk()) {
 				const responseData: number = response.unwrap();
@@ -33,9 +33,9 @@ export class TripController {
 	 * @param res The express response object.
 	 * @author Robin Walthuis
 	 */
-	public async getTrips(req: Request, res: Response): Promise<void> {
+	public async getTripSetByUser(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<Trip[]> = await this.tripService.getTrips(req.cookies.sessionId, +req.params.setNumber);
+			const response: Result<Trip[]> = await this.tripService.getTripSetByUser(req.session!.email, +req.params.setNumber);
 
 			if (response.isOk()) {
 				const responseData: Trip[] = response.unwrap();
