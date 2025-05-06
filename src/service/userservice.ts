@@ -7,6 +7,8 @@ import { UserSequelize } from "../data/models/user.sequelize";
 import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 import { PasswordChange } from "../model/passwordchange";
+import { LoginData } from "../model/logindata";
+import { AccountCreationData } from "../model/accountcreationdata";
 
 /**
  * Is the service class for users.
@@ -36,7 +38,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleLogin(email: string, password: string): Promise<Result<ResponseBodyLogin>> {
-		const loginData: UserData = new UserData(email, password, "", "", "", "");
+		const loginData: LoginData = new LoginData(email, password);
 		const sessions: SessionManager = SessionManager.initializer();
 
 		if (loginData.verify()) {
@@ -97,6 +99,32 @@ export class UserService {
 		}
 
 		return this.databaseUserObject.updatePassword(passwords);
+	}
+
+	/**
+	 * Handles the business logic of the account creation.
+	 * @param email of the new account.
+	 * @param firstname of the new account.
+	 * @param lastname of the new account.
+	 * @param department of the new account.
+	 * @returns The password of the new account.
+	 * @author Finn Tigchelaar
+	 */
+	public async handleAccountCreation(email: string, firstname: string, lastname: string, department: string): Promise<Result<{ password: string }>> {
+		const newAccount: AccountCreationData = new AccountCreationData(email, firstname, lastname, department);
+
+		if (newAccount.newAccountVerify()) {
+			await newAccount.makeHash(newAccount.password);
+			const result: Result = await this.databaseUserObject.createUser(newAccount);
+
+			if (result.isOk()) {
+				return new Ok({ password: newAccount.password });
+			}
+
+			return new Err(...result.getErr());
+		}
+
+		return new Err(400, "Invalid credentials");
 	}
 
 	/**

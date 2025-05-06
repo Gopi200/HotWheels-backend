@@ -45,5 +45,6 @@ export function checkLoginStatus(req: express.Request, res: express.Response, ne
 		return;
 	}
 
+	req.session = sessionValue;
 	next();
 }

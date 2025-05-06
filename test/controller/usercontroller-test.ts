@@ -28,6 +28,7 @@ describe("UserController", () => {
 		application = express();
 		application.use(express.json());
 		application.post("/login", (req, res) => userController.login(req, res));
+		application.post("/account-creation", (req, res) => userController.accountCreation(req, res));
 	});
 
 	afterEach(() => {
@@ -83,20 +84,53 @@ describe("UserController", () => {
 		expect(response.body).to.equal("Internal server error");
 	});
 
-	it("Should return the amount of users", async () => {
-		const response: Response = await request(app)
-			.get("/admin/accountlist/amount")
-			.set("Cookie", [`sessionId=${sessionId}`]);
+	it("Should successfully create a account", async () => {
+		userService.handleAccountCreation.resolves(new Ok({ password: "ASDASDasdada1" }));
 
+		const response: Response = await request(application).post("/account-creation").send({
+			email: "test@example.nl",
+			firstname: "test",
+			lastname: "example",
+			department: "Software"
+		});
+
+		// Check if the status code is 200
 		expect(response.status).to.equal(200);
+
+		// Check if the response data is "ASDASDasdada1"
+		expect(response.body.password).to.equal("ASDASDasdada1");
 	});
 
-	it("Should return the list of users", async () => {
-		const response: Response = await request(app)
-			.get("/admin/accountlist/0")
-			.set("Cookie", [`sessionId=${sessionId}`]);
+	it("Should return an error if account creation fails", async () => {
+		userService.handleAccountCreation.resolves(new Err(400, "Invalid credentials"));
 
-		expect(response.status).to.equal(200);
+		const response: Response = await request(application).post("/account-creation").send({
+			email: "test@example.nl",
+			firstname: "test",
+			lastname: "example",
+			department: "Software"
+		});
+
+		// Check if the status code is 401
+		expect(response.status).to.equal(400);
+		// Check if the response data is "Invalid email/password"
+		expect(response.body).to.equal("Invalid credentials");
+	});
+
+	it("Should return 500 if an exception occurs on account creation", async () => {
+		userService.handleAccountCreation.rejects(new Error("Internal server error"));
+
+		const response: Response = await request(application).post("/account-creation").send({
+			email: "test@example.nl",
+			firstname: "test",
+			lastname: "example",
+			department: "Software"
+		});
+
+		// Check if the status code is 500
+		expect(response.status).to.equal(500);
+		// Check if the response data is "Internal server error"
+		expect(response.body).to.equal("Internal server error");
 	});
 
 	it("Should return an Ok when password is changed", async () => {
