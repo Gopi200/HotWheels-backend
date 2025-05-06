@@ -32,7 +32,7 @@ export class DepartmentListClassController {
 	}
 
 	/**
-	 * @param req is not being used
+	 * @param req has the body of the request
 	 * @param res is the response from the service layer
 	 * @author Noah Benabdallah
 	 */

@@ -35,6 +35,15 @@ export class UpdateDepartment{
 	public set oldName(value: string) {
 		this._oldName = value;
 	}
+
+	/**
+	 * @returns Whether the department name is valid.
+	 * @author Noah Benabdallah
+	 */
+	public isValide(): boolean {
+		//Public class member
+		return this._newName !== undefined && this._newName !== null && this._newName.trim() !== "";
+	}
 	
 }
 
@@ -55,7 +64,6 @@ export class Department {
 	}
 
 	/**
-	 * Verifies whether the department name is valid.
 	 * @returns Whether the department name is valid.
 	 * @author Noah Benabdallah
 	 */
