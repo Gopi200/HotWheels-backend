@@ -14,7 +14,7 @@ export class EmissionController {
 	 */
 	public async getUserEmission(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<UserEmission> = await this.emissionService.getEmissionByUserYear(req.cookies.sessionId, +req.params.year);
+			const response: Result<UserEmission> = await this.emissionService.getEmissionByUserYear(req.session!.email, +req.params.year);
 
 			if (response.isOk()) {
 				const responseData: UserEmission = response.unwrap();

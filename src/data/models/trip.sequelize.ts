@@ -13,10 +13,9 @@ export class TripSequelize implements TripDatabase {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmount(email: string): Promise<Result<number>> {
+	public async getTripAmountByUser(email: string): Promise<Result<number>> {
 		const result: number = await TripSequelizeObject.count({
 			where: {
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				User_email: email
 			}
 		});
@@ -31,10 +30,9 @@ export class TripSequelize implements TripDatabase {
 	 * @returns An array of at most 50 trips.
 	 * @author Robin Walthuis
 	 */
-	public async getTrips(email: string, setNumber: number): Promise<Result<Trip[]>> {
+	public async getTripSetByUser(email: string, setNumber: number): Promise<Result<Trip[]>> {
 		const resultArray: TripSequelizeObject[] = await TripSequelizeObject.findAll({
 			where: {
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				User_email: email
 			},
 			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], "date"],

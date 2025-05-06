@@ -27,7 +27,6 @@ export class EmissionSequelize implements EmissionDatabase {
 			where: {
 				[Op.and]: [
 					{
-						// eslint-disable-next-line @typescript-eslint/naming-convention
 						User_email: email
 					},
 					where(fn("YEAR", col("date")), year)
@@ -37,7 +36,7 @@ export class EmissionSequelize implements EmissionDatabase {
 				[fn("SUM", col("distance")), "distance"],
 				[literal("ROUND(SUM(distance * emission)/1000, 1)"), "emission"]
 			],
-			group: ["User_email"]
+			group: "User_email"
 		});
 
 		if (result) {

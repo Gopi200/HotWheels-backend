@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { DepartmentListClassController } from "../controller/deparmentcontroller";
+import { YearReportController } from "../controller/yearreportcontroller";
 import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
 import { UserController } from "../controller/usercontroller";
@@ -7,6 +8,7 @@ import { preflightMiddleware } from "../middleware/preflight";
 
 const admin: Router = Router();
 const departmentListController: DepartmentListClassController = new DepartmentListClassController();
+const yearreportController: YearReportController = new YearReportController();
 const userController: UserController = new UserController();
 
 admin.use(preflightMiddleware);
@@ -18,6 +20,10 @@ admin.use(loginMiddleware(["ADMIN"])); //if session Id does not Have ADMIN, not 
  */
 admin.get("/department-list", (req, res) => {
 	departmentListController.getDepartments(req, res);
+});
+
+admin.get("/yearreport", (req, res) => {
+	yearreportController.getYearReport(req, res);
 });
 
 // admin.put("/department-list", (req, res) => {
