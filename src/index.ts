@@ -9,6 +9,13 @@ import adminRouter from "./routes/adminroutes";
 import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
 import employee from "./routes/employeeroutes";
+import { Session } from "./util/sessionmanager";
+
+declare module "express-serve-static-core" {
+	interface Request {
+		session?: Session;
+	}
+}
 
 sequelizeSync();
 

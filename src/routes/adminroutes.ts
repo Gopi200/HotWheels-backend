@@ -18,7 +18,6 @@ admin.use(loginMiddleware(["ADMIN"])); //if session Id does not Have ADMIN, not 
  */
 admin.get("/department-list", (req, res) => {
 	departmentListController.getDepartments(req, res);
-	
 });
 
 admin.get("/yearreport", (req, res) => {

@@ -40,8 +40,7 @@ export default pluginTs.config({
 			"warn",
 			{
 				"variableDeclaration": true,
-				"memberVariableDeclaration": true,
-				"propertyDeclaration": true
+				"memberVariableDeclaration": true
 			}
 		],
 		"@typescript-eslint/no-empty-function": [
@@ -183,6 +182,94 @@ export default pluginTs.config({
 			"warn",
 			{
 				"tagSequence": [{ "tags": ["param", "returns", "author", "todo"] }]
+			}
+		]
+	}
+},
+{
+	"files": ["**/*.sequelize.ts"],
+	"rules": {
+		"@typescript-eslint/naming-convention": [
+			"warn",
+			{
+				"selector": "variable",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "function",
+				"format": ["strictCamelCase"]
+			},
+			{
+				"selector": "class",
+				"format": ["StrictPascalCase"]
+			},
+			{
+				"selector": "classMethod",
+				"format": ["strictCamelCase"]
+			},
+			{
+				"selector": "classProperty",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "parameter",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "parameterProperty",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "interface",
+				"format": ["StrictPascalCase"]
+			},
+		]
+	}
+},
+{
+	"files": ["**/orm/**/*.ts"],
+	"rules": {
+		"@typescript-eslint/naming-convention": [
+			"warn",
+			{
+				"selector": "variable",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "function",
+				"format": ["strictCamelCase"]
+			},
+			{
+				"selector": "class",
+				"format": ["StrictPascalCase"]
+			},
+			{
+				"selector": "classMethod",
+				"format": ["strictCamelCase"]
+			},
+			{
+				"selector": "parameter",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "parameterProperty",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "interface",
+				"format": ["StrictPascalCase"]
+			},
+			{
+				"selector": "objectLiteralMethod",
+				"format": ["strictCamelCase"],
+				"leadingUnderscore": "allow"
 			}
 		]
 	}
