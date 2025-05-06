@@ -1,11 +1,10 @@
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
-import { UserCount, UserObject } from "../../util/jsonobjects";
+import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { AccountCreationData } from "../../model/accountcreationdata";
-import { MysqlError } from "../interfaces/mysqlerror";
 import { col, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";

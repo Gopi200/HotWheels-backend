@@ -4,9 +4,8 @@ import { RowDataPacket } from "mysql2";
 import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
-import { UserCount, UserObject } from "../../util/jsonobjects";
+import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
-import { MysqlError } from "../interfaces/mysqlerror";
 
 /**
  * This is the mysql user class.

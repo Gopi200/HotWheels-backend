@@ -6,11 +6,10 @@ import { RelationalDatabase } from "../../src/data/relationaldatabase";
 import { Ok, Err, Result } from "../../src/util/result";
 import * as mysql from "mysql2";
 import { RowDataPacket, Pool } from "mysql2";
-import { UserObject } from "../../src/util/jsonobjects";
+import { UserObject, MysqlError } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 import { Pool as PromisePool } from "mysql2/promise";
 import { AccountCreationData } from "../../src/model/accountcreationdata";
-import { MysqlError } from "../../src/data/interfaces/mysqlerror";
 
 describe("UserMysql", () => {
 	let userMysql: UserMysql;

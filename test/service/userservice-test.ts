@@ -25,8 +25,8 @@ describe("UserService", () => {
 		sinon.stub(SessionManager, "initializer").returns(sessionManager as unknown as StubbedInstance<SessionManager>);
 		userService = new UserService(mysqlUserObject);
 		accountCreationData = sinon.createStubInstance(AccountCreationData);
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		sinon.stub<any, any>(AccountCreationData.prototype, "constructor").returns(accountCreationData);
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+		sinon.stub<AccountCreationData & { constructor: Function }, "constructor">(AccountCreationData.prototype, "constructor").returns(accountCreationData);
 	});
 
 	// Restore the original methods after each test
@@ -114,7 +114,7 @@ describe("UserService", () => {
 		expect(errorCode).to.equal(401);
 	});
 
-	it("Should return an error if data is not correct", async () => {
+	it("Should return an error if account creation data is not correct", async () => {
 		const newAccount: AccountCreationData = new AccountCreationData("test@example", "test", "example", "software");
 		sinon.stub(newAccount, "newAccountVerify").returns(false);
 

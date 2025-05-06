@@ -5,10 +5,9 @@ import { UserSequelize } from "../../src/data/models/user.sequelize";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { Ok, Err, Result } from "../../src/util/result";
-import { UserObject } from "../../src/util/jsonobjects";
+import { UserObject, MysqlError } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 import { AccountCreationData } from "../model/accountcreationdata";
-import { MysqlError } from "./interfaces/mysqlerror";
 
 describe("UserSequilize", () => {
 	let userSequelize: UserSequelize;
