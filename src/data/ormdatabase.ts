@@ -6,6 +6,11 @@ import { DepartmentSequelizeObject } from "./models/orm/department";
 import { PasswordSequelizeObject } from "./models/orm/password";
 import { TripSequelizeObject } from "./models/orm/trip";
 import { EmissionTypeSequelizeObject } from "./models/orm/emissiontype";
+import { CarSequelizeObject } from "./models/orm/car";
+import { CarTypeSequelizeObject } from "./models/orm/cartype";
+import { LocationSequelizeObject } from "./models/orm/location";
+import { RentalSequelizeObject } from "./models/orm/rental";
+import { UnavailabilitySequelizeObject } from "./models/orm/unavailability";
 
 export class SequelizeDatabase {
 	private static sequelize: Sequelize | null = null;
@@ -36,11 +41,23 @@ export class SequelizeDatabase {
 			config.config({ path: "./config.env" });
 
 			SequelizeDatabase.sequelize = new Sequelize({
-				database: process.env.SCHEMA_RELATIONAL_DB,
+				database: process.env.SCHEMA_ORM_DB,
 				dialect: "mysql",
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,
-				models: [UserRoleSequelizeObject, UserSequelizeObject, DepartmentSequelizeObject, PasswordSequelizeObject, TripSequelizeObject, EmissionTypeSequelizeObject],
+				models: [
+					UserRoleSequelizeObject,
+					UserSequelizeObject,
+					DepartmentSequelizeObject,
+					PasswordSequelizeObject,
+					TripSequelizeObject,
+					EmissionTypeSequelizeObject,
+					CarSequelizeObject,
+					CarTypeSequelizeObject,
+					LocationSequelizeObject,
+					RentalSequelizeObject,
+					UnavailabilitySequelizeObject
+				],
 				logging: false
 			});
 		} catch (error) {

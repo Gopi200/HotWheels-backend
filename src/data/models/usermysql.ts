@@ -4,7 +4,7 @@ import { RowDataPacket } from "mysql2";
 import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
-import { UserObject } from "../../util/jsonobjects";
+import { UserCount, UserObject } from "../../util/jsonobjects";
 
 /**
  * This is the mysql user class.
@@ -27,11 +27,59 @@ export class UserMysql implements UserDatabase {
 			>("SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department, Password.hash FROM User JOIN Password ON Password.User_email = User.email WHERE User.email = ?;", [email]);
 		const result: UserObject = results[0] as UserObject;
 
-		if (result != null || result != undefined) {
-			const userData: UserData = new UserData(result.email, result.hash, result.role);
+		if (result !== null && result !== undefined) {
+			const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
 			return new Ok(userData);
 		}
 
 		return new Err(401, "Invalid email/password");
+	}
+
+	/**
+	 * Function to get all users.
+	 * @param offset Is the number to choose which set of accounts to pick.
+	 * @returns A result containing userdata array.
+	 * @author Finn Tigchelaar
+	 */
+	public async getUsers(offset: number): Promise<Result<UserData[]>> {
+		const pool: Pool = RelationalDatabase.getPool()!;
+
+		const [results] = await pool.promise().execute<RowDataPacket[]>(
+			`SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department , Password.hash, (
+                SELECT ROUND(SUM(distance * emission)/1000, 1) FROM HotWheels.Trip, HotWheels.EmissionType 
+                WHERE User_email=User.email AND HotWheels.EmissionType.name = EmissionType_name) AS emission FROM User
+                JOIN Password ON Password.User_email = User.email
+                ORDER BY lastName, firstName
+                LIMIT 50 OFFSET ?;`,
+			[offset.toString()]
+		);
+		const result: UserObject[] = results as UserObject[];
+
+		if (result !== null && result !== undefined) {
+			return new Ok(
+				result.map((user) => {
+					return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
+				})
+			);
+		}
+
+		return new Err(204);
+	}
+
+	/**
+	 * Function to get amount of users.
+	 * @returns a result containing a usercount.
+	 * @author Finn Tigchelaar
+	 */
+	public async getUsersAmount(): Promise<Result<UserCount>> {
+		const pool: Pool = RelationalDatabase.getPool()!;
+
+		const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
+
+		if (results[0] !== null && results[0] !== undefined) {
+			return new Ok(results[0] as UserCount);
+		}
+
+		return new Err(204);
 	}
 }

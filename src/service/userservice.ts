@@ -3,8 +3,8 @@ import * as passwordUtil from "../util/password";
 import { Err, Ok, Result } from "../util/result";
 import { ReturnBody, SessionManager } from "../util/sessionmanager";
 import { UserMysql } from "../data/models/usermysql";
-import { UserSequilize } from "../data/models/user.sequelize";
-import { ResponseBodyLogin } from "../util/jsonobjects";
+import { UserSequelize } from "../data/models/user.sequelize";
+import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 
 /**
@@ -23,7 +23,7 @@ export class UserService {
 		if (databaseUserObject) {
 			this.databaseUserObject = databaseUserObject;
 		} else {
-			this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequilize() : new UserMysql();
+			this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequelize() : new UserMysql();
 		}
 	}
 
@@ -35,7 +35,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleLogin(email: string, password: string): Promise<Result<ResponseBodyLogin>> {
-		const loginData: UserData = new UserData(email, password);
+		const loginData: UserData = new UserData(email, password, "", "", "", "");
 		const sessions: SessionManager = SessionManager.initializer();
 
 		if (loginData.verify()) {
@@ -46,15 +46,31 @@ export class UserService {
 					const session: ReturnBody = sessions.createSession(result.unwrap().email, result.unwrap().role).unwrap();
 					const response: ResponseBodyLogin = { sessionId: session.sessionId, expiryTime: session.expiryTime, role: result.unwrap().role };
 					return new Ok(response);
-				} else {
-					return new Err(401, "Invalid email/password");
 				}
 			}
-
-			return new Err(...result.getErr());
 		}
 
 		return new Err(401, "Invalid email/password");
+	}
+
+	/**
+	 * Handles the business logic of the accountlist.
+	 * @param pageId is the id of the page in the frontend.
+	 * @returns a userdata object array
+	 * @author Finn Tigchelaar
+	 */
+	public async handleAccounts(pageId: number): Promise<Result<UserData[]>> {
+		const offset: number = pageId * 50;
+		return this.databaseUserObject.getUsers(offset);
+	}
+
+	/**
+	 * Handles the business logic of the accountlistamount.
+	 * @returns a usercount object.
+	 * @author Finn Tigchelaar
+	 */
+	public async handleAccountAmount(): Promise<Result<UserCount>> {
+		return this.databaseUserObject.getUsersAmount();
 	}
 
 	/**

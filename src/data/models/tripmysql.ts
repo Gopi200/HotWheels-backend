@@ -14,7 +14,7 @@ export class TripMysql implements TripDatabase {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmount(email: string): Promise<Result<number>> {
+	public async getTripAmountByUser(email: string): Promise<Result<number>> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 		const [result] = await pool.promise().execute<RowDataPacket[]>(`SELECT COUNT(*) AS amount FROM HotWheels.Trip WHERE User_email = ?`, [email]);
@@ -30,7 +30,7 @@ export class TripMysql implements TripDatabase {
 	 * @returns An array of at most 50 trips.
 	 * @author Robin Walthuis
 	 */
-	public async getTrips(email: string, setNumber: number): Promise<Result<Trip[]>> {
+	public async getTripSetByUser(email: string, setNumber: number): Promise<Result<Trip[]>> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 		const [result] = await pool

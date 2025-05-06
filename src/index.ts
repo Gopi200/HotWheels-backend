@@ -13,6 +13,13 @@ import { TripController } from "./controller/trip_controller";
 import { TripService } from "./service/trip_service";
 import { TripMySql } from "./data/models/trip_mysql";
 import employee from "./routes/employeeroutes";
+import { Session } from "./util/sessionmanager";
+
+declare module "express-serve-static-core" {
+	interface Request {
+		session?: Session;
+	}
+}
 
 sequelizeSync();
 

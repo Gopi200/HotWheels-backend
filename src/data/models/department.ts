@@ -17,7 +17,7 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 		const pool: Pool | null = RelationalDatabase.getPool();
 
 		if (pool !== null) {
-			const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `department`");
+			const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Department`");
 
 			if (results != null && results != undefined) {
 				return new Ok(

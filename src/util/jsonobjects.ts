@@ -28,6 +28,15 @@ export interface UserObject {
 	role: string;
 	department: string;
 	hash: string;
+	emission?: number;
+}
+
+/**
+ * Is the interface for the total users count from the database.
+ * @author Finn Tigchelaar
+ */
+export interface UserCount {
+	count: number;
 }
 
 export interface Trip {

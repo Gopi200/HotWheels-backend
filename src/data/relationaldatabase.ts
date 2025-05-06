@@ -37,7 +37,8 @@ export class RelationalDatabase {
 				database: process.env.SCHEMA_RELATIONAL_DB,
 				waitForConnections: RelationalDatabase.convertToBoolean(process.env.WAIT_FOR_CONNECTIONS_RELATIONAL_DB),
 				connectionLimit: parseInt(process.env.CONNECTION_LIMIT_RELATIONAL_DB || "10"),
-				queueLimit: parseInt(process.env.QUEUE_LIMIT_RELATIONAL_DB || "0")
+				queueLimit: parseInt(process.env.QUEUE_LIMIT_RELATIONAL_DB || "0"),
+				multipleStatements: true
 			});
 		} catch (error) {
 			console.error(error);
