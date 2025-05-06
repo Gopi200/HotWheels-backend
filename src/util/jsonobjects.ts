@@ -39,6 +39,13 @@ export interface UserCount {
 	count: number;
 }
 
+export interface RequestBodyAccountCreation {
+	email: string;
+	firstname: string;
+	lastname: string;
+	department: string;
+}
+
 /**
  * An interface for the emission data of a user as received from the database.
  * @author Robin Walthuis
@@ -60,4 +67,17 @@ export interface TripResponseData {
 	business: boolean;
 	emissionType: string;
 	date: number;
+}
+
+/**
+ * This is a standard mysql error
+ * @author Finn Tigchelaar
+ */
+export interface MysqlError {
+	error: string;
+	code: string;
+	errno: number;
+	sql: string;
+	sqlstate: string;
+	sqlmessage: string;
 }

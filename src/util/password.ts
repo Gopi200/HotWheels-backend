@@ -19,9 +19,9 @@ const scryptPromisified: (arg1: BinaryLike, arg2: BinaryLike, arg3: number) => P
  * @author Robin Walthuis
  */
 export async function hashWithArgon(password: string): Promise<string | null> {
-	let hash: string | null = null;
-	hash = await argon2.hash(password);
-	return hash;
+    let hash: string | null = null;
+    hash = await argon2.hash(password);
+    return hash;
 }
 
 /**
@@ -33,9 +33,9 @@ export async function hashWithArgon(password: string): Promise<string | null> {
  * @author Robin Walthuis
  */
 export async function verifyPasswordWithArgon(hash: string, password: string): Promise<boolean | null> {
-	let isValidPassword: boolean | null = null;
-	isValidPassword = await argon2.verify(hash, password);
-	return isValidPassword;
+    let isValidPassword: boolean | null = null;
+    isValidPassword = await argon2.verify(hash, password);
+    return isValidPassword;
 }
 
 /**
@@ -45,15 +45,15 @@ export async function verifyPasswordWithArgon(hash: string, password: string): P
  * @author Robin Walthuis
  */
 export function generateRandomString(): string {
-	// math.random() gebruikt een timestamp om de waarden te genereren. Als je
-	// weet wanneer de string ongeveer genereeert is, kun je hashes gaan genereren
-	// rond deze timestamp. nodejs biedt andere functies aan om betere random
-	// getallen te genereren.
-	let cryptographicallyStrongRandomString: string = "";
-	// gebruikt crypto.randomBytes() en converteer naar een hex-string. Speel met
-	// het argument totdat de test slaagt.
-	cryptographicallyStrongRandomString = randomBytes(16).toString("hex");
-	return cryptographicallyStrongRandomString;
+    // math.random() gebruikt een timestamp om de waarden te genereren. Als je
+    // weet wanneer de string ongeveer genereeert is, kun je hashes gaan genereren
+    // rond deze timestamp. nodejs biedt andere functies aan om betere random
+    // getallen te genereren.
+    let cryptographicallyStrongRandomString: string = "";
+    // gebruikt crypto.randomBytes() en converteer naar een hex-string. Speel met
+    // het argument totdat de test slaagt.
+    cryptographicallyStrongRandomString = randomBytes(16).toString("hex");
+    return cryptographicallyStrongRandomString;
 }
 
 // Nu kun je met argon2 veilig hashes genereren en je kunt random strings
@@ -68,16 +68,16 @@ export function generateRandomString(): string {
  * @author Robin Walthuis
  */
 export async function hashPassword(password: string): Promise<string> {
-	let salt: string = "";
-	let saltWithHash: string = "";
+    let salt: string = "";
+    let saltWithHash: string = "";
 
-	// hash het password en geeft <salt>:<hash> terug
+    // hash het password en geeft <salt>:<hash> terug
 
-	salt = generateRandomString();
-	const hashBuffer: Buffer = await scryptPromisified(password, salt, 64);
-	const hash: string = hashBuffer.toString("hex");
-	saltWithHash = salt + ":" + hash;
-	return saltWithHash;
+    salt = generateRandomString();
+    const hashBuffer: Buffer = await scryptPromisified(password, salt, 64);
+    const hash: string = hashBuffer.toString("hex");
+    saltWithHash = salt + ":" + hash;
+    return saltWithHash;
 }
 
 /**
@@ -89,7 +89,7 @@ export async function hashPassword(password: string): Promise<string> {
  * @author Robin Walthuis
  */
 export async function verifyPassword(saltWithHash: string, passwordToVerify: string): Promise<boolean> {
-	const [salt, hash] = saltWithHash.split(":");
-	const hashBuffer: Buffer = await scryptPromisified(passwordToVerify, salt, 64);
-	return hash == hashBuffer.toString("hex");
+    const [salt, hash] = saltWithHash.split(":");
+    const hashBuffer: Buffer = await scryptPromisified(passwordToVerify, salt, 64);
+    return hash == hashBuffer.toString("hex");
 }
