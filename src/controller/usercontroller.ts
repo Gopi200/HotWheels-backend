@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
+import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 
@@ -72,6 +72,28 @@ export class UserController {
 
 			if (response.isOk()) {
 				res.status(200).json(response.unwrap());
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request and will send a response for if the password is changed.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async changePassword(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: RequestBodyPasswordChange = req.body;
+			const response: Result = await this.userService.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.cookies.sessionId);
+
+			if (response.isOk()) {
+				res.status(200);
 			} else {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);

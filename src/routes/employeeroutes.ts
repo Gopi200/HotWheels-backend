@@ -3,8 +3,10 @@ import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
 import { EmissionController } from "../controller/emissioncontroller";
 import { TripController } from "../controller/tripcontroller";
+import { UserController } from "../controller/usercontroller";
 
 const employee: Router = Router();
+const userController: UserController = new UserController();
 
 employee.use(cookieParser);
 employee.use(loginMiddleware(["MEDEWERKER", "MANAGEMENT", "ADMIN"]));
@@ -23,6 +25,10 @@ employee.get("/trips/amount", (req: Request, res: Response) => {
 
 employee.get("/trips/:setNumber", (req: Request, res: Response) => {
 	tripController.getTrips(req, res);
+});
+
+employee.patch("/password", (req: Request, res: Response) => {
+	userController.changePassword(req, res);
 });
 
 export default employee;

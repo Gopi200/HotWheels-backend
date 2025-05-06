@@ -61,3 +61,8 @@ export interface TripResponseData {
 	emissionType: string;
 	date: number;
 }
+
+export interface RequestBodyPasswordChange {
+	oldPassword: string;
+	newPassword: string;
+}

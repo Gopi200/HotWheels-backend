@@ -8,14 +8,19 @@ import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
+import { UserMysql } from "../../src/data/models/usermysql";
+import { UserData } from "../../src/model/userdata";
+import * as passwordUtil from "../../src/util/password";
 
 describe("UserController", () => {
 	let application: express.Application;
 	let userService: sinon.SinonStubbedInstance<UserService>;
 	let sessionId: string;
+	let mysqlUserObject: sinon.SinonStubbedInstance<UserMysql>;
 
 	// Initialize the app and mock the UserService before each test
 	beforeEach(() => {
+		mysqlUserObject = sinon.createStubInstance(UserMysql);
 		userService = sinon.createStubInstance(UserService);
 		const userController: UserController = new UserController(userService as unknown as UserService);
 		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
@@ -23,12 +28,11 @@ describe("UserController", () => {
 		application = express();
 		application.use(express.json());
 		application.post("/login", (req, res) => userController.login(req, res));
-		application.get("/admin/accountlist/:setNumber", (req, res) => userController.getAccountListData(req, res));
-		application.get("/admin/accountlist/amount", (req, res) => userController.getAccountListAmount(req, res));
 	});
 
 	afterEach(() => {
 		SessionManager.initializer().deleteSession(sessionId);
+		sinon.restore();
 	});
 
 	it("Should login successfully and set a cookie", async () => {
@@ -91,6 +95,24 @@ describe("UserController", () => {
 		const response: Response = await request(app)
 			.get("/admin/accountlist/0")
 			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return an Ok when password is changed", async () => {
+		const userData: UserData = new UserData("finn@hva.nl", "$2b$10$hashedpassword", "ADMIN", "test", "example", "software");
+		sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(true);
+
+		mysqlUserObject.getUserByEmail.resolves(new Ok(userData));
+		mysqlUserObject.updatePassword.resolves(new Ok());
+
+		const response: Response = await request(app)
+			.patch("/employee/password")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({
+				oldPassword: "ASDqwe123",
+				newPassword: "123qweASD"
+			});
 
 		expect(response.status).to.equal(200);
 	});
