@@ -126,13 +126,11 @@ export class UserSequelize implements UserDatabase {
 				email: newAccount.email,
 				firstName: newAccount.firstname,
 				lastName: newAccount.lastname,
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				Department_name: newAccount.department
 			});
 
 			await PasswordSequelizeObject.create({
 				hash: newAccount.hash,
-				// eslint-disable-next-line @typescript-eslint/naming-convention
 				User_email: newAccount.email
 			});
 
