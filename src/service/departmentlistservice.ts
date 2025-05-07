@@ -25,7 +25,7 @@ export class DepartmentListService {
 
 /**
  * @param nameData is of type DepartmentInterface
- * @returns the databse queary
+ * @returns the databse query
  * @author Noah Benabdallah
  */
 	public async updateDepartments(nameData: UpdateDepartmentInterface): Promise<Result<UpdateDepartment>>{
