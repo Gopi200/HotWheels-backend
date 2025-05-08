@@ -4,10 +4,12 @@ import { cookieParser } from "../middleware/cookies";
 import { EmissionController } from "../controller/emissioncontroller";
 import { TripController } from "../controller/tripcontroller";
 import { UserController } from "../controller/usercontroller";
+import { preflightMiddleware } from "../middleware/preflight";
 
 const employee: Router = Router();
 const userController: UserController = new UserController();
 
+employee.use(preflightMiddleware);
 employee.use(cookieParser);
 employee.use(loginMiddleware(["MEDEWERKER", "MANAGEMENT", "ADMIN"]));
 

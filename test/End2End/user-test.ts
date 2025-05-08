@@ -23,6 +23,7 @@ describe("User End2End tests", () => {
 
 	afterEach(() => {
 		sinon.restore();
+		SessionManager.initializer().deleteSession(sessionId);
 	});
 
 	it("Account creation e2e", async () => {
@@ -71,6 +72,45 @@ describe("User End2End tests", () => {
 		const response: Response = await request(app)
 			.get("/admin/accountlist/0")
 			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return 200 when password is changed", async () => {
+		const userSequelizeStub: sinon.SinonStubbedInstance<UserSequelizeObject> = sinon.createStubInstance(UserSequelizeObject);
+		userSequelizeStub.get.returns({
+			email: "finn@hva.nl",
+			hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc",
+			role: "ADMIN",
+			firstName: "test",
+			lastName: "example",
+			department: "Software"
+		});
+		sinon.stub(UserSequelizeObject, "findOne").resolves(userSequelizeStub as unknown as UserSequelizeObject);
+		sinon.stub(PasswordSequelizeObject, "update").resolves([1]);
+		pool.promise.returns({
+			execute: sinon.stub().resolves([
+				[
+					{
+						email: "finn@hva.nl",
+						hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc",
+						role: "ADMIN",
+						firstName: "test",
+						lastName: "example",
+						department: "Software"
+					}
+				],
+				[]
+			])
+		} as unknown as PromisePool);
+
+		const response: Response = await request(app)
+			.patch("/employee/password")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({
+				oldPassword: "ASDqwe123",
+				newPassword: "123qweASD"
+			});
 
 		expect(response.status).to.equal(200);
 	});

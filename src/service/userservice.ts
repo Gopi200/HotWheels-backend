@@ -1,7 +1,7 @@
 import { UserData } from "../model/userdata";
 import * as passwordUtil from "../util/password";
 import { Err, Ok, Result } from "../util/result";
-import { ReturnBody, Session, SessionManager } from "../util/sessionmanager";
+import { ReturnBody, SessionManager } from "../util/sessionmanager";
 import { UserMysql } from "../data/models/usermysql";
 import { UserSequelize } from "../data/models/user.sequelize";
 import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
@@ -80,19 +80,19 @@ export class UserService {
 	 * Handles the business logic of the password change.
 	 * @param oldPassword is the password the user already has.
 	 * @param newPassword is the new password the user wants.
-	 * @param sessionId is the sessionId of the user.
+	 * @param email is the email of the user.
 	 * @returns a result type.
 	 * @author Finn Tigchelaar
 	 */
-	public async handlePasswordChange(oldPassword: string, newPassword: string, sessionId: string): Promise<Result> {
-		const sessionInfo: Session = SessionManager.initializer().getInfoBySession(sessionId);
-		const passwords: PasswordChange = new PasswordChange(sessionInfo.email, oldPassword, newPassword);
+	public async handlePasswordChange(oldPassword: string, newPassword: string, email: string): Promise<Result> {
+		const passwords: PasswordChange = new PasswordChange(email, oldPassword);
+		await passwords.setHash(newPassword);
 
 		if (!passwords.verifyPassword(newPassword)) {
 			return new Err(400, "Does not meet the minimum requirements");
 		}
 
-		const result: Result<UserData> = await this.databaseUserObject.getUserByEmail(sessionInfo.email);
+		const result: Result<UserData> = await this.databaseUserObject.getUserByEmail(email);
 
 		if (!(await passwordUtil.verifyPasswordWithArgon(result.unwrap().password, oldPassword))) {
 			return new Err(400, "Invalid credentials");

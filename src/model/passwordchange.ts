@@ -5,11 +5,10 @@ export class PasswordChange {
 	private _oldPassword: string;
 	private _newPassword: string;
 
-	public constructor(email: string, oldPassword: string, newPassword: string) {
+	public constructor(email: string, oldPassword: string) {
 		this._email = email;
 		this._oldPassword = oldPassword;
 		this._newPassword = "";
-		this.setHash(newPassword);
 	}
 	public get email(): string {
 		return this._email;
@@ -46,13 +45,13 @@ export class PasswordChange {
 	 * @param newPassword is the password that the user want.
 	 * @author Finn Tigchelaar
 	 */
-	private async setHash(newPassword: string): Promise<void> {
+	public async setHash(newPassword: string): Promise<void> {
 		const hash: string | null = await hashWithArgon(newPassword);
 
 		if (hash === null) {
 			throw Error("Returns null");
 		}
 
-		this._newPassword = hash;
+		this.newPassword = hash;
 	}
 }

@@ -90,15 +90,18 @@ export class UserController {
 	public async changePassword(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyPasswordChange = req.body;
-			const response: Result = await this.userService.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.cookies.sessionId);
+			const response: Result = await this.userService.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.session!.email);
 
 			if (response.isOk()) {
-				res.status(200);
+				res.status(200).json({
+					reply: "success"
+				});
 			} else {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
 			}
-		} catch {
+		} catch (error) {
+			console.error(error);
 			res.status(500).json("Internal server error");
 		}
 	}
