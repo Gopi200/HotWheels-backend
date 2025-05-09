@@ -1,7 +1,7 @@
 import express from "express";
 import { DepartmentListService } from "../service/departmentlistservice";
 import { Result } from "../util/result";
-import { Department, UpdateDepartment, UpdateDepartmentInterface } from "../model/departments";
+import { Department, UpdateDepartmentInterface } from "../model/departments";
 
 export class DepartmentListClassController {
 	public constructor(private departmentListService: DepartmentListService = new DepartmentListService()) {}
@@ -28,6 +28,7 @@ export class DepartmentListClassController {
 			}
 		} catch {
 			res.status(500).json("Internal server error");
+		
 		}
 	}
 
@@ -38,8 +39,10 @@ export class DepartmentListClassController {
 	 */
 	public async updateDepartment(req: express.Request, res: express.Response): Promise<void>{
 		try {
+			
 			const requestBody: UpdateDepartmentInterface = req.body;
-			const response: Result<UpdateDepartment> = await this.departmentListService.updateDepartments(requestBody);
+			console.log(requestBody);
+			const response: Result = await this.departmentListService.updateDepartments(requestBody.oldName, requestBody.newName);
 
 			if (response.isOk()) {
 				res.status(200).json({ message: "Department updated" });
@@ -47,7 +50,8 @@ export class DepartmentListClassController {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
 			}
-		} catch {
+		} catch (error) {
+			console.error(error);
 			res.status(500).json("internal server error");
 		}
 	}

@@ -1,6 +1,6 @@
-import { assert } from "chai";
+import { assert, expect } from "chai";
 import { describe, it } from "mocha";
-import { Department } from "../../src/model/departments";
+import { Department, UpdateDepartment } from "../../src/model/departments";
 
 describe("create department object", () => {
 	it("isValid should return true if name is defined", () => {
@@ -16,5 +16,20 @@ describe("create department object", () => {
 	it("isValid should return false if name is undefined", () => {
 		const department: Department = new Department(undefined as unknown as string);
 		assert(!department.isValide());
+	});
+
+	it("Should return Err for empty newName", async () => {
+		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "");
+		expect(updateDepartment.isValide()).to.equal(false);
+	});
+
+	it("Should return Err for empty newName", async () => {
+		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "test");
+		expect(updateDepartment.isValide()).to.equal(false);
+	});
+
+	it("Should return Err for empty newName", async () => {
+		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "jantje");
+		expect(updateDepartment.isValide()).to.equal(true);
 	});
 });

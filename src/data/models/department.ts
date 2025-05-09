@@ -34,24 +34,20 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 	}
 
 	/**
-	 * @param oldName is a string
-	 * @param newName also a string
+	 * Updates the department and returns an Ok on succes.
+	 * @param updateDepartment is of type UpdateDepartment 
 	 * @returns new Ok with new instance of UpdateDepartment. 
 	 * @author Noah Benabdallah
 	 */
-	public async updateDepartments(oldName: string, newName: string): Promise<Result<UpdateDepartment>>{
-		const pool: Pool | null = RelationalDatabase.getPool();
+	public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result>{
+		const pool: Pool = RelationalDatabase.getPool()!;
 
-		if (pool !== null) {
-			const [result] = await pool.promise().execute<RowDataPacket[]>(`update department SET name = ? WHERE name = ?`, [newName, oldName]);
+		const [result] = await pool.promise().execute<RowDataPacket[]>(`update department SET name = ? WHERE name = ?`, [updateDepartment.newName, updateDepartment.oldName]);
 
-			if (result != null && result != undefined) {
-				return new Ok(new UpdateDepartment(oldName, newName) );
+			if (result !== null && result !== undefined) {
+				return new Ok();
 			} else {
 				return new Err(204, "No content");
 			}
-		}
-		
-		return new Err(500, "Internal server error");
 	}
 }

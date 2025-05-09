@@ -42,7 +42,7 @@ export class UpdateDepartment{
 	 */
 	public isValide(): boolean {
 		//Public class member
-		return this._newName !== undefined && this._newName !== null && this._newName.trim() !== "";
+		return this._newName !== undefined && this._newName !== null && this._newName.trim() !== "" && this._newName !== this._oldName;
 	}
 	
 }

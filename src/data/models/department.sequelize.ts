@@ -22,20 +22,19 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
     }
 
     /**
-     * @param oldName is the current name
-     * @param newName is de new name
+     * @param updateDepartment is of type UpdateDepartment class
      * @returns a new UpdateDepartment class on succes
      * @author Noah Benabdallah
      */
-    public async updateDepartments(oldName: string, newName: string): Promise<Result<UpdateDepartment>> {
+    public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result> {
         try {
             const [result]= await DepartmentSequelizeObject.update(
-                { name: newName },
-                { where: { name: oldName } }
+                { name: updateDepartment.newName },
+                { where: { name: updateDepartment.oldName } }
             );
 
             if (result > 0) {
-                return new Ok(new UpdateDepartment(oldName, newName));
+                return new Ok();
             } else {
                 return new Err(204, "No content");
             }

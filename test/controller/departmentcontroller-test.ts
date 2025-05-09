@@ -14,20 +14,20 @@ describe("departmentController", () => {
         departmentController = new DepartmentListClassController();
     });
 
-    it("gives a status 200 after a good request", async() => {
+    it("gives a status 200 after a good request", async () => {
         const req: express.Request = {
             body: { oldName: "Software", newName: "Patatje" }
         } as express.Request;
 
         let statusCode: number | undefined;
-        let responseData: any;
+        let responseData: unknown;
 
         const res: express.Response = {
             status(code: number) {
                 statusCode = code;
                 return this;
             },
-            json(data: any) {
+            json(data: unknown) {
                 responseData = data;
             }
         } as any;

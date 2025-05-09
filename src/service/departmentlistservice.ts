@@ -1,6 +1,6 @@
 import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
-import { Department, UpdateDepartment, UpdateDepartmentInterface } from "../model/departments";
-import { Result } from "../util/result";
+import { Department, UpdateDepartment } from "../model/departments";
+import { Err, Result } from "../util/result";
 import { MysqlDepartmentObject } from "../data/models/department";
 
 export class DepartmentListService {
@@ -24,12 +24,19 @@ export class DepartmentListService {
 	}
 
 /**
- * @param nameData is of type DepartmentInterface
+ * Sends the data after checking to the data layer. 
+ * @param oldName is a string
+ * @param newName is a sring
  * @returns the databse query
  * @author Noah Benabdallah
  */
-	public async updateDepartments(nameData: UpdateDepartmentInterface): Promise<Result<UpdateDepartment>>{
-		const { oldName, newName } = nameData;
-		return this.mysqlDepartmentObject.updateDepartments(oldName, newName);
+	public async updateDepartments(oldName: string, newName: string): Promise<Result>{
+		const updateDepartment: UpdateDepartment = new UpdateDepartment(oldName, newName);
+		
+		if (!updateDepartment.isValide()) {
+			return new Err(400, "Bad request");
+		}
+
+		return this.mysqlDepartmentObject.updateDepartments(updateDepartment);
 	}
 }
