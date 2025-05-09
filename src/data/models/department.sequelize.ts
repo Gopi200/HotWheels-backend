@@ -27,20 +27,17 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
      * @author Noah Benabdallah
      */
     public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result> {
-        try {
-            const [result]= await DepartmentSequelizeObject.update(
+        
+            const [result] = await DepartmentSequelizeObject.update(
                 { name: updateDepartment.newName },
                 { where: { name: updateDepartment.oldName } }
             );
 
-            if (result > 0) {
+            if (result !== 0) {
                 return new Ok();
             } else {
                 return new Err(204, "No content");
             }
-        } catch{
-            return new Err(500, "internal server error");
         }
 
     }
-}

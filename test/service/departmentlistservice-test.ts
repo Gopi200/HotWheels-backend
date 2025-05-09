@@ -73,7 +73,6 @@ describe("DepartmentListService", () => {
 
 	it("Should return Err for empty newName", async () => {
 		const updateDepartment: Result = await service.updateDepartments("test", "");
-
 		expect(updateDepartment).to.deep.equal(new Err(400, "Bad request"));
 	});
 

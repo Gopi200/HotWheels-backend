@@ -39,9 +39,7 @@ export class DepartmentListClassController {
 	 */
 	public async updateDepartment(req: express.Request, res: express.Response): Promise<void>{
 		try {
-			
 			const requestBody: UpdateDepartmentInterface = req.body;
-			console.log(requestBody);
 			const response: Result = await this.departmentListService.updateDepartments(requestBody.oldName, requestBody.newName);
 
 			if (response.isOk()) {

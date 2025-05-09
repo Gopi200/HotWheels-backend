@@ -23,12 +23,12 @@ describe("create department object", () => {
 		expect(updateDepartment.isValide()).to.equal(false);
 	});
 
-	it("Should return Err for empty newName", async () => {
+	it("Should return Err for the same name for newName", async () => {
 		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "test");
 		expect(updateDepartment.isValide()).to.equal(false);
 	});
 
-	it("Should return Err for empty newName", async () => {
+	it("Should return Ok for correct newName", async () => {
 		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "jantje");
 		expect(updateDepartment.isValide()).to.equal(true);
 	});

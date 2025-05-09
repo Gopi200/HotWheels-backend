@@ -27,7 +27,7 @@ describe("Department End2End tests", () => {
 
     it("Departments e2e", async () => {
         //arrange
-        sinon.stub(DepartmentSequelizeObject, "update").resolves();
+        sinon.stub(DepartmentSequelizeObject, "update").resolves([1]);
         pool.promise.returns({
             execute: sinon.stub().resolves([[], []])
         } as unknown as PromisePool);
