@@ -4,7 +4,9 @@ import { RowDataPacket } from "mysql2";
 import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
-import { UserCount, UserObject } from "../../util/jsonobjects";
+import { PasswordChange } from "../../model/passwordchange";
+import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
+import { AccountCreationData } from "../../model/accountcreationdata";
 
 /**
  * This is the mysql user class.
@@ -81,5 +83,44 @@ export class UserMysql implements UserDatabase {
 		}
 
 		return new Err(204);
+	}
+
+	/**
+	 * Changes the password of the user.
+	 * @param passwords is the object with the data needed to change the password.
+	 * @returns a type Result.
+	 * @author Finn Tigchelaar
+	 */
+	public async updatePassword(passwords: PasswordChange): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool()!;
+		await pool.promise().execute<RowDataPacket[]>("UPDATE Password SET hash = ? WHERE User_email = ?;", [passwords.newPassword, passwords.email]);
+		return new Ok();
+	}
+
+	/**
+	 * Creates a new account in the database.
+	 * @param newAccount data of the new account.
+	 * @returns a Ok or Err.
+	 * @author Finn Tigchelaar
+	 */
+	public async createUser(newAccount: AccountCreationData): Promise<Result> {
+		try {
+			const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+			await pool.promise().query<RowDataPacket[]>(
+				`INSERT INTO user(email, firstname, lastname, Department_name) VALUES(?, ?, ?, ?);
+                INSERT INTO password(hash, User_email) VALUES(?, ?);`,
+				[newAccount.email, newAccount.firstname, newAccount.lastname, newAccount.department, newAccount.hash, newAccount.email]
+			);
+			return new Ok();
+		} catch (error) {
+			const mysqlErr: MysqlError = error as MysqlError;
+
+			if (mysqlErr.errno === 1062) {
+				return new Err(409, "User already exists");
+			}
+
+			return new Err(500, "Internal server error");
+		}
 	}
 }

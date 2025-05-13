@@ -1,12 +1,14 @@
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
-import { UserCount, UserObject } from "../../util/jsonobjects";
+import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
+import { AccountCreationData } from "../../model/accountcreationdata";
 import { col, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
+import { PasswordChange } from "../../model/passwordchange";
 
 /**
  * The sequelize class for users.
@@ -109,7 +111,64 @@ export class UserSequelize implements UserDatabase {
 		const count: number = await UserSequelizeObject.count({
 			col: "email"
 		});
-		const userCount: UserCount = { count };
+		const userCount: UserCount = { count: count };
 		return new Ok(userCount);
+	}
+
+	/**
+	 * Changes the password of the user.
+	 * @param passwords is the object with the data needed to change the password.
+	 * @returns a type Result.
+	 * @author Finn Tigchelaar
+	 */
+	public async updatePassword(passwords: PasswordChange): Promise<Result> {
+		const result: [affectedCount: number] = await PasswordSequelizeObject.update(
+			{
+				hash: passwords.newPassword
+			},
+			{
+				where: {
+					User_email: passwords.email
+				}
+			}
+		);
+
+		if (result[0] === 0) {
+			throw new Error("Could not find the user");
+		}
+
+		return new Ok();
+	}
+
+	/**
+	 * Creates a new account in the database.
+	 * @param newAccount data of the new account.
+	 * @returns a Ok or Err.
+	 * @author Finn Tigchelaar
+	 */
+	public async createUser(newAccount: AccountCreationData): Promise<Result> {
+		try {
+			await UserSequelizeObject.create({
+				email: newAccount.email,
+				firstName: newAccount.firstname,
+				lastName: newAccount.lastname,
+				Department_name: newAccount.department
+			});
+
+			await PasswordSequelizeObject.create({
+				hash: newAccount.hash,
+				User_email: newAccount.email
+			});
+
+			return new Ok();
+		} catch (error) {
+			const mysqlErr: MysqlError = error as MysqlError;
+
+			if (mysqlErr.errno === 1062) {
+				return new Err(409, "User already exists");
+			}
+
+			return new Err(500, "Internal server error");
+		}
 	}
 }

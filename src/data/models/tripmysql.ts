@@ -37,7 +37,7 @@ export class TripMysql implements TripDatabase {
 			.promise()
 			.execute<
 				RowDataPacket[]
-			>(`SELECT distance, business, EmissionType_name AS emissionType, date FROM HotWheels.Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
+			>(`SELECT distance, business, EmissionType_name AS emissionType, UNIX_TIMESTAMP(date) AS date FROM HotWheels.Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
 		const resultValue: TripData[] = result as TripData[];
 
 		return new Ok(

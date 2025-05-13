@@ -1,3 +1,5 @@
+import { PasswordChange } from "../../model/passwordchange";
+import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserData } from "../../model/userdata";
 import { UserCount } from "../../util/jsonobjects";
 import { Result } from "../../util/result";
@@ -10,4 +12,6 @@ export interface UserDatabase {
 	getUserByEmail(email: string): Promise<Result<UserData>>;
 	getUsers(offset: number): Promise<Result<UserData[]>>;
 	getUsersAmount(): Promise<Result<UserCount>>;
+	updatePassword(passwords: PasswordChange): Promise<Result>;
+	createUser(newAccount: AccountCreationData): Promise<Result>;
 }
