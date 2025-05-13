@@ -25,14 +25,14 @@ export class UpdateDepartment{
 	public get newName(): string {
 		return this._newName;
 	}
-	public set newName(value: string) {
+	private set newName(value: string) {
 		this._newName = value;
 	}
 
 	public get oldName(): string {
 		return this._oldName;
 	}
-	public set oldName(value: string) {
+	private set oldName(value: string) {
 		this._oldName = value;
 	}
 
