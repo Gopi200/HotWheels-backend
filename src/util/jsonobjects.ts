@@ -69,6 +69,11 @@ export interface TripResponseData {
 	date: number;
 }
 
+export interface RequestBodyPasswordChange {
+	oldPassword: string;
+	newPassword: string;
+}
+
 /**
  * This is a standard mysql error
  * @author Finn Tigchelaar

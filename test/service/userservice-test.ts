@@ -182,4 +182,26 @@ describe("UserService", () => {
 		const [errorCode] = result.getErr();
 		expect(errorCode).to.equal(401);
 	});
+
+	it("Should return Ok object if the password has changed correctly", async () => {
+		mysqlUserObject.getUserByEmail.resolves(
+			new Ok(new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
+		);
+		mysqlUserObject.updatePassword.resolves(new Ok());
+
+		const result: Result = await userService.handlePasswordChange("ASDqwe123", "123qweASD", "test@example.com");
+
+		expect(result).to.deep.equal(new Ok());
+	});
+
+	it("Should return Err object if the new password is incorrect", async () => {
+		mysqlUserObject.getUserByEmail.resolves(
+			new Ok(new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
+		);
+		mysqlUserObject.updatePassword.resolves(new Ok());
+
+		const result: Result = await userService.handlePasswordChange("ASDqwe123", "hoiikbenfout", "test@example.com");
+
+		expect(result).to.deep.equal(new Err(400, "Does not meet the minimum requirements"));
+	});
 });

@@ -27,6 +27,7 @@ describe("UserController", () => {
 
 	afterEach(() => {
 		SessionManager.initializer().deleteSession(sessionId);
+		sinon.restore();
 	});
 
 	it("Should login successfully and set a cookie", async () => {

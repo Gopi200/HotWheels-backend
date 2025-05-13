@@ -8,6 +8,7 @@ import { AccountCreationData } from "../../model/accountcreationdata";
 import { col, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
+import { PasswordChange } from "../../model/passwordchange";
 
 /**
  * The sequelize class for users.
@@ -112,6 +113,31 @@ export class UserSequelize implements UserDatabase {
 		});
 		const userCount: UserCount = { count: count };
 		return new Ok(userCount);
+	}
+
+	/**
+	 * Changes the password of the user.
+	 * @param passwords is the object with the data needed to change the password.
+	 * @returns a type Result.
+	 * @author Finn Tigchelaar
+	 */
+	public async updatePassword(passwords: PasswordChange): Promise<Result> {
+		const result: [affectedCount: number] = await PasswordSequelizeObject.update(
+			{
+				hash: passwords.newPassword
+			},
+			{
+				where: {
+					User_email: passwords.email
+				}
+			}
+		);
+
+		if (result[0] === 0) {
+			throw new Error("Could not find the user");
+		}
+
+		return new Ok();
 	}
 
 	/**

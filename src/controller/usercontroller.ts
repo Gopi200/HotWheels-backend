@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyAccountCreation, RequestBodyLogin, ResponseBodyLogin, UserCount } from "../util/jsonobjects";
+import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 
@@ -77,6 +77,31 @@ export class UserController {
 				res.status(errorcode).json(errormessage);
 			}
 		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request and will send a response for if the password is changed.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async changePassword(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: RequestBodyPasswordChange = req.body;
+			const response: Result = await this.userService.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.session!.email);
+
+			if (response.isOk()) {
+				res.status(200).json({
+					reply: "success"
+				});
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch (error) {
+			console.error(error);
 			res.status(500).json("Internal server error");
 		}
 	}

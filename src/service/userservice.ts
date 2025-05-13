@@ -6,6 +6,7 @@ import { UserMysql } from "../data/models/usermysql";
 import { UserSequelize } from "../data/models/user.sequelize";
 import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
+import { PasswordChange } from "../model/passwordchange";
 import { LoginData } from "../model/logindata";
 import { AccountCreationData } from "../model/accountcreationdata";
 
@@ -73,6 +74,31 @@ export class UserService {
 	 */
 	public async handleAccountAmount(): Promise<Result<UserCount>> {
 		return this.databaseUserObject.getUsersAmount();
+	}
+
+	/**
+	 * Handles the business logic of the password change.
+	 * @param oldPassword is the password the user already has.
+	 * @param newPassword is the new password the user wants.
+	 * @param email is the email of the user.
+	 * @returns a result type.
+	 * @author Finn Tigchelaar
+	 */
+	public async handlePasswordChange(oldPassword: string, newPassword: string, email: string): Promise<Result> {
+		const passwords: PasswordChange = new PasswordChange(email, oldPassword);
+		await passwords.setHash(newPassword);
+
+		if (!passwords.verifyPassword(newPassword)) {
+			return new Err(400, "Does not meet the minimum requirements");
+		}
+
+		const result: Result<UserData> = await this.databaseUserObject.getUserByEmail(email);
+
+		if (!(await passwordUtil.verifyPasswordWithArgon(result.unwrap().password, oldPassword))) {
+			return new Err(400, "Invalid credentials");
+		}
+
+		return this.databaseUserObject.updatePassword(passwords);
 	}
 
 	/**

@@ -4,6 +4,7 @@ import { RowDataPacket } from "mysql2";
 import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
+import { PasswordChange } from "../../model/passwordchange";
 import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
 
@@ -82,6 +83,18 @@ export class UserMysql implements UserDatabase {
 		}
 
 		return new Err(204);
+	}
+
+	/**
+	 * Changes the password of the user.
+	 * @param passwords is the object with the data needed to change the password.
+	 * @returns a type Result.
+	 * @author Finn Tigchelaar
+	 */
+	public async updatePassword(passwords: PasswordChange): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool()!;
+		await pool.promise().execute<RowDataPacket[]>("UPDATE Password SET hash = ? WHERE User_email = ?;", [passwords.newPassword, passwords.email]);
+		return new Ok();
 	}
 
 	/**
