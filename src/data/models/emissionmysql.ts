@@ -29,7 +29,7 @@ export class EmissionMysql implements EmissionDatabase {
 		);
 
 		const result: EmissionData = results[0] as EmissionData;
-		const emission: UserEmission = new UserEmission(result.emission, result.distance);
+		const emission: UserEmission = new UserEmission(result.emission ?? 0, result.distance ?? 0);
 		return new Ok(emission);
 	}
 }
