@@ -8,17 +8,17 @@ import { NextFunction, Request, Response } from "express";
  * @author Robin Walthuis
  */
 export function preflightMiddleware(req: Request, res: Response, next: NextFunction): void {
-    if (req.method === "OPTIONS") {
-        const requestMethod: string | undefined = req.headers["access-control-request-method"];
+	if (req.method === "OPTIONS") {
+		const requestMethod: string | undefined = req.headers["access-control-request-method"];
 
-        if (requestMethod === undefined) {
-            res.sendStatus(400);
-        } else {
-            handleOptions(res, requestMethod);
-        }
-    } else {
-        next();
-    }
+		if (requestMethod === undefined) {
+			res.sendStatus(400);
+		} else {
+			handleOptions(res, requestMethod);
+		}
+	} else {
+		next();
+	}
 }
 
 /**
@@ -28,10 +28,10 @@ export function preflightMiddleware(req: Request, res: Response, next: NextFunct
  * @author Robin Walthuis
  */
 function handleOptions(res: Response, requestMethod: string): void {
-    const allowedPreflightMethods: string[] = ["POST", "PUT", "PATCH", "DELETE"];
+	const allowedPreflightMethods: string[] = ["POST", "PUT", "PATCH", "DELETE"];
 
-    if (allowedPreflightMethods.includes(requestMethod)) {
-        res.setHeader("Allow", requestMethod);
-        res.status(200).send(requestMethod);
-    }
+	if (allowedPreflightMethods.includes(requestMethod)) {
+		res.setHeader("Allow", requestMethod);
+		res.status(200).send(requestMethod);
+	}
 }

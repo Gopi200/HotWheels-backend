@@ -52,7 +52,7 @@ admin.get("/accountlist/:setNumber", (req, res) => {
  * @author Finn Tigchelaar
  */
 admin.post("/account-creation", (req, res) => {
-    userController.accountCreation(req, res);
+	userController.accountCreation(req, res);
 });
 
 export default admin;

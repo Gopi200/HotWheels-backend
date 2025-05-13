@@ -2,24 +2,24 @@ import config from "dotenv";
 import * as mysql2 from "mysql2";
 
 export class RelationalDatabase {
-    private static pool: mysql2.Pool | null = null;
+	private static pool: mysql2.Pool | null = null;
 
-    /**
-     * Gets the MySQL database singleton object.
-     * @returns The MySQL database object.
-     * @author Martijn Thorig
-     */
-    public static getPool(): mysql2.Pool | null {
-        try {
-            if (RelationalDatabase.pool == null) {
-                RelationalDatabase.initializeRelationalDatabase();
-            }
-        } catch (error) {
-            console.log(error);
-        }
+	/**
+	 * Gets the MySQL database singleton object.
+	 * @returns The MySQL database object.
+	 * @author Martijn Thorig
+	 */
+	public static getPool(): mysql2.Pool | null {
+		try {
+			if (RelationalDatabase.pool == null) {
+				RelationalDatabase.initializeRelationalDatabase();
+			}
+		} catch (error) {
+			console.log(error);
+		}
 
-        return RelationalDatabase.pool;
-    }
+		return RelationalDatabase.pool;
+	}
 
 	/**
 	 * Initializes the sequelize database.
@@ -45,23 +45,23 @@ export class RelationalDatabase {
 		}
 	}
 
-    /**
-     * Converts a string to a boolean.
-     * @param input The string to be converted to a boolean
-     * @returns The input string converted to a boolean
-     * @author Martijn Thorig
-     */
-    public static convertToBoolean(input: string | undefined): boolean | undefined {
-        let result: boolean = false;
+	/**
+	 * Converts a string to a boolean.
+	 * @param input The string to be converted to a boolean
+	 * @returns The input string converted to a boolean
+	 * @author Martijn Thorig
+	 */
+	public static convertToBoolean(input: string | undefined): boolean | undefined {
+		let result: boolean = false;
 
-        try {
-            if (input !== undefined) {
-                result = JSON.parse(input.toLowerCase());
-            }
-        } catch {
-            return result;
-        }
+		try {
+			if (input !== undefined) {
+				result = JSON.parse(input.toLowerCase());
+			}
+		} catch {
+			return result;
+		}
 
-        return result;
-    }
+		return result;
+	}
 }
