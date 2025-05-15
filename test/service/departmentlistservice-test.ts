@@ -1,7 +1,7 @@
 import { assert, expect } from "chai";
 import sinon, { SinonStubbedInstance } from "sinon";
 import { DepartmentListService } from "../../src/service/departmentlistservice";
-import { Ok, Result } from "../../src/util/result";
+import { Err, Ok, Result } from "../../src/util/result";
 import { Department } from "../../src/model/departments";
 import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 
@@ -11,9 +11,12 @@ describe("DepartmentListService", () => {
 
 	beforeEach(() => {
 		mockDatabase = {
-			getDepartments: sinon.stub()
+			getDepartments: sinon.stub(),
+			updateDepartments: sinon.stub()
 		} as SinonStubbedInstance<DepartmentDatabaseInteraction>;
 		service = new DepartmentListService(mockDatabase);
+
+		
 	});
 
 	afterEach(() => {
@@ -67,4 +70,16 @@ describe("DepartmentListService", () => {
 			}
 		}
 	});
+
+	it("Should return Err for empty newName", async () => {
+		const updateDepartment: Result = await service.updateDepartments("test", "");
+		expect(updateDepartment).to.deep.equal(new Err(400, "Bad request"));
+	});
+
+	it("Should return Ok for correct newName", async () => {
+		mockDatabase.updateDepartments.resolves(new Ok());
+		const updateDepartment: Result = await service.updateDepartments("test", "Patatje");
+		expect(updateDepartment).to.deep.equal(new Ok());
+	});
+
 });

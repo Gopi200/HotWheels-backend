@@ -1,5 +1,5 @@
 import { RelationalDatabase } from "../relationaldatabase";
-import { Department, DepartmentInterface } from "../../model/departments";
+import { Department, DepartmentInterface, UpdateDepartment} from "../../model/departments";
 import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RowDataPacket } from "mysql2";
 import { Err, Ok, Result } from "../../util/result";
@@ -31,5 +31,23 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 		}
 
 		return new Err(500, "Internal server error");
+	}
+
+	/**
+	 * Updates the department and returns an Ok on succes.
+	 * @param updateDepartment is of type UpdateDepartment 
+	 * @returns new Ok with new instance of UpdateDepartment. 
+	 * @author Noah Benabdallah
+	 */
+	public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result>{
+		const pool: Pool = RelationalDatabase.getPool()!;
+
+		const [result] = await pool.promise().execute<RowDataPacket[]>(`update department SET name = ? WHERE name = ?`, [updateDepartment.newName, updateDepartment.oldName]);
+
+			if (result !== null && result !== undefined) {
+				return new Ok();
+			} else {
+				return new Err(204, "No content");
+			}
 	}
 }

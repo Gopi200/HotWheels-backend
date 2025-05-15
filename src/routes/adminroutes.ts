@@ -26,9 +26,9 @@ admin.get("/yearreport", (req, res) => {
 	yearreportController.getYearReport(req, res);
 });
 
-// admin.put("/department-list", (req, res) => {
-//   res.send("Update Departments");
-// });
+admin.put("/department-list", (req, res) => {
+	departmentListController.updateDepartment(req, res);
+});
 
 // admin.delete("/department-list", (req, res) => {
 //   res.send("Delete Departments");

@@ -1,0 +1,25 @@
+<diagram program="umletino" version="15.1"><zoom_level>14</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>924</x><y>266</y><w>252</w><h>112</h></coordinates><panel_attributes>Department
+--
++constructor(name:string)
++isValide():boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>350</x><y>560</y><w>812</w><h>126</h></coordinates><panel_attributes>DepartmentListClassController
+--
++constructor(private departmentListService: DepartmentListService = new DepartmentListService())
++getDepartments(_req, res):Promise&lt;void&gt;
++updateDepartment(req, res)Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>196</x><y>266</y><w>756</w><h>560</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;promises instanceOf&gt;&gt;</panel_attributes><additional_attributes>520;10;10;10;10;260;110;260;110;330;110;260;10;260;10;380;190;380</additional_attributes></element><element><id>UMLClass</id><coordinates><x>350</x><y>728</y><w>882</w><h>126</h></coordinates><panel_attributes>DepartmentListService
+--
++constructor(mysqlDepartmentObject?: DepartmentDatabaseInteraction)
++getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;
++updateDepartments(nameData: UpdateDepartmentInterface): Promise&lt;Result&lt;UpdateDepartment&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1358</x><y>266</y><w>840</w><h>140</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+DepartmentDatabaseInteraction
+--
+getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;;
+	updateDepartments(oldName:string, newName:string): Promise&lt;Result&lt;UpdateDepartment&gt;&gt;
+
+style=wordwrap</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1358</x><y>490</y><w>644</w><h>140</h></coordinates><panel_attributes>MysqlDepartmentObject
+--
++constructor()
++getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;
++updateDepartments(oldName: string, newName: string): Promise&lt;Result&lt;UpdateDepartment&gt;&gt;
+
+style=wordwrap</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1988</x><y>406</y><w>196</w><h>196</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>120;10;120;120;10;120</additional_attributes></element></diagram>
