@@ -1,4 +1,4 @@
-import { Optional } from "sequelize";
+import { col, fn, Optional } from "sequelize";
 import { Trip } from "../../model/trip";
 import { MysqlError, TripData } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
@@ -36,7 +36,7 @@ export class TripSequelize implements TripDatabase {
 			where: {
 				User_email: email
 			},
-			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], "date", ["User_email", "email"]],
+			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], [fn("UNIX_TIMESTAMP", col("date")), "date"], ["User_email", "email"]],
 			limit: 50,
 			offset: setNumber * 50,
 			order: [
