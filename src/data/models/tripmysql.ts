@@ -4,6 +4,7 @@ import { TripDatabase } from "../interfaces/tripdatabase";
 import { RelationalDatabase } from "../relationaldatabase";
 import { Trip } from "../../model/trip";
 import { MysqlError, TripData } from "../../util/jsonobjects";
+import { handleSqlError } from "../../util/errorhandler";
 
 export class TripMysql implements TripDatabase {
 	public constructor() { }
@@ -65,13 +66,7 @@ export class TripMysql implements TripDatabase {
 				);
 			return new Ok();
 		} catch (error) {
-			const mysqlErr: MysqlError = error as MysqlError;
-
-			if (mysqlErr.errno === 1062) {
-				return new Err(409, "Trip already exists");
-			}
-
-			return new Err(500, "Internal server error");
+			return new Err(handleSqlError(error as MysqlError));
 		}
 	}
 }

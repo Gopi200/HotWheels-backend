@@ -7,6 +7,7 @@ import { UserDatabase } from "../interfaces/userdatabase";
 import { PasswordChange } from "../../model/passwordchange";
 import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
+import { handleSqlError } from "../../util/errorhandler";
 
 /**
  * This is the mysql user class.
@@ -114,13 +115,7 @@ export class UserMysql implements UserDatabase {
 			);
 			return new Ok();
 		} catch (error) {
-			const mysqlErr: MysqlError = error as MysqlError;
-
-			if (mysqlErr.errno === 1062) {
-				return new Err(409, "User already exists");
-			}
-
-			return new Err(500, "Internal server error");
+			return new Err(handleSqlError(error as MysqlError));
 		}
 	}
 }

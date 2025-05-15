@@ -1,9 +1,10 @@
-import { col, fn, Optional } from "sequelize";
+import { col, DatabaseError, fn, Optional } from "sequelize";
 import { Trip } from "../../model/trip";
-import { MysqlError, TripData } from "../../util/jsonobjects";
+import { TripData } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { TripSequelizeObject } from "./orm/trip";
+import { handleSequelizeError } from "../../util/errorhandler";
 
 export class TripSequelize implements TripDatabase {
 	public constructor() { }
@@ -64,13 +65,7 @@ export class TripSequelize implements TripDatabase {
 			await TripSequelizeObject.bulkCreate(trips.map((trip) => { return trip.asSequelizeInsertable(); }) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]);
 			return new Ok();
 		} catch (error) {
-			const mysqlErr: MysqlError = error as MysqlError;
-
-			if (mysqlErr.errno === 1062) {
-				return new Err(409, "Trip already exists");
-			}
-
-			return new Err(500, "Internal server error");
+			return new Err(handleSequelizeError(error as DatabaseError));
 		}
 	}
 }

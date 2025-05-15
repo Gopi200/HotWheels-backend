@@ -91,7 +91,7 @@ export interface RequestBodyPasswordChange {
  * This is a standard mysql error
  * @author Finn Tigchelaar
  */
-export interface MysqlError {
+export interface MysqlError extends Error {
 	error: string;
 	code: string;
 	errno: number;
