@@ -1,12 +1,12 @@
 import { Optional } from "sequelize";
 import { Trip } from "../../model/trip";
-import { TripData } from "../../util/jsonobjects";
-import { Ok, Result } from "../../util/result";
+import { MysqlError, TripData } from "../../util/jsonobjects";
+import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { TripSequelizeObject } from "./orm/trip";
 
 export class TripSequelize implements TripDatabase {
-	public constructor() {}
+	public constructor() { }
 
 	/**
 	 * Gets the amount of trips a user has from the sequelize database.
@@ -60,7 +60,17 @@ export class TripSequelize implements TripDatabase {
 	 * @author Robin Walthuis
 	 */
 	public async createTrips(trips: Trip[]): Promise<Result> {
-		await TripSequelizeObject.bulkCreate(trips.map((trip) => {return trip.asSequelizeInsertable();}) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]);
-		return new Ok();
+		try {
+			await TripSequelizeObject.bulkCreate(trips.map((trip) => { return trip.asSequelizeInsertable(); }) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]);
+			return new Ok();
+		} catch (error) {
+			const mysqlErr: MysqlError = error as MysqlError;
+
+			if (mysqlErr.errno === 1062) {
+				return new Err(409, "Trip already exists");
+			}
+
+			return new Err(500, "Internal server error");
+		}
 	}
 }

@@ -3,7 +3,7 @@ import { EmissionSequelize } from "../data/models/emission.sequelize";
 import { EmissionMysql } from "../data/models/emissionmysql";
 import { UserEmission } from "../model/useremission";
 import { Err, Result } from "../util/result";
-import { Validator } from "../util/validator";
+import { validatePositiveInteger } from "../util/validator";
 
 export class EmissionService {
 	private emissionDatabase: EmissionDatabase;
@@ -24,7 +24,7 @@ export class EmissionService {
 	 * @author Robin Walthuis
 	 */
 	public async getEmissionByUserYear(email: string, year: number): Promise<Result<UserEmission>> {
-		if (Validator.validateNumber(year)) {
+		if (validatePositiveInteger(year)) {
 			return this.emissionDatabase.getEmissionByUserYear(email, year);
 		} else {
 			return new Err(400);
