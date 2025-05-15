@@ -1,3 +1,4 @@
+import { Optional } from "sequelize";
 import { Trip } from "../../model/trip";
 import { TripData } from "../../util/jsonobjects";
 import { Ok, Result } from "../../util/result";
@@ -35,7 +36,7 @@ export class TripSequelize implements TripDatabase {
 			where: {
 				User_email: email
 			},
-			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], "date"],
+			attributes: ["distance", "business", ["EmissionType_name", "emissionType"], "date", ["User_email", "email"]],
 			limit: 50,
 			offset: setNumber * 50,
 			order: [
@@ -47,8 +48,19 @@ export class TripSequelize implements TripDatabase {
 		return new Ok(
 			resultArray.map((result) => {
 				const trip: TripData = result.get();
-				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date);
+				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date, email);
 			})
 		);
+	}
+
+	/**
+	 * Inserts an array of trips into the database.
+	 * @param trips The array of trips to be inserted.
+	 * @returns A result of whether the insertion worked.
+	 * @author Robin Walthuis
+	 */
+	public async createTrips(trips: Trip[]): Promise<Result> {
+		await TripSequelizeObject.bulkCreate(trips.map((trip) => {return trip.asSequelizeInsertable();}) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]);
+		return new Ok();
 	}
 }

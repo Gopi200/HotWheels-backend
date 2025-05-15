@@ -8,10 +8,6 @@ import { RelationalDatabase } from "./data/relationaldatabase";
 import adminRouter from "./routes/adminroutes";
 import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
-import { Server } from "http";
-import { TripController } from "./controller/trip_controller";
-import { TripService } from "./service/trip_service";
-import { TripMySql } from "./data/models/trip_mysql";
 import employee from "./routes/employeeroutes";
 import { Session } from "./util/sessionmanager";
 
@@ -57,12 +53,6 @@ app.post("/login", (req: express.Request, res: express.Response) => {
  */
 app.delete("/session", cookieParser, (req: express.Request, res: express.Response) => {
 	userController.logout(req, res);
-});
-
-const tripController = new TripController(new TripService(new TripMySql()));
-
-app.post("/trip", (req: express.Request, res: express.Response) => {
-  tripController.createTrip(req, res);
 });
 
 function sequelizeSync(): void {

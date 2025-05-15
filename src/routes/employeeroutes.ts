@@ -15,6 +15,10 @@ employee.use(loginMiddleware(["MEDEWERKER", "MANAGEMENT", "ADMIN"]));
 
 const emissionController: EmissionController = new EmissionController();
 
+employee.get("/emission/types", (req: Request, res: Response) => {
+	emissionController.getEmissionTypes(req, res);
+});
+
 employee.get("/emission/:year", (req: Request, res: Response) => {
 	emissionController.getUserEmission(req, res);
 });
@@ -28,6 +32,10 @@ employee.get("/trips/amount", (req: Request, res: Response) => {
 employee.get("/trips/:setNumber", (req: Request, res: Response) => {
 	tripController.getTripSetByUser(req, res);
 });
+
+employee.post("/trip", (req: Request, res: Response) => {
+	tripController.createTrip(req, res);
+  });
 
 employee.patch("/password", (req: Request, res: Response) => {
 	userController.changePassword(req, res);

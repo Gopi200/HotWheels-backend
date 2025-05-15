@@ -2,6 +2,7 @@ import { TripDatabase } from "../data/interfaces/tripdatabase";
 import { TripSequelize } from "../data/models/trip.sequelize";
 import { TripMysql } from "../data/models/tripmysql";
 import { Trip } from "../model/trip";
+import { TripResponseData } from "../util/jsonobjects";
 import { Err, Result } from "../util/result";
 import { Validator } from "../util/validator";
 
@@ -39,5 +40,21 @@ export class TripService {
 		} else {
 			return new Err(400);
 		}
+	}
+
+	/**
+	 * Creates an array of trips and inserts them into the database.
+	 * @param tripData The data of the trips to be created.
+	 * @param email The email of the user.
+	 * @returns A result of whether the creation of the trip worked
+	 * @author Robin Walthuis
+	 */
+	public async createTrips(tripData: TripResponseData[], email: string): Promise<Result> {
+
+		const trips: Trip[] = tripData.map((trip) => {
+			return new Trip(trip.distance, trip.business, trip.emissionType, trip.date, email);
+		});
+
+		return this.tripDatabase.createTrips(trips);
 	}
 }

@@ -30,4 +30,13 @@ export class EmissionService {
 			return new Err(400);
 		}
 	}
+
+	/**
+	 * Gets all emission types.
+	 * @returns All emission types.
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionTypes(): Promise<Result<string[]>> {
+		return this.emissionDatabase.getEmissionTypes();
+	}
 }

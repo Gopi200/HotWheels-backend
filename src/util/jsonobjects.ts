@@ -39,11 +39,6 @@ export interface UserCount {
 	count: number;
 }
 
-export interface Trip {
-  days: { distance: number; emissionType: string; date: number }[];
-  business: boolean;
-}
-
 export interface RequestBodyAccountCreation {
 	email: string;
 	firstname: string;
@@ -65,6 +60,7 @@ export interface TripData {
 	business: number;
 	emissionType: string;
 	date: number;
+	email: string;
 }
 
 export interface TripResponseData {
@@ -73,6 +69,18 @@ export interface TripResponseData {
 	emissionType: string;
 	date: number;
 }
+
+export interface SequelizeInsertableTrip {
+	distance: number;
+	business: number;
+	//eslint-disable-next-line @typescript-eslint/naming-convention
+	EmissionType_name: string;
+	//eslint-disable-next-line @typescript-eslint/naming-convention
+	User_email: string;
+	date: Date;
+}
+
+export type insertableTrip = [number, number, string, string, string];
 
 export interface RequestBodyPasswordChange {
 	oldPassword: string;

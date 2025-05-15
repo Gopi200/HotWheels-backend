@@ -47,4 +47,18 @@ export class EmissionSequelize implements EmissionDatabase {
 			return new Ok(new UserEmission(0, 0));
 		}
 	}
+
+	/**
+	 * Gets all emission types.
+	 * @returns All emission types.
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionTypes(): Promise<Result<string[]>> {
+		
+		const results: EmissionTypeSequelizeObject[] = await EmissionTypeSequelizeObject.findAll({
+			attributes: ["name"]
+		});
+
+		return new Ok(results.map((emissionType) => {return emissionType.name;}));
+	}
 }

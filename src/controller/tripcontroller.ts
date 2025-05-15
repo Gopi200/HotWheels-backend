@@ -2,9 +2,10 @@ import { Request, Response } from "express";
 import { TripService } from "../service/tripservice";
 import { Result } from "../util/result";
 import { Trip } from "../model/trip";
+import { TripResponseData } from "../util/jsonobjects";
 
 export class TripController {
-	public constructor(private tripService: TripService = new TripService()) {}
+	public constructor(private tripService: TripService = new TripService()) { }
 
 	/**
 	 * Handles a request for the amount of trips a user has.
@@ -47,6 +48,29 @@ export class TripController {
 			} else {
 				res.sendStatus(response.getErr()[0]);
 			}
+		} catch {
+			res.sendStatus(500);
+		}
+	}
+
+	/**
+	 * Creates an array of trips and inserts them into the database.
+	 * @param req The express request object.
+	 * @param res The express response object.
+	 * @author Robin Walthuis
+	 */
+	public async createTrip(req: Request, res: Response): Promise<void> {
+		try {
+			const trip: TripResponseData[] = req.body;
+
+			const response: Result = await this.tripService.createTrips(trip, req.session!.email);
+
+			if (response.isOk()) {
+				res.sendStatus(200);
+			} else {
+				res.sendStatus(response.getErr()[0]);
+			}
+
 		} catch {
 			res.sendStatus(500);
 		}
