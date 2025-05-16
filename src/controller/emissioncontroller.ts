@@ -4,7 +4,7 @@ import { Result } from "../util/result";
 import { UserEmission } from "../model/useremission";
 
 export class EmissionController {
-	public constructor(private emissionService: EmissionService = new EmissionService()) { }
+	public constructor(private emissionService: EmissionService = new EmissionService()) {}
 
 	/**
 	 * Gets all emission of a user for a specified year.

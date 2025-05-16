@@ -34,8 +34,8 @@ employee.get("/trips/:setNumber", (req: Request, res: Response) => {
 });
 
 employee.post("/trip", (req: Request, res: Response) => {
-	tripController.createTrip(req, res);
-  });
+	tripController.createTrips(req, res);
+});
 
 employee.patch("/password", (req: Request, res: Response) => {
 	userController.changePassword(req, res);

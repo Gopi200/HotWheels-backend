@@ -28,7 +28,6 @@ export class DepartmentListClassController {
 			}
 		} catch {
 			res.status(500).json("Internal server error");
-		
 		}
 	}
 
@@ -37,7 +36,7 @@ export class DepartmentListClassController {
 	 * @param res is the response from the service layer
 	 * @author Noah Benabdallah
 	 */
-	public async updateDepartment(req: express.Request, res: express.Response): Promise<void>{
+	public async updateDepartment(req: express.Request, res: express.Response): Promise<void> {
 		try {
 			const requestBody: UpdateDepartmentInterface = req.body;
 			const response: Result = await this.departmentListService.updateDepartments(requestBody.oldName, requestBody.newName);

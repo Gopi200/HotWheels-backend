@@ -7,7 +7,7 @@ import { MysqlError, TripData } from "../../util/jsonobjects";
 import { handleSqlError } from "../../util/errorhandler";
 
 export class TripMysql implements TripDatabase {
-	public constructor() { }
+	public constructor() {}
 
 	/**
 	 * Gets the amount of trips a user has from the MySQL database.
@@ -58,12 +58,11 @@ export class TripMysql implements TripDatabase {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 		try {
-			await pool
-				.promise()
-				.query<ResultSetHeader>(
-					"INSERT INTO Trip (distance, business, EmissionType_name, User_email, date) VALUES ?;",
-					[trips.map((trip) => { return trip.asMysqlInsertable(); })]
-				);
+			await pool.promise().query<ResultSetHeader>("INSERT INTO Trip (distance, business, EmissionType_name, User_email, date) VALUES ?;", [
+				trips.map((trip) => {
+					return trip.asMysqlInsertable();
+				})
+			]);
 			return new Ok();
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));

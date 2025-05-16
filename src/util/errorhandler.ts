@@ -8,7 +8,7 @@ import { MysqlError } from "./jsonobjects";
  * @author Robin Walthuis
  */
 export function handleSequelizeError(err: DatabaseError): number {
-    return handleSqlError(err.original as MysqlError);
+	return handleSqlError(err.original as MysqlError);
 }
 
 /**
@@ -18,9 +18,11 @@ export function handleSequelizeError(err: DatabaseError): number {
  * @author Robin Walthuis
  */
 export function handleSqlError(err: MysqlError): number {
-    if (err.errno === 1062) {
-        return 409;
-    } else {
-        return 500;
-    }
+	console.log(err.message);
+
+	if (err.errno === 1062) {
+		return 409;
+	} else {
+		return 500;
+	}
 }

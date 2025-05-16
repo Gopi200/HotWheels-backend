@@ -51,11 +51,11 @@ export class TripService {
 	 */
 	public async createTrips(tripData: TripResponseData[], email: string): Promise<Result> {
 		const trips: Trip[] = [];
-		
-		for (let i:number=0; i<tripData.length; i++) {
+
+		for (let i: number = 0; i < tripData.length; i++) {
 			const trip: Trip = new Trip(tripData[i].distance, tripData[i].business, tripData[i].emissionType, tripData[i].date, email);
-			
-			if(trip.validate()) {
+
+			if (trip.validate()) {
 				trips.push(trip);
 			} else {
 				return new Err(400);

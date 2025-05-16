@@ -5,7 +5,7 @@ import { Trip } from "../model/trip";
 import { TripResponseData } from "../util/jsonobjects";
 
 export class TripController {
-	public constructor(private tripService: TripService = new TripService()) { }
+	public constructor(private tripService: TripService = new TripService()) {}
 
 	/**
 	 * Handles a request for the amount of trips a user has.
@@ -59,7 +59,7 @@ export class TripController {
 	 * @param res The express response object.
 	 * @author Robin Walthuis
 	 */
-	public async createTrip(req: Request, res: Response): Promise<void> {
+	public async createTrips(req: Request, res: Response): Promise<void> {
 		try {
 			const trip: TripResponseData[] = req.body;
 
@@ -70,7 +70,6 @@ export class TripController {
 			} else {
 				res.sendStatus(response.getErr()[0]);
 			}
-
 		} catch {
 			res.sendStatus(500);
 		}

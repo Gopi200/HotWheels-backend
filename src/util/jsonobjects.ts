@@ -80,7 +80,7 @@ export interface SequelizeInsertableTrip {
 	date: Date;
 }
 
-export type insertableTrip = [number, number, string, string, string];
+export type MysqlInsertableTrip = [number, number, string, string, string];
 
 export interface RequestBodyPasswordChange {
 	oldPassword: string;

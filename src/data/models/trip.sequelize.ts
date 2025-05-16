@@ -7,7 +7,7 @@ import { TripSequelizeObject } from "./orm/trip";
 import { handleSequelizeError } from "../../util/errorhandler";
 
 export class TripSequelize implements TripDatabase {
-	public constructor() { }
+	public constructor() {}
 
 	/**
 	 * Gets the amount of trips a user has from the sequelize database.
@@ -62,7 +62,11 @@ export class TripSequelize implements TripDatabase {
 	 */
 	public async createTrips(trips: Trip[]): Promise<Result> {
 		try {
-			await TripSequelizeObject.bulkCreate(trips.map((trip) => { return trip.asSequelizeInsertable(); }) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]);
+			await TripSequelizeObject.bulkCreate(
+				trips.map((trip) => {
+					return trip.asSequelizeInsertable();
+				}) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]
+			);
 			return new Ok();
 		} catch (error) {
 			return new Err(handleSequelizeError(error as DatabaseError));

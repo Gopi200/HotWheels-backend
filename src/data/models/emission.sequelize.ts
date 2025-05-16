@@ -54,11 +54,14 @@ export class EmissionSequelize implements EmissionDatabase {
 	 * @author Robin Walthuis
 	 */
 	public async getEmissionTypes(): Promise<Result<string[]>> {
-		
 		const results: EmissionTypeSequelizeObject[] = await EmissionTypeSequelizeObject.findAll({
 			attributes: ["name"]
 		});
 
-		return new Ok(results.map((emissionType) => {return emissionType.name;}));
+		return new Ok(
+			results.map((emissionType) => {
+				return emissionType.get().name;
+			})
+		);
 	}
 }

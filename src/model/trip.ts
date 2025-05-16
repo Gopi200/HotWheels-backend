@@ -1,5 +1,5 @@
 import validator from "validator";
-import { insertableTrip as MysqlInsertableTrip, SequelizeInsertableTrip, TripResponseData } from "../util/jsonobjects";
+import { MysqlInsertableTrip, SequelizeInsertableTrip, TripResponseData } from "../util/jsonobjects";
 import { validateBoolean, validateNonEmptyString, validatePositiveInteger } from "../util/validator";
 
 export class Trip {
