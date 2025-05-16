@@ -18,8 +18,6 @@ export function handleSequelizeError(err: DatabaseError): number {
  * @author Robin Walthuis
  */
 export function handleSqlError(err: MysqlError): number {
-	console.log(err.message);
-
 	if (err.errno === 1062) {
 		return 409;
 	} else {
