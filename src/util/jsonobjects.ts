@@ -86,3 +86,12 @@ export interface MysqlError {
 	sqlstate: string;
 	sqlmessage: string;
 }
+
+export interface RequestBodyAccountDelete {
+	firstname: string;
+	lastname: string;
+	email: string;
+	department: string;
+	role: string;
+	emission: number;
+}

@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation } from "../util/jsonobjects";
+import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation, RequestBodyAccountDelete } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 
@@ -9,7 +9,7 @@ import { UserData } from "../model/userdata";
  * @author Finn Tigchelaar
  */
 export class UserController {
-	public constructor(private userService: UserService = new UserService()) {}
+	public constructor(private userService: UserService) {}
 
 	/**
 	 * This will get the request and will sent a response for the login functionality.
@@ -100,8 +100,7 @@ export class UserController {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
 			}
-		} catch (error) {
-			console.error(error);
+		} catch {
 			res.status(500).json("Internal server error");
 		}
 	}
@@ -124,6 +123,29 @@ export class UserController {
 				res.status(errorcode).json(errormessage);
 			}
 		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request with the email of the user that needs to be deleted and will sent a response.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async deleteUserAccount(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: RequestBodyAccountDelete = req.body;
+			const response: Result = await this.userService.handleAccountDeletion(requestBody.email);
+
+			if (response.isOk()) {
+				res.status(200).json(response.unwrap());
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch (error) {
+			console.error(error);
 			res.status(500).json("Internal server error");
 		}
 	}

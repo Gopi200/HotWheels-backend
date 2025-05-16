@@ -9,12 +9,15 @@ import { col, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
 import { PasswordChange } from "../../model/passwordchange";
+import { UserModelFactory } from "../../util/usermodelfactory";
 
 /**
  * The sequelize class for users.
  * @author Finn Tigchelaar
  */
 export class UserSequelize implements UserDatabase {
+	private factory: UserModelFactory = UserModelFactory.initializer();
+
 	public constructor() {}
 
 	/**
@@ -40,7 +43,7 @@ export class UserSequelize implements UserDatabase {
 
 		if (userSequelize) {
 			const user: UserObject = userSequelize.get();
-			const result: UserData = new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department);
+			const result: UserData = this.factory.createUserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department);
 			return new Ok(result);
 		}
 
@@ -94,7 +97,7 @@ export class UserSequelize implements UserDatabase {
 		if (userSequelize) {
 			const users: UserData[] = userSequelize.map((user) => {
 				const u: UserObject = user.get();
-				return new UserData(u.email, u.hash, u.role, u.firstName, u.lastName, u.department, u.emission);
+				return this.factory.createUserData(u.email, u.hash, u.role, u.firstName, u.lastName, u.department, u.emission);
 			});
 			return new Ok(users);
 		}
@@ -170,5 +173,25 @@ export class UserSequelize implements UserDatabase {
 
 			return new Err(500, "Internal server error");
 		}
+	}
+
+	/**
+	 * Deletes a user of the given email.
+	 * @param email is the email of the user that needs to be deleted.
+	 * @returns a Ok object
+	 * @author Finn Tigchelaar
+	 */
+	public async deleteUserAccount(email: string): Promise<Result> {
+		await PasswordSequelizeObject.destroy({
+			where: {
+				User_email: email
+			}
+		});
+		await UserSequelizeObject.destroy({
+			where: {
+				email: email
+			}
+		});
+		return new Ok();
 	}
 }
