@@ -5,10 +5,11 @@ import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
 import { UserController } from "../controller/usercontroller";
 import { preflightMiddleware } from "../middleware/preflight";
+import { EndpointFactory } from "../util/endpointfactory";
 
 const admin: Router = Router();
-const departmentListController: DepartmentListClassController = new DepartmentListClassController();
-const yearreportController: YearReportController = new YearReportController();
+const departmentListController: DepartmentListClassController = EndpointFactory.initializer().createDepartmentEndpoint();
+const yearreportController: YearReportController = EndpointFactory.initializer().createYearReportEndpoint();
 const userController: UserController = new UserController();
 
 admin.use(preflightMiddleware);

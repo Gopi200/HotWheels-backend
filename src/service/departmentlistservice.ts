@@ -1,18 +1,10 @@
 import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 import { Department, UpdateDepartment } from "../model/departments";
 import { Err, Result } from "../util/result";
-import { MysqlDepartmentObject } from "../data/models/department";
-import { DepartmentSequelize } from "../../src/data/models/department.sequelize";
 
 export class DepartmentListService {
-	private mysqlDepartmentObject: DepartmentDatabaseInteraction;
 
-	public constructor(mysqlDepartmentObject?: DepartmentDatabaseInteraction) {
-		if (mysqlDepartmentObject == undefined) {
-			this.mysqlDepartmentObject = process.env.DATABASE_TYPE === "sequelize" ? new DepartmentSequelize : new MysqlDepartmentObject();
-		} else {
-			this.mysqlDepartmentObject = mysqlDepartmentObject;
-		}
+	public constructor(private mysqlDepartmentObject: DepartmentDatabaseInteraction) {
 	}
 
 	/**
