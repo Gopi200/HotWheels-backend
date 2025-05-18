@@ -68,7 +68,7 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 			const mysqlErr: MysqlError = error as MysqlError;
 
 			if (mysqlErr.errno === 1062) {
-				return new Err(409, "User already exists");
+				return new Err(409, "Department already exists");
 			}
 
 			return new Err(500, "Internal server error");

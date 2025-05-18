@@ -2,7 +2,7 @@ import { DepartmentSequelizeObject } from "./orm/department";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
 import { Department, UpdateDepartment } from "../../model/departments";
 import { Err, Ok, Result } from "../../util/result";
-import { MysqlError } from "../../util/jsonobjects";
+import { UniqueConstraintError } from "sequelize";
 
 export class DepartmentSequelize implements DepartmentDatabaseInteraction {
     public constructor() { }
@@ -53,14 +53,15 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
             });
 
             return new Ok();
-        } catch (error) {
-            const mysqlErr: MysqlError = error as MysqlError;
+        } catch (error: unknown) {
             
-                        if (mysqlErr.errno === 1062) {
-                            return new Err(409, "User already exists");
+                        if (error instanceof UniqueConstraintError) {
+                            return new Err(409, "Department already exists");
+                        } else {
+                            return new Err(500, "Internal server error");
                         }
             
-                        return new Err(500, "Internal server error");
+                        
         }
     }
 
