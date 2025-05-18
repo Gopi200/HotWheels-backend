@@ -59,9 +59,7 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
                             return new Err(409, "Department already exists");
                         } else {
                             return new Err(500, "Internal server error");
-                        }
-            
-                        
+                        }    
         }
     }
 
