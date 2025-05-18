@@ -2,6 +2,7 @@ import { DepartmentSequelizeObject } from "./orm/department";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
 import { Department, UpdateDepartment } from "../../model/departments";
 import { Err, Ok, Result } from "../../util/result";
+import { MysqlError } from "../../util/jsonobjects";
 
 export class DepartmentSequelize implements DepartmentDatabaseInteraction {
     public constructor() { }
@@ -38,6 +39,29 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
             } else {
                 return new Err(204, "No content");
             }
-        }
-
     }
+    
+    /**
+     * @param createName is the name of the department
+     * @returns an new Ok on succes catch error 
+     * @author Noah Benabdallah
+     */
+    public async createDepartments(createName: Department): Promise<Result> {
+        try {
+            await DepartmentSequelizeObject.create({
+                name: createName.name
+            });
+
+            return new Ok();
+        } catch (error) {
+            const mysqlErr: MysqlError = error as MysqlError;
+            
+                        if (mysqlErr.errno === 1062) {
+                            return new Err(409, "User already exists");
+                        }
+            
+                        return new Err(500, "Internal server error");
+        }
+    }
+
+}

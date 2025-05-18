@@ -31,9 +31,13 @@ admin.put("/department-list", (req, res) => {
 	departmentListController.updateDepartment(req, res);
 });
 
+admin.post("/department-list", (req, res) => {
+	departmentListController.createDepartment(req, res);
+});
+
 // admin.delete("/department-list", (req, res) => {
-//   res.send("Delete Departments");
 // });
+
 
 /**
  * @author Finn Tigchelaar

@@ -1,10 +1,10 @@
 import express from "express";
 import { DepartmentListService } from "../service/departmentlistservice";
 import { Result } from "../util/result";
-import { Department, UpdateDepartmentInterface } from "../model/departments";
+import { Department, DepartmentInterface, UpdateDepartmentInterface } from "../model/departments";
 
 export class DepartmentListClassController {
-	public constructor(private departmentListService: DepartmentListService = new DepartmentListService()) {}
+	public constructor(private departmentListService: DepartmentListService) {}
 
 	/**
 	 * Handles a request to get all departments.
@@ -50,6 +50,27 @@ export class DepartmentListClassController {
 			}
 		} catch (error) {
 			console.error(error);
+			res.status(500).json("internal server error");
+		}
+	}
+
+	/**
+	 * @param req has the body of the request
+	 * @param res is the response from the service layer
+	 * @author Noah Benabdallah
+	 */
+	public async createDepartment(req: express.Request, res: express.Response): Promise<void>{
+		try {
+			const requestBody: DepartmentInterface = req.body;
+			const response: Result = await this.departmentListService.createDepartments(requestBody.name);
+
+			if (response.isOk()) {
+				res.status(200).json({ message: "Department created" });
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
 			res.status(500).json("internal server error");
 		}
 	}

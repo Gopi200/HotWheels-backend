@@ -32,4 +32,20 @@ export class DepartmentListService {
 
 		return this.mysqlDepartmentObject.updateDepartments(updateDepartment);
 	}
+
+	/**
+	 * Sends the data after checking to the data layer. 
+	 * @param name is a string 
+	 * @returns the databse query
+	 * @author Noah Benabdallah
+	 */
+	public async createDepartments(name: string): Promise<Result>{
+		const createDepartment: Department = new Department(name);
+
+		if (!createDepartment.isValide()) {
+			return new Err(400, "Bad request");
+		}
+
+		return this.mysqlDepartmentObject.createDepartments(createDepartment);
+	}
 }
