@@ -32,4 +32,9 @@ describe("create department object", () => {
 		const updateDepartment: UpdateDepartment = new UpdateDepartment("test", "jantje");
 		expect(updateDepartment.isValide()).to.equal(true);
 	});
+
+	it("Should return Ok for correct createName", async () => {
+		const createDepartment: Department = new Department("jantje");
+		expect(createDepartment.isValide()).to.equal(true);
+	});
 });

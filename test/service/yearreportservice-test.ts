@@ -1,8 +1,6 @@
 import { expect } from "chai";
 import { YearReportService } from "../../src/service/yearreportservice";
 import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdatabse";
-import { MysqlYearReportObject } from "../../src/data/models/yearreportmysql";
-import { YearReportSequelize } from "../../src/data/models/yearreport.sequelize";
 import sinon, { SinonStubbedInstance } from "sinon";
 
 describe("YearReportService", () => {

@@ -88,4 +88,10 @@ describe("DepartmentListService", () => {
 		expect(createDepartment).to.deep.equal(new Err(400, "Bad request"));
 	});
 
+	it("Should return Ok for correct createName", async () => {
+		mockDatabase.createDepartments.resolves(new Ok());
+		const createDepartment: Result = await service.createDepartments("Patatje");
+		expect(createDepartment).to.deep.equal(new Ok());
+	});
+
 });
