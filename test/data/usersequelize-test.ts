@@ -8,6 +8,7 @@ import { Ok, Err, Result } from "../../src/util/result";
 import { UserObject, MysqlError } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
 import { AccountCreationData } from "../model/accountcreationdata";
+import { DatabaseError } from "sequelize";
 
 describe("UserSequilize", () => {
 	let userSequelize: UserSequelize;
@@ -105,13 +106,19 @@ describe("UserSequilize", () => {
 			hash: "ThisIsAHash123"
 		} as AccountCreationData;
 
-		const duplicateEntryError: MysqlError = {
+		const mySqlError: MysqlError = {
+			name: "Error",
+			code: "ER_DUP_ENTRY",
 			error: "duplicate entry",
-			code: "1062",
+			message: "duplicatie entry",
 			errno: 1062,
 			sql: "test",
 			sqlstate: "terrible",
 			sqlmessage: "duplicatie entry"
+		};
+
+		const duplicateEntryError: Partial<DatabaseError> = {
+			original: mySqlError
 		};
 
 		const createStub: sinon.SinonStub = sinon.stub(UserSequelizeObject, "create").rejects(duplicateEntryError);
@@ -119,9 +126,8 @@ describe("UserSequilize", () => {
 		const result: Result<void> = await userSequelize.createUser(newUserObject);
 
 		expect(result).to.be.instanceOf(Err);
-		const [errorCode, errorMessage] = result.getErr();
+		const [errorCode] = result.getErr();
 		expect(errorCode).to.equal(409);
-		expect(errorMessage).to.equal("User already exists");
 
 		sinon.assert.calledWith(createStub, {
 			email: newUserObject.email,

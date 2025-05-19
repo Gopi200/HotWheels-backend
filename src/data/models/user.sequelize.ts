@@ -1,14 +1,15 @@
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
-import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
+import { UserCount, UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { AccountCreationData } from "../../model/accountcreationdata";
-import { col, literal } from "sequelize";
+import { col, DatabaseError, literal } from "sequelize";
 import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
 import { PasswordChange } from "../../model/passwordchange";
+import { handleSequelizeError } from "../../util/errorhandler";
 
 /**
  * The sequelize class for users.
@@ -162,13 +163,7 @@ export class UserSequelize implements UserDatabase {
 
 			return new Ok();
 		} catch (error) {
-			const mysqlErr: MysqlError = error as MysqlError;
-
-			if (mysqlErr.errno === 1062) {
-				return new Err(409, "User already exists");
-			}
-
-			return new Err(500, "Internal server error");
+			return new Err(handleSequelizeError(error as DatabaseError));
 		}
 	}
 }

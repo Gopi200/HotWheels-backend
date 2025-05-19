@@ -2,8 +2,9 @@ import { TripDatabase } from "../data/interfaces/tripdatabase";
 import { TripSequelize } from "../data/models/trip.sequelize";
 import { TripMysql } from "../data/models/tripmysql";
 import { Trip } from "../model/trip";
+import { TripResponseData } from "../util/jsonobjects";
 import { Err, Result } from "../util/result";
-import { Validator } from "../util/validator";
+import { validatePositiveInteger } from "../util/validator";
 
 export class TripService {
 	private tripDatabase: TripDatabase;
@@ -34,10 +35,33 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async getTripSetByUser(email: string, setNumber: number): Promise<Result<Trip[]>> {
-		if (Validator.validateNumber(setNumber)) {
+		if (validatePositiveInteger(setNumber)) {
 			return this.tripDatabase.getTripSetByUser(email, setNumber);
 		} else {
 			return new Err(400);
 		}
+	}
+
+	/**
+	 * Creates an array of trips and inserts them into the database.
+	 * @param tripData The data of the trips to be created.
+	 * @param email The email of the user.
+	 * @returns A result of whether the creation of the trip worked
+	 * @author Robin Walthuis
+	 */
+	public async createTrips(tripData: TripResponseData[], email: string): Promise<Result> {
+		const trips: Trip[] = [];
+
+		for (let i: number = 0; i < tripData.length; i++) {
+			const trip: Trip = new Trip(tripData[i].distance, tripData[i].business, tripData[i].emissionType, tripData[i].date, email);
+
+			if (trip.validate()) {
+				trips.push(trip);
+			} else {
+				return new Err(400);
+			}
+		}
+
+		return this.tripDatabase.createTrips(trips);
 	}
 }

@@ -15,8 +15,6 @@ describe("DepartmentListService", () => {
 			updateDepartments: sinon.stub()
 		} as SinonStubbedInstance<DepartmentDatabaseInteraction>;
 		service = new DepartmentListService(mockDatabase);
-
-		
 	});
 
 	afterEach(() => {
@@ -81,5 +79,4 @@ describe("DepartmentListService", () => {
 		const updateDepartment: Result = await service.updateDepartments("test", "Patatje");
 		expect(updateDepartment).to.deep.equal(new Ok());
 	});
-
 });

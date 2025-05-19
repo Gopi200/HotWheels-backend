@@ -6,14 +6,12 @@ export interface DepartmentInterface {
 	name: string;
 }
 
-export interface UpdateDepartmentInterface{
+export interface UpdateDepartmentInterface {
 	oldName: string;
 	newName: string;
 }
 
-
-
-export class UpdateDepartment{
+export class UpdateDepartment {
 	private _oldName: string;
 	private _newName: string;
 
@@ -44,13 +42,10 @@ export class UpdateDepartment{
 		//Public class member
 		return this._newName !== undefined && this._newName !== null && this._newName.trim() !== "" && this._newName !== this._oldName;
 	}
-	
 }
-
 
 export class Department {
 	private _name: string; //Private fields
-	
 
 	public constructor(name: string) {
 		this._name = name;
