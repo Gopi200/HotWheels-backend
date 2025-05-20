@@ -22,11 +22,12 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 		if (pool !== null) {
 			const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Department`");
 
-			const result: DepartmentInterface = results[0] as DepartmentInterface;
-
 			if (results != null && results != undefined) {
-				const departmentData: Department[] = [this.factory.createDepartmentData(result.name)];
-				return new Ok(departmentData);
+				return new Ok(
+					(results as DepartmentInterface[]).map((department) => {
+						return new Department(department.name);
+					})
+				);
 			} else {
 				return new Err(204, "No content");
 			}

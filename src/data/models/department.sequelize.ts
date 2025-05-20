@@ -1,10 +1,12 @@
 import { DepartmentSequelizeObject } from "./orm/department";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
-import { Department, UpdateDepartment } from "../../model/departments";
+import { Department, DepartmentInterface, UpdateDepartment } from "../../model/departments";
 import { Err, Ok, Result } from "../../util/result";
 import { UniqueConstraintError } from "sequelize";
+import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
 
 export class DepartmentSequelize implements DepartmentDatabaseInteraction {
+	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor() {}
 
 	/**
@@ -14,11 +16,15 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 	public async getDepartments(): Promise<Result<Department[]>> {
 		const result: DepartmentSequelizeObject[] = await DepartmentSequelizeObject.findAll();
 
-		const departments: Department[] = result.map((departmentInstance) => {
-			return new Department(departmentInstance.name);
-		});
+		if (result) {
+			const departments: Department[] = result.map((departmentInstance) => {
+				const u: DepartmentInterface = departmentInstance.get();
+				return this.factory.createDepartmentData(u.name);
+			});
+			return new Ok(departments);
+		}
 
-		return new Ok(departments);
+		return new Err(204);
 	}
 
 	/**
