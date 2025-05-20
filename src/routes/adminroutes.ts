@@ -10,7 +10,7 @@ import { EndpointFactory } from "../util/endpointfactory";
 const admin: Router = Router();
 const departmentListController: DepartmentListClassController = EndpointFactory.initializer().createDepartmentEndpoint();
 const yearreportController: YearReportController = EndpointFactory.initializer().createYearReportEndpoint();
-const userController: UserController = new UserController();
+const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 admin.use(preflightMiddleware);
 admin.use(cookieParser);
@@ -58,6 +58,13 @@ admin.get("/accountlist/:setNumber", (req, res) => {
  */
 admin.post("/account-creation", (req, res) => {
 	userController.accountCreation(req, res);
+});
+
+/**
+ * @author Finn Tigchelaar
+ */
+admin.delete("/delete-account", (req, res) => {
+	userController.deleteUserAccount(req, res);
 });
 
 export default admin;

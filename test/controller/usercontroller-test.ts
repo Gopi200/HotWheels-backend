@@ -23,11 +23,33 @@ describe("UserController", () => {
 		application.use(express.json());
 		application.post("/login", (req, res) => userController.login(req, res));
 		application.post("/account-creation", (req, res) => userController.accountCreation(req, res));
+		application.delete("/delete-account", (req, res) => userController.deleteUserAccount(req, res));
 	});
 
 	afterEach(() => {
 		SessionManager.initializer().deleteSession(sessionId);
 		sinon.restore();
+	});
+
+	it("Should return 200 if data for an account is correctly send", async () => {
+		userService.handleAccountDeletion.resolves(new Ok());
+
+		const response: Response = await request(application).delete("/delete-account").send({
+			firstname: "test",
+			lastname: "example",
+			email: "test@example.com",
+			department: "Software",
+			role: "MEDEWERKER",
+			emission: 0
+		});
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should throw an error if there is no account data send", async () => {
+		const response: Response = await request(application).delete("/delete-account").send({});
+
+		expect(response.status).to.equal(500);
 	});
 
 	it("Should login successfully and set a cookie", async () => {

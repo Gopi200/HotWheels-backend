@@ -2,33 +2,26 @@ import { UserData } from "../model/userdata";
 import * as passwordUtil from "../util/password";
 import { Err, Ok, Result } from "../util/result";
 import { ReturnBody, SessionManager } from "../util/sessionmanager";
-import { UserMysql } from "../data/models/usermysql";
-import { UserSequelize } from "../data/models/user.sequelize";
 import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 import { PasswordChange } from "../model/passwordchange";
 import { LoginData } from "../model/logindata";
 import { AccountCreationData } from "../model/accountcreationdata";
+import { UserModelFactory } from "../util/usermodelfactory";
 
 /**
  * Is the service class for users.
  * @author Finn Tigchelaar
  */
 export class UserService {
-	private databaseUserObject: UserDatabase;
+	private factory: UserModelFactory = UserModelFactory.initializer();
 
 	/**
 	 * Creates an instance of UserService.
 	 * @param databaseUserObject An object of the user database implementation currently in use
 	 * @author Finn Tigchelaar
 	 */
-	public constructor(databaseUserObject?: UserDatabase) {
-		if (databaseUserObject) {
-			this.databaseUserObject = databaseUserObject;
-		} else {
-			this.databaseUserObject = process.env.DATABASE_TYPE === "sequelize" ? new UserSequelize() : new UserMysql();
-		}
-	}
+	public constructor(private databaseUserObject: UserDatabase) {}
 
 	/**
 	 * Handles the business logic of the login.
@@ -38,7 +31,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleLogin(email: string, password: string): Promise<Result<ResponseBodyLogin>> {
-		const loginData: LoginData = new LoginData(email, password);
+		const loginData: LoginData = this.factory.createLoginData(email, password);
 		const sessions: SessionManager = SessionManager.initializer();
 
 		if (loginData.verify()) {
@@ -85,7 +78,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handlePasswordChange(oldPassword: string, newPassword: string, email: string): Promise<Result> {
-		const passwords: PasswordChange = new PasswordChange(email, oldPassword);
+		const passwords: PasswordChange = this.factory.createPasswordChange(email, oldPassword);
 		await passwords.setHash(newPassword);
 
 		if (!passwords.verifyPassword(newPassword)) {
@@ -111,7 +104,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleAccountCreation(email: string, firstname: string, lastname: string, department: string): Promise<Result<{ password: string }>> {
-		const newAccount: AccountCreationData = new AccountCreationData(email, firstname, lastname, department);
+		const newAccount: AccountCreationData = this.factory.createAccountCreationData(email, firstname, lastname, department);
 
 		if (newAccount.newAccountVerify()) {
 			await newAccount.makeHash(newAccount.password);
@@ -125,6 +118,20 @@ export class UserService {
 		}
 
 		return new Err(400, "Invalid credentials");
+	}
+
+	/**
+	 * Handles the business logic of the account deletion.
+	 * @param email is the email of the user that needs to be deleted.
+	 * @returns an object of type result.
+	 * @author Finn Tigchelaar
+	 */
+	public async handleAccountDeletion(email: string): Promise<Result> {
+		if (!email) {
+			throw new Error("Email is required");
+		}
+
+		return this.databaseUserObject.deleteUserAccount(email);
 	}
 
 	/**
