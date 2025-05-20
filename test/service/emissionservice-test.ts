@@ -13,7 +13,8 @@ describe("EmissionService", () => {
 
 	beforeEach(() => {
 		mockDatabase = {
-			getEmissionByUserYear: sinon.stub().resolves(new Ok())
+			getEmissionByUserYear: sinon.stub().resolves(new Ok()),
+			getEmissionTypes: sinon.stub().resolves(new Ok())
 		};
 		service = new EmissionService(mockDatabase);
 		sessionManager = SessionManager.initializer();

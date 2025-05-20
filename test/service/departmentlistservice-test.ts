@@ -16,8 +16,6 @@ describe("DepartmentListService", () => {
 			createDepartments: sinon.stub()
 		} as SinonStubbedInstance<DepartmentDatabaseInteraction>;
 		service = new DepartmentListService(mockDatabase);
-
-		
 	});
 
 	afterEach(() => {

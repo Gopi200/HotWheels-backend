@@ -1,9 +1,10 @@
-import { Pool, RowDataPacket } from "mysql2";
-import { Ok, Result } from "../../util/result";
+import { Pool, ResultSetHeader, RowDataPacket } from "mysql2";
+import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { RelationalDatabase } from "../relationaldatabase";
 import { Trip } from "../../model/trip";
-import { TripData } from "../../util/jsonobjects";
+import { MysqlError, TripData } from "../../util/jsonobjects";
+import { handleSqlError } from "../../util/errorhandler";
 
 export class TripMysql implements TripDatabase {
 	public constructor() {}
@@ -37,13 +38,34 @@ export class TripMysql implements TripDatabase {
 			.promise()
 			.execute<
 				RowDataPacket[]
-			>(`SELECT distance, business, EmissionType_name AS emissionType, UNIX_TIMESTAMP(date) AS date FROM HotWheels.Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
+			>(`SELECT distance, business, EmissionType_name AS emissionType, UNIX_TIMESTAMP(date) AS date, User_email AS email FROM HotWheels.Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
 		const resultValue: TripData[] = result as TripData[];
 
 		return new Ok(
 			resultValue.map((trip) => {
-				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date);
+				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date, trip.email);
 			})
 		);
+	}
+
+	/**
+	 * Inserts an array of trips into the database.
+	 * @param trips The array of trips to be inserted.
+	 * @returns A result of whether the insertion worked.
+	 * @author Robin Walthuis
+	 */
+	public async createTrips(trips: Trip[]): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+		try {
+			await pool.promise().query<ResultSetHeader>("INSERT INTO Trip (distance, business, EmissionType_name, User_email, date) VALUES ?;", [
+				trips.map((trip) => {
+					return trip.asMysqlInsertable();
+				})
+			]);
+			return new Ok();
+		} catch (error) {
+			return new Err(handleSqlError(error as MysqlError));
+		}
 	}
 }

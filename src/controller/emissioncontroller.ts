@@ -26,4 +26,25 @@ export class EmissionController {
 			res.sendStatus(500);
 		}
 	}
+
+	/**
+	 * Gets all emission types.
+	 * @param _req The express request object
+	 * @param res The express response object
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionTypes(_req: Request, res: Response): Promise<void> {
+		try {
+			const response: Result<string[]> = await this.emissionService.getEmissionTypes();
+
+			if (response.isOk()) {
+				const responseData: string[] = response.unwrap();
+				res.status(200).json(responseData);
+			} else {
+				res.sendStatus(response.getErr()[0]);
+			}
+		} catch {
+			res.sendStatus(500);
+		}
+	}
 }

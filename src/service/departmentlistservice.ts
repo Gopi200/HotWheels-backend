@@ -16,16 +16,16 @@ export class DepartmentListService {
 		return this.mysqlDepartmentObject.getDepartments();
 	}
 
-/**
- * Sends the data after checking to the data layer. 
- * @param oldName is a string
- * @param newName is a sring
- * @returns the databse query
- * @author Noah Benabdallah
- */
-	public async updateDepartments(oldName: string, newName: string): Promise<Result>{
+	/**
+	 * Sends the data after checking to the data layer.
+	 * @param oldName is a string
+	 * @param newName is a sring
+	 * @returns the databse query
+	 * @author Noah Benabdallah
+	 */
+	public async updateDepartments(oldName: string, newName: string): Promise<Result> {
 		const updateDepartment: UpdateDepartment = new UpdateDepartment(oldName, newName);
-		
+
 		if (!updateDepartment.isValide()) {
 			return new Err(400, "Bad request");
 		}

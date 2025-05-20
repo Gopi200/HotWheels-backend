@@ -5,22 +5,21 @@ import { Err, Ok, Result } from "../../util/result";
 import { UniqueConstraintError } from "sequelize";
 
 export class DepartmentSequelize implements DepartmentDatabaseInteraction {
-    public constructor() { }
+	public constructor() {}
 
+	/**
+	 * @returns an new Ok with the departments
+	 * @author Noah Benabdallah
+	 */
+	public async getDepartments(): Promise<Result<Department[]>> {
+		const result: DepartmentSequelizeObject[] = await DepartmentSequelizeObject.findAll();
 
-    /**
-     * @returns an new Ok with the departments
-     * @author Noah Benabdallah
-     */
-    public async getDepartments(): Promise<Result<Department[]>> {
-        const result: DepartmentSequelizeObject[] = await DepartmentSequelizeObject.findAll();
+		const departments: Department[] = result.map((departmentInstance) => {
+			return new Department(departmentInstance.name);
+		});
 
-        const departments: Department[] = result.map((departmentInstance) => {
-            return new Department(departmentInstance.name);
-        });
-
-        return new Ok(departments);
-    }
+		return new Ok(departments);
+	}
 
     /**
      * @param updateDepartment is of type UpdateDepartment class
