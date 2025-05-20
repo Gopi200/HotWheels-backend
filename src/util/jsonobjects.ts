@@ -60,6 +60,7 @@ export interface TripData {
 	business: number;
 	emissionType: string;
 	date: number;
+	email: string;
 }
 
 export interface TripResponseData {
@@ -68,6 +69,18 @@ export interface TripResponseData {
 	emissionType: string;
 	date: number;
 }
+
+export interface SequelizeInsertableTrip {
+	distance: number;
+	business: number;
+	//eslint-disable-next-line @typescript-eslint/naming-convention
+	EmissionType_name: string;
+	//eslint-disable-next-line @typescript-eslint/naming-convention
+	User_email: string;
+	date: Date;
+}
+
+export type MysqlInsertableTrip = [number, number, string, string, string];
 
 export interface RequestBodyPasswordChange {
 	oldPassword: string;
@@ -78,7 +91,7 @@ export interface RequestBodyPasswordChange {
  * This is a standard mysql error
  * @author Finn Tigchelaar
  */
-export interface MysqlError {
+export interface MysqlError extends Error {
 	error: string;
 	code: string;
 	errno: number;

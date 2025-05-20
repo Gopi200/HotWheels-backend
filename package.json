@@ -32,7 +32,7 @@
     "mysql2": "^3.10.3",
     "nodemon": "^3.1.4",
     "reflect-metadata": "^0.2.2",
-    "sequelize": "^6.37.5",
+    "sequelize": "^6.37.6",
     "sequelize-typescript": "^2.1.6",
     "supertest": "^7.0.0",
     "ts-sinon": "^2.0.2",
