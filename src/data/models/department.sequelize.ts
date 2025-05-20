@@ -21,45 +21,38 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 		return new Ok(departments);
 	}
 
-    /**
-     * @param updateDepartment is of type UpdateDepartment class
-     * @returns a new UpdateDepartment class on succes
-     * @author Noah Benabdallah
-     */
-    public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result> {
-        
-            const [result] = await DepartmentSequelizeObject.update(
-                { name: updateDepartment.newName },
-                { where: { name: updateDepartment.oldName } }
-            );
+	/**
+	 * @param updateDepartment is of type UpdateDepartment class
+	 * @returns a new UpdateDepartment class on succes
+	 * @author Noah Benabdallah
+	 */
+	public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result> {
+		const [result] = await DepartmentSequelizeObject.update({ name: updateDepartment.newName }, { where: { name: updateDepartment.oldName } });
 
-            if (result !== 0) {
-                return new Ok();
-            } else {
-                return new Err(204, "No content");
-            }
-    }
-    
-    /**
-     * @param createName is the name of the department
-     * @returns an new Ok on succes catch error 
-     * @author Noah Benabdallah
-     */
-    public async createDepartments(createName: Department): Promise<Result> {
-        try {
-            await DepartmentSequelizeObject.create({
-                name: createName.name
-            });
+		if (result !== 0) {
+			return new Ok();
+		} else {
+			return new Err(204, "No content");
+		}
+	}
 
-            return new Ok();
-        } catch (error: unknown) {
-            
-                        if (error instanceof UniqueConstraintError) {
-                            return new Err(409, "Department already exists");
-                        } else {
-                            return new Err(500, "Internal server error");
-                        }    
-        }
-    }
-
+	/**
+	 * @param createName is the name of the department
+	 * @returns an new Ok on succes catch error
+	 * @author Noah Benabdallah
+	 */
+	public async createDepartments(createName: Department): Promise<Result> {
+		try {
+			await DepartmentSequelizeObject.create({
+				name: createName.name
+			});
+			return new Ok();
+		} catch (error: unknown) {
+			if (error instanceof UniqueConstraintError) {
+				return new Err(409, "Department already exists");
+			} else {
+				return new Err(500, "Internal server error");
+			}
+		}
+	}
 }

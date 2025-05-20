@@ -1,9 +1,10 @@
 import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 import { Department, UpdateDepartment } from "../model/departments";
+import { DepartmentModelFactory } from "../util/departmentmodelfactory";
 import { Err, Result } from "../util/result";
 
 export class DepartmentListService {
-
+	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor(private mysqlDepartmentObject: DepartmentDatabaseInteraction) {
 	}
 
@@ -24,7 +25,7 @@ export class DepartmentListService {
 	 * @author Noah Benabdallah
 	 */
 	public async updateDepartments(oldName: string, newName: string): Promise<Result> {
-		const updateDepartment: UpdateDepartment = new UpdateDepartment(oldName, newName);
+		const updateDepartment: UpdateDepartment = this.factory.updateDepartmentData(oldName, newName);
 
 		if (!updateDepartment.isValide()) {
 			return new Err(400, "Bad request");
@@ -40,7 +41,7 @@ export class DepartmentListService {
 	 * @author Noah Benabdallah
 	 */
 	public async createDepartments(name: string): Promise<Result>{
-		const createDepartment: Department = new Department(name);
+		const createDepartment: Department = this.factory.createDepartmentData(name);
 
 		if (!createDepartment.isValide()) {
 			return new Err(400, "Bad request");

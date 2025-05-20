@@ -5,8 +5,10 @@ import { RowDataPacket } from "mysql2";
 import { Err, Ok, Result } from "../../util/result";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
 import { MysqlError } from "../../util/jsonobjects";
+import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
 
 export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
+	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor() {}
 
 	/**
@@ -20,12 +22,11 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 		if (pool !== null) {
 			const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Department`");
 
+			const result: DepartmentInterface = results[0] as DepartmentInterface;
+
 			if (results != null && results != undefined) {
-				return new Ok(
-					(results as DepartmentInterface[]).map((department) => {
-						return new Department(department.name);
-					})
-				);
+				const departmentData: Department[] = [this.factory.createDepartmentData(result.name)];
+				return new Ok(departmentData);
 			} else {
 				return new Err(204, "No content");
 			}

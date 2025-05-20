@@ -4,7 +4,7 @@ import { YearReportController } from "../controller/yearreportcontroller";
 import { DepartmentDatabaseInteraction } from "../data/interfaces/departmentdatabase";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdatabse";
-import { MysqlDepartmentObject } from "../data/models/department";
+import { MysqlDepartmentObject } from "../data/models/departmentmysql";
 import { DepartmentSequelize } from "../data/models/department.sequelize";
 import { UserSequelize } from "../data/models/user.sequelize";
 import { UserMysql } from "../data/models/usermysql";
