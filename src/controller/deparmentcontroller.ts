@@ -64,6 +64,8 @@ export class DepartmentListClassController {
 			const requestBody: DepartmentInterface = req.body;
 			const response: Result = await this.departmentListService.createDepartments(requestBody.name);
 
+			
+
 			if (response.isOk()) {
 				res.status(200).json({ message: "Department created" });
 			} else {
