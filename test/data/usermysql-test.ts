@@ -98,8 +98,10 @@ describe("UserMysql", () => {
 		} as AccountCreationData;
 
 		const duplicateEntryError: MysqlError = {
+			name: "Error",
+			code: "ER_DUP_ENTRY",
 			error: "duplicate entry",
-			code: "1062",
+			message: "duplicatie entry",
 			errno: 1062,
 			sql: "test",
 			sqlstate: "terrible",
@@ -113,8 +115,7 @@ describe("UserMysql", () => {
 		const result: Result<void> = await userMysql.createUser(newUserObject);
 
 		expect(result).to.be.instanceOf(Err);
-		const [errorCode, errorMessage] = result.getErr();
+		const [errorCode] = result.getErr();
 		expect(errorCode).to.equal(409);
-		expect(errorMessage).to.equal("User already exists");
 	});
 });

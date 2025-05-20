@@ -32,4 +32,23 @@ export class EmissionMysql implements EmissionDatabase {
 		const emission: UserEmission = new UserEmission(result.emission ?? 0, result.distance ?? 0);
 		return new Ok(emission);
 	}
+
+	/**
+	 * Gets all emission types.
+	 * @returns All emission types.
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionTypes(): Promise<Result<string[]>> {
+		const pool: Pool = RelationalDatabase.getPool()!;
+
+		const [results] = await pool.promise().execute<RowDataPacket[]>(`SELECT name FROM EmissionType`);
+
+		const result: { name: string }[] = results as { name: string }[];
+
+		return new Ok(
+			result.map((emissionType) => {
+				return emissionType.name;
+			})
+		);
+	}
 }
