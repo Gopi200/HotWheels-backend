@@ -76,6 +76,28 @@ describe("User End2End tests", () => {
 		expect(response.status).to.equal(200);
 	});
 
+	it("Should return 200 when account is deleted", async () => {
+		sinon.stub(PasswordSequelizeObject, "destroy").resolves();
+		sinon.stub(UserSequelizeObject, "destroy").resolves();
+		pool.promise.returns({
+			query: sinon.stub().resolves([[], []])
+		} as unknown as PromisePool);
+
+		const response: Response = await request(app)
+			.delete("/admin/delete-account")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({
+				firstname: "test",
+				lastname: "example",
+				email: "test@example.com",
+				department: "Software",
+				role: "MEDEWERKER",
+				emission: 0
+			});
+
+		expect(response.status).to.equal(200);
+	});
+
 	it("Should return 200 when password is changed", async () => {
 		const userSequelizeStub: sinon.SinonStubbedInstance<UserSequelizeObject> = sinon.createStubInstance(UserSequelizeObject);
 		userSequelizeStub.get.returns({

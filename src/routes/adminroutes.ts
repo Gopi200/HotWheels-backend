@@ -5,11 +5,12 @@ import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
 import { UserController } from "../controller/usercontroller";
 import { preflightMiddleware } from "../middleware/preflight";
+import { EndpointFactory } from "../util/endpointfactory";
 
 const admin: Router = Router();
 const departmentListController: DepartmentListClassController = new DepartmentListClassController();
 const yearreportController: YearReportController = new YearReportController();
-const userController: UserController = new UserController();
+const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 admin.use(preflightMiddleware);
 admin.use(cookieParser);
@@ -53,6 +54,13 @@ admin.get("/accountlist/:setNumber", (req, res) => {
  */
 admin.post("/account-creation", (req, res) => {
 	userController.accountCreation(req, res);
+});
+
+/**
+ * @author Finn Tigchelaar
+ */
+admin.delete("/delete-account", (req, res) => {
+	userController.deleteUserAccount(req, res);
 });
 
 export default admin;

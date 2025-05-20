@@ -7,6 +7,7 @@ import { UserDatabase } from "../interfaces/userdatabase";
 import { PasswordChange } from "../../model/passwordchange";
 import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
+import { UserModelFactory } from "../../util/usermodelfactory";
 import { handleSqlError } from "../../util/errorhandler";
 
 /**
@@ -14,6 +15,8 @@ import { handleSqlError } from "../../util/errorhandler";
  * @author Finn Tigchelaar
  */
 export class UserMysql implements UserDatabase {
+	private factory: UserModelFactory = UserModelFactory.initializer();
+
 	/**
 	 * Gets user data from the MySQL database.
 	 * @param email The email of the user being requested
@@ -31,7 +34,7 @@ export class UserMysql implements UserDatabase {
 		const result: UserObject = results[0] as UserObject;
 
 		if (result !== null && result !== undefined) {
-			const userData: UserData = new UserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
+			const userData: UserData = this.factory.createUserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
 			return new Ok(userData);
 		}
 
@@ -61,7 +64,7 @@ export class UserMysql implements UserDatabase {
 		if (result !== null && result !== undefined) {
 			return new Ok(
 				result.map((user) => {
-					return new UserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
+					return this.factory.createUserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
 				})
 			);
 		}
@@ -117,5 +120,22 @@ export class UserMysql implements UserDatabase {
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
 		}
+	}
+
+	/**
+	 * Deletes a user of the given email.
+	 * @param email is the email of the user that needs to be deleted.
+	 * @returns a Ok object
+	 * @author Finn Tigchelaar
+	 */
+	public async deleteUserAccount(email: string): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+		await pool.promise().query<RowDataPacket[]>(
+			`DELETE FROM password WHERE User_email = ?;
+            DELETE FROM user WHERE email = ?;`,
+			[email, email]
+		);
+		return new Ok();
 	}
 }

@@ -14,4 +14,5 @@ export interface UserDatabase {
 	getUsersAmount(): Promise<Result<UserCount>>;
 	updatePassword(passwords: PasswordChange): Promise<Result>;
 	createUser(newAccount: AccountCreationData): Promise<Result>;
+	deleteUserAccount(email: string): Promise<Result>;
 }

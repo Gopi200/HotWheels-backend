@@ -10,6 +10,7 @@ import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
 import employee from "./routes/employeeroutes";
 import { Session } from "./util/sessionmanager";
+import { EndpointFactory } from "./util/endpointfactory";
 
 declare module "express-serve-static-core" {
 	interface Request {
@@ -41,7 +42,7 @@ app.use("/admin", adminRouter);
 //Use the employee router
 app.use("/employee", employee);
 
-const userController: UserController = new UserController();
+const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 app.post("/login", (req: express.Request, res: express.Response) => {
 	userController.login(req, res);

@@ -5,9 +5,10 @@ import { EmissionController } from "../controller/emissioncontroller";
 import { TripController } from "../controller/tripcontroller";
 import { UserController } from "../controller/usercontroller";
 import { preflightMiddleware } from "../middleware/preflight";
+import { EndpointFactory } from "../util/endpointfactory";
 
 const employee: Router = Router();
-const userController: UserController = new UserController();
+const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 employee.use(preflightMiddleware);
 employee.use(cookieParser);

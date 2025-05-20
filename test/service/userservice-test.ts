@@ -204,4 +204,40 @@ describe("UserService", () => {
 
 		expect(result).to.deep.equal(new Err(400, "Does not meet the minimum requirements"));
 	});
+
+	it("Should throw an error when email is undefined", async () => {
+		const noEmail: unknown = undefined;
+
+		try {
+			await userService.handleAccountDeletion(noEmail as string);
+			throw new Error("Test failed: no error thrown");
+		} catch (error: unknown) {
+			if (error instanceof Error) {
+				expect(error).to.be.instanceOf(Error);
+				expect(error.message).to.equal("Email is required");
+			}
+		}
+	});
+
+	it("Should throw an error when email is empty string", async () => {
+		const noEmail: string = "";
+
+		try {
+			await userService.handleAccountDeletion(noEmail as string);
+			throw new Error("Test failed: no error thrown");
+		} catch (error: unknown) {
+			if (error instanceof Error) {
+				expect(error).to.be.instanceOf(Error);
+				expect(error.message).to.equal("Email is required");
+			}
+		}
+	});
+
+	it("Should return an Ok object when the email was a correct email", async () => {
+		mysqlUserObject.deleteUserAccount.resolves(new Ok());
+
+		const result: Result = await userService.handleAccountDeletion("test@example.com");
+
+		expect(result).to.deep.equal(new Ok());
+	});
 });
