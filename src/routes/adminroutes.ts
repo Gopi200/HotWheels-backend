@@ -8,8 +8,8 @@ import { preflightMiddleware } from "../middleware/preflight";
 import { EndpointFactory } from "../util/endpointfactory";
 
 const admin: Router = Router();
-const departmentListController: DepartmentListClassController = new DepartmentListClassController();
-const yearreportController: YearReportController = new YearReportController();
+const departmentListController: DepartmentListClassController = EndpointFactory.initializer().createDepartmentEndpoint();
+const yearreportController: YearReportController = EndpointFactory.initializer().createYearReportEndpoint();
 const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 admin.use(preflightMiddleware);
@@ -31,9 +31,13 @@ admin.put("/department-list", (req, res) => {
 	departmentListController.updateDepartment(req, res);
 });
 
+admin.post("/department-list", (req, res) => {
+	departmentListController.createDepartment(req, res);
+});
+
 // admin.delete("/department-list", (req, res) => {
-//   res.send("Delete Departments");
 // });
+
 
 /**
  * @author Finn Tigchelaar

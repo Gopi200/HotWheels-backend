@@ -4,7 +4,7 @@ import { YearReportResponseData } from "../model/yearreport";
 import { YearReportService } from "../service/yearreportservice";
 
 export class YearReportController {
-	public constructor(private yearreportService: YearReportService = new YearReportService()) {}
+	public constructor(private yearreportService: YearReportService) {}
 
 	/**
 	 * @param _req express request

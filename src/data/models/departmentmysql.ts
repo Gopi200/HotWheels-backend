@@ -4,8 +4,11 @@ import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RowDataPacket } from "mysql2";
 import { Err, Ok, Result } from "../../util/result";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
+import { MysqlError } from "../../util/jsonobjects";
+import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
 
 export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
+	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor() {}
 
 	/**
@@ -50,4 +53,27 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 			return new Err(204, "No content");
 		}
 	}
+
+	/**
+	 * @param createName is the name of the department
+	 * @returns retuns a new Ok on succes and new Err on failure
+	 * @author Noah Benabdallah
+	 */
+	public async createDepartments(createName: Department): Promise<Result> {
+		try {
+			const pool: Pool = RelationalDatabase.getPool()as Pool;
+		
+			await pool.promise().execute<RowDataPacket[]>(
+				`INSERT INTO department(name) VALUE(?)`, [createName.name]);
+			return new Ok();
+		} catch (error) {
+			const mysqlErr: MysqlError = error as MysqlError;
+
+			if (mysqlErr.errno === 1062) {
+				return new Err(409, "Department already exists");
+			}
+
+			return new Err(500, "Internal server error");
+		}
+	} 
 }
