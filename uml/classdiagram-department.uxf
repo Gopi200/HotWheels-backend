@@ -1,0 +1,49 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>662</x><y>272</y><w>208</w><h>88</h></coordinates><panel_attributes>departmentlistController
+--
+-DepartmentListService
+--
++getDepartments(req, res):Promise&lt;void&gt;
++updateDepartment(req, res):Promise&lt;void&gt;
++createDepartment(req, res):Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>550</x><y>304</y><w>128</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>140;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>206</x><y>272</y><w>352</w><h>88</h></coordinates><panel_attributes>departmentlistService
+--
+-DepartmentDatabaseInteraction
+--
++getDepart,emts():Promise&lt;Result&lt;Department[]&gt;&gt;
++updateDepartments(oldName, newName): Promise&lt;Result&gt;
++createDepartments(name): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>454</x><y>408</y><w>376</w><h>88</h></coordinates><panel_attributes>DepartmentModelFactory
+--
+--
+_+initializer():DepartmentModelFactory_
++updateDepartmentData(odlName: string, newName: string): UpdateDepartment
++createDepartmentData(name: string): Department</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>518</x><y>352</y><w>80</w><h>72</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>494</x><y>488</y><w>88</w><h>56</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+composition</panel_attributes><additional_attributes>10;10;10;50;90;50;90;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>14</x><y>400</y><w>376</w><h>88</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+DepartmentDatabaseInteraction
+--
+getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;;
+	updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;;
+	createDepartments(name: Department): Promise&lt;Result&gt;;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>294</x><y>352</y><w>48</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>158</x><y>704</y><w>376</w><h>88</h></coordinates><panel_attributes>DepartmentSequelize
+--
++getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;
++updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;
++createDepartments(createName: Department): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>158</x><y>608</y><w>376</w><h>88</h></coordinates><panel_attributes>MysqlDepartmentObject
+--
++getDepartments(): Promise&lt;Result&lt;Department[]&gt;&gt;
++updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;
++createDepartments(createName: Department): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>102</x><y>480</y><w>200</w><h>176</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>230;10;230;130;10;130;10;200;70;200</additional_attributes></element><element><id>Relation</id><coordinates><x>102</x><y>480</y><w>200</w><h>280</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>230;10;230;130;10;130;10;330;70;330</additional_attributes></element><element><id>Relation</id><coordinates><x>278</x><y>480</y><w>80</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;.
+Implements</panel_attributes><additional_attributes>10;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>526</x><y>488</y><w>160</w><h>168</h></coordinates><panel_attributes>lt=&lt;.
+Depends On</panel_attributes><additional_attributes>110;10;110;190;10;190</additional_attributes></element><element><id>Relation</id><coordinates><x>526</x><y>488</y><w>104</w><h>288</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>110;10;110;340;10;340</additional_attributes></element><element><id>UMLClass</id><coordinates><x>910</x><y>520</y><w>208</w><h>88</h></coordinates><panel_attributes>UpdateDepartment
+--
+-DepartmentListService
+--
++constructor(oldName: string, newName: string)
++isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>910</x><y>408</y><w>208</w><h>88</h></coordinates><panel_attributes>Department
+--
+-DepartmentListService
+--
++constructor(name: string)
++isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>822</x><y>424</y><w>104</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>110;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>806</x><y>488</y><w>120</w><h>72</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>130;70;10;70;10;10</additional_attributes></element></diagram>
