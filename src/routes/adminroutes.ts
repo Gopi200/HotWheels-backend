@@ -38,7 +38,6 @@ admin.post("/department-list", (req, res) => {
 // admin.delete("/department-list", (req, res) => {
 // });
 
-
 /**
  * @author Finn Tigchelaar
  */
@@ -65,6 +64,14 @@ admin.post("/account-creation", (req, res) => {
  */
 admin.delete("/delete-account", (req, res) => {
 	userController.deleteUserAccount(req, res);
+});
+
+admin.patch("/update-user", (req, res) => {
+	userController.updateUserAccount(req, res);
+});
+
+admin.get("/get-roles", (req, res) => {
+	userController.getAllRoles(req, res);
 });
 
 export default admin;

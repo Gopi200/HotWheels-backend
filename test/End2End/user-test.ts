@@ -10,6 +10,7 @@ import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
+import { UserRoleSequelizeObject } from "../../src/data/models/orm/userrole";
 
 describe("User End2End tests", () => {
 	let pool: sinon.SinonStubbedInstance<Pool>;
@@ -132,6 +133,40 @@ describe("User End2End tests", () => {
 			.send({
 				oldPassword: "ASDqwe123",
 				newPassword: "123qweASD"
+			});
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return the list of roles", async () => {
+		sinon.stub(UserRoleSequelizeObject, "findAll").resolves([]);
+		pool.promise.returns({
+			execute: sinon.stub().resolves([[], []])
+		} as unknown as PromisePool);
+
+		const response: Response = await request(app)
+			.get("/admin/get-roles")
+			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return 200 when account is updated", async () => {
+		sinon.stub(UserSequelizeObject, "update").resolves([1]);
+		pool.promise.returns({
+			execute: sinon.stub().resolves([[], []])
+		} as unknown as PromisePool);
+
+		const response: Response = await request(app)
+			.patch("/admin/update-user")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({
+				firstname: "test",
+				lastname: "example",
+				email: "test@example.com",
+				department: "Software",
+				role: "MEDEWERKER",
+				emission: 0
 			});
 
 		expect(response.status).to.equal(200);

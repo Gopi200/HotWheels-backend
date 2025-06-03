@@ -9,6 +9,8 @@ import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserModelFactory } from "../../util/usermodelfactory";
 import { handleSqlError } from "../../util/errorhandler";
+import { UpdateUser } from "../../model/updateuser";
+import { Role } from "../../model/role";
 
 /**
  * This is the mysql user class.
@@ -137,5 +139,40 @@ export class UserMysql implements UserDatabase {
 			[email, email]
 		);
 		return new Ok();
+	}
+
+	/**
+	 * Updates the role and department of the given user.
+	 * @param userdata is an object with the needed data to update the user.
+	 * @returns a Ok object
+	 * @author Finn Tigchelaar
+	 */
+	public async updateUserAccount(userdata: UpdateUser): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+		await pool.promise().execute<RowDataPacket[]>("update user set Department_name = ?, UserRole_name = ? where email = ?;", [userdata.department, userdata.role, userdata.email]);
+		return new Ok();
+	}
+
+	/**
+	 * Gets all the roles.
+	 * @returns an ok object with all the roles
+	 * @author Finn Tigchelaar
+	 */
+	public async getAllRoles(): Promise<Result<Role[]>> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+		const [results] = await pool.promise().execute<RowDataPacket[]>("select * from UserRole;");
+		const result: Role[] = results as Role[];
+
+		if (result === null && result === undefined) {
+			throw new Error("Internal server error");
+		}
+
+		return new Ok(
+			result.map((roles) => {
+				return this.factory.createRole(roles.name);
+			})
+		);
 	}
 }

@@ -3,6 +3,8 @@ import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserData } from "../../model/userdata";
 import { UserCount } from "../../util/jsonobjects";
 import { Result } from "../../util/result";
+import { UpdateUser } from "../../model/updateuser";
+import { Role } from "../../model/role";
 
 /**
  * Is the interface for the usermysql class
@@ -15,4 +17,6 @@ export interface UserDatabase {
 	updatePassword(passwords: PasswordChange): Promise<Result>;
 	createUser(newAccount: AccountCreationData): Promise<Result>;
 	deleteUserAccount(email: string): Promise<Result>;
+	updateUserAccount(userdata: UpdateUser): Promise<Result>;
+	getAllRoles(): Promise<Result<Role[]>>;
 }

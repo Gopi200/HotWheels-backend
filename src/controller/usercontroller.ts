@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation, RequestBodyAccountDelete } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
+import { Role } from "../model/role";
 
 /**
  * This is controller class for the user.
@@ -144,8 +145,50 @@ export class UserController {
 				const [errorcode, errormessage] = response.getErr();
 				res.status(errorcode).json(errormessage);
 			}
-		} catch (error) {
-			console.error(error);
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request with the email, deparment and role of the user that needs to be updated and will sent a response.
+	 * @param req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async updateUserAccount(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: RequestBodyAccountDelete = req.body;
+			const response: Result = await this.userService.handleAccountUpdate(requestBody.email, requestBody.department, requestBody.role);
+
+			if (response.isOk()) {
+				res.status(200).json(response.unwrap());
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
+			res.status(500).json("Internal server error");
+		}
+	}
+
+	/**
+	 * This will get the request to get roles and will sent all roles as response.
+	 * @param _req The express request object
+	 * @param res The express response object
+	 * @author Finn Tigchelaar
+	 */
+	public async getAllRoles(_req: Request, res: Response): Promise<void> {
+		try {
+			const response: Result<Role[]> = await this.userService.handleRoles();
+
+			if (response.isOk()) {
+				res.status(200).json(response.unwrap());
+			} else {
+				const [errorcode, errormessage] = response.getErr();
+				res.status(errorcode).json(errormessage);
+			}
+		} catch {
 			res.status(500).json("Internal server error");
 		}
 	}

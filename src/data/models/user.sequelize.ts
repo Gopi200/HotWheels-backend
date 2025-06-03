@@ -11,6 +11,9 @@ import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
 import { PasswordChange } from "../../model/passwordchange";
 import { UserModelFactory } from "../../util/usermodelfactory";
 import { handleSequelizeError } from "../../util/errorhandler";
+import { UpdateUser } from "../../model/updateuser";
+import { Role } from "../../model/role";
+import { UserRoleSequelizeObject } from "./orm/userrole";
 
 /**
  * The sequelize class for users.
@@ -188,5 +191,53 @@ export class UserSequelize implements UserDatabase {
 			}
 		});
 		return new Ok();
+	}
+
+	/**
+	 * Updates the role and department of the given user.
+	 * @param userdata is an object with the needed data to update the user.
+	 * @returns a Ok object
+	 * @author Finn Tigchelaar
+	 */
+	public async updateUserAccount(userdata: UpdateUser): Promise<Result> {
+		const result: [affectedCount: number] = await UserSequelizeObject.update(
+			{
+				Department_name: userdata.department,
+				UserRole_name: userdata.role
+			},
+			{
+				where: {
+					email: userdata.email
+				}
+			}
+		);
+
+		console.log("hoi" + result[0]);
+
+		if (result[0] === 0) {
+			throw new Error("Could not find the user");
+		}
+
+		return new Ok();
+	}
+
+	/**
+	 * Gets all the roles.
+	 * @returns an ok object with all the roles
+	 * @author Finn Tigchelaar
+	 */
+	public async getAllRoles(): Promise<Result<Role[]>> {
+		const userRoleSequelize: UserRoleSequelizeObject[] = await UserRoleSequelizeObject.findAll({});
+
+		if (!userRoleSequelize) {
+			throw new Error("Internal server error");
+		}
+
+		return new Ok(
+			userRoleSequelize.map((roles) => {
+				const r: Role = roles.get();
+				return this.factory.createRole(r.name);
+			})
+		);
 	}
 }
