@@ -62,7 +62,6 @@ export class DepartmentSequelize implements DepartmentDatabase {
 		}
 	}
 
-
 	/**
 	 * This function deletes a department if empty.
 	 * @param deleteName is the name of the department

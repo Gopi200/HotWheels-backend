@@ -36,7 +36,6 @@ admin.delete("/department-list", (req, res) => {
 	DependencyInjectionContainer.getInstance().getController(DepartmentListController).deleteDepartment(req, res);
 });
 
-
 /**
  * @author Finn Tigchelaar
  */

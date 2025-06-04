@@ -70,9 +70,8 @@ export class DepartmentListController extends Controller<DepartmentListService> 
 		}
 	}
 
-
 	/**
-	 * This function sends de delete request body to the service layer. 
+	 * This function sends de delete request body to the service layer.
 	 * @param req has the body of the request
 	 * @param res is the response from the service layer
 	 * @author Noah Benabdallah

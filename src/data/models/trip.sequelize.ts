@@ -7,6 +7,7 @@ import { TripSequelizeObject } from "./orm/trip";
 import { handleSequelizeError } from "../../util/errorhandler";
 import { dataModelDecorator } from "../../util/dependencyinjection";
 import { TripModelFactory } from "../../util/tripmodelfactory";
+import { TripIdentifier } from "../../model/tripidentifier";
 
 @dataModelDecorator("trip", "ORM")
 export class TripSequelize implements TripDatabase {
@@ -75,5 +76,32 @@ export class TripSequelize implements TripDatabase {
 		} catch (error) {
 			return new Err(handleSequelizeError(error as DatabaseError));
 		}
+	}
+
+	/**
+	 * Edits a trip in the database.
+	 * @param oldTrip The trip to be edited.
+	 * @param newTrip The new trip data.
+	 * @returns A result of whether the update was successful
+	 * @author Robin Walthuis
+	 */
+	public async updateTrip(oldTrip: TripIdentifier, newTrip: Trip): Promise<Result> {
+		try {
+			await TripSequelizeObject.update({ distance: newTrip.distance }, { where: { User_email: oldTrip.email, business: +oldTrip.business, date: new Date(oldTrip.date * 1000) } });
+			return new Ok(200);
+		} catch (error) {
+			return new Err(handleSequelizeError(error as DatabaseError));
+		}
+	}
+
+	/**
+	 * Deletes a trip in the database.
+	 * @param trip The trip to be deleted.
+	 * @returns A result of whether the delete was successful
+	 * @author Robin Walthuis
+	 */
+	public async deleteTrip(trip: TripIdentifier): Promise<Result> {
+		await TripSequelizeObject.destroy({ where: { User_email: trip.email, business: +trip.business, date: new Date(trip.date * 1000) } });
+		return new Ok(200);
 	}
 }

@@ -33,6 +33,14 @@ employee.post("/trip", (req: Request, res: Response) => {
 	DependencyInjectionContainer.getInstance().getController(TripController).createTrips(req, res);
 });
 
+employee.put("/trip", (req: Request, res: Response) => {
+	DependencyInjectionContainer.getInstance().getController(TripController).updateTrip(req, res);
+});
+
+employee.delete("/trip", (req: Request, res: Response) => {
+	DependencyInjectionContainer.getInstance().getController(TripController).deleteTrip(req, res);
+});
+
 employee.patch("/password", (req: Request, res: Response) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).changePassword(req, res);
 });

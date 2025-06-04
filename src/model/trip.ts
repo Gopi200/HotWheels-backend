@@ -1,22 +1,14 @@
-import { BusinessModel } from "./businessmodel";
-import validator from "validator";
 import { MysqlInsertableTrip, SequelizeInsertableTrip } from "../util/jsonobjects";
-import { validateBoolean, validateNonEmptyString, validatePositiveInteger } from "../util/validator";
+import { validateNonEmptyString, validatePositiveInteger } from "../util/validator";
+import { TripIdentifier } from "./tripidentifier";
 
-export class Trip extends BusinessModel {
+export class Trip extends TripIdentifier {
 	private _distance: number;
-	private get distance(): number {
+	public get distance(): number {
 		return this._distance;
 	}
 	private set distance(value: number) {
 		this._distance = value;
-	}
-	private _business: boolean;
-	private get business(): boolean {
-		return this._business;
-	}
-	private set business(value: boolean) {
-		this._business = value;
 	}
 	private _emissionType: string;
 	private get emissionType(): string {
@@ -25,28 +17,11 @@ export class Trip extends BusinessModel {
 	private set emissionType(value: string) {
 		this._emissionType = value;
 	}
-	private _date: number;
-	private get date(): number {
-		return this._date;
-	}
-	private set date(value: number) {
-		this._date = value;
-	}
-	private _email: string;
-	private get email(): string {
-		return this._email;
-	}
-	private set email(value: string) {
-		this._email = value;
-	}
 
 	public constructor(distance: number, business: boolean, emissionType: string, date: number, email: string) {
-		super();
+		super(business, date, email);
 		this._distance = distance;
-		this._business = business;
 		this._emissionType = emissionType;
-		this._date = date;
-		this._email = email;
 	}
 
 	/**
@@ -55,7 +30,9 @@ export class Trip extends BusinessModel {
 	 * @author Robin Walthuis
 	 */
 	public asMysqlInsertable(): MysqlInsertableTrip {
-		return [this.distance, +this.business, this.emissionType, this.email, new Date(this.date * 1000).toJSON().slice(0, 10)];
+		const date: Date = new Date(this.date * 1000);
+		date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+		return [this.distance, +this.business, this.emissionType, this.email, date.toJSON().slice(0, 10)];
 	}
 
 	/**
@@ -78,15 +55,6 @@ export class Trip extends BusinessModel {
 	}
 
 	/**
-	 * Checks whether the business is a valid boolean.
-	 * @returns A boolean of whether the business was valid.
-	 * @author Robin Walthuis
-	 */
-	private validateBusiness(): boolean {
-		return validateBoolean(this.business);
-	}
-
-	/**
 	 * Checks whether the emission type is a valid non-empty string.
 	 * @returns A boolean of whether the emission type was valid.
 	 * @author Robin Walthuis
@@ -96,29 +64,11 @@ export class Trip extends BusinessModel {
 	}
 
 	/**
-	 * Checks whether the email is a valid email.
-	 * @returns A boolean of whether the email was valid.
-	 * @author Robin Walthuis
-	 */
-	private validateEmail(): boolean {
-		return validator.isEmail(this.email);
-	}
-
-	/**
-	 * Checks whether the date is a valid positive integer.
-	 * @returns A boolean of whether the date was valid.
-	 * @author Robin Walthuis
-	 */
-	private validateDate(): boolean {
-		return validatePositiveInteger(this.date);
-	}
-
-	/**
 	 * Checks whether all fields of this object are valid.
 	 * @returns A boolean of whether the fields are valid.
 	 * @author Robin Walthuis
 	 */
-	public validate(): boolean {
-		return this.validateDistance() && this.validateBusiness() && this.validateEmissionType() && this.validateEmail() && this.validateDate();
+	public override validate(): boolean {
+		return this.validateDistance() && this.validateEmissionType() && super.validate();
 	}
 }
