@@ -77,7 +77,7 @@ export class DepartmentSequelize implements DepartmentDatabase {
 				}
 			});
 
-			return new Ok(201);
+			return new Ok(200);
 		} catch (error: unknown) {
 			if (error instanceof ForeignKeyConstraintError) {
 				return new Err(409, "Department still has users in it");

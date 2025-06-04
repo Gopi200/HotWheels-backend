@@ -69,6 +69,6 @@ export class DepartmentListService extends Service<DepartmentDatabase> {
 			return new Err(400, "Bad request");
 		}
 
-		return this.mysqlDepartmentObject.deleteDepartment(deleteDepartment);
+		return this.database.deleteDepartment(deleteDepartment);
 	}
 }
