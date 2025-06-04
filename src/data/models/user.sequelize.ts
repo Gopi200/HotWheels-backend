@@ -214,8 +214,6 @@ export class UserSequelize implements UserDatabase {
 			}
 		);
 
-		console.log("hoi" + result[0]);
-
 		if (result[0] === 0) {
 			throw new Error("Could not find the user");
 		}
