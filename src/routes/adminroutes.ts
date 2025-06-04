@@ -65,4 +65,12 @@ admin.delete("/delete-account", (req, res) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).deleteUserAccount(req, res);
 });
 
+admin.patch("/update-user", (req, res) => {
+	DependencyInjectionContainer.getInstance().getController(UserController).updateUserAccount(req, res);
+});
+
+admin.get("/get-roles", (req, res) => {
+	DependencyInjectionContainer.getInstance().getController(UserController).getAllRoles(req, res);
+});
+
 export default admin;

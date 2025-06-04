@@ -10,6 +10,8 @@ import { AccountCreationData } from "../model/accountcreationdata";
 import { Service } from "./superservice";
 import { serviceDecorator } from "../util/dependencyinjection";
 import { UserModelFactory } from "../util/usermodelfactory";
+import { UpdateUser } from "../model/updateuser";
+import { Role } from "../model/role";
 import "../data/models/user.sequelize";
 import "../data/models/usermysql";
 
@@ -141,6 +143,29 @@ export class UserService extends Service<UserDatabase> {
 		}
 
 		return this.database.deleteUserAccount(email);
+	}
+
+	/**
+	 * Handles the business logic of the account updating.
+	 * @param email is the email of the user u want to update.
+	 * @param department is the new department of the user u want to update.
+	 * @param role is the new role of the user u want to update.
+	 * @returns an object of type result.
+	 * @author Finn Tigchelaar
+	 */
+	public async handleAccountUpdate(email: string, department: string, role: string): Promise<Result> {
+		const userData: UpdateUser = this.factory.createUpdateUser(email, department, role);
+
+		return this.database.updateUserAccount(userData);
+	}
+
+	/**
+	 * Handles the business logic of the Roles.
+	 * @returns a usercount object.
+	 * @author Finn Tigchelaar
+	 */
+	public async handleRoles(): Promise<Result<Role[]>> {
+		return this.database.getAllRoles();
 	}
 
 	/**
