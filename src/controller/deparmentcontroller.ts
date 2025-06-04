@@ -69,4 +69,22 @@ export class DepartmentListController extends Controller<DepartmentListService> 
 			res.status(500).json("internal server error");
 		}
 	}
+
+
+	/**
+	 * This function sends de delete request body to the service layer. 
+	 * @param req has the body of the request
+	 * @param res is the response from the service layer
+	 * @author Noah Benabdallah
+	 */
+	public async deleteDepartment(req: Request, res: Response): Promise<void> {
+		try {
+			const requestBody: DepartmentInterface = req.body;
+			const response: Result = await this.service.deleteDepartment(requestBody.name);
+
+			this.sendFullResponse(response, res);
+		} catch {
+			res.status(500).json("internal server error");
+		}
+	}
 }

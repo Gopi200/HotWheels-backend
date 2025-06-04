@@ -55,4 +55,20 @@ export class DepartmentListService extends Service<DepartmentDatabase> {
 
 		return this.database.createDepartments(createDepartment);
 	}
+
+	/**
+	 * Sends the data after checking to the data layer. 
+	 * @param name is a string 
+	 * @returns the databse query
+	 * @author Noah Benabdallah
+	 */
+	public async deleteDepartment(name: string): Promise<Result>{
+		const deleteDepartment: Department = this.factory.deleteDepartmentData(name);
+
+		if (!deleteDepartment.isValide()) {
+			return new Err(400, "Bad request");
+		}
+
+		return this.database.deleteDepartment(deleteDepartment);
+	}
 }
