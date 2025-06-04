@@ -2,6 +2,8 @@
  * @author Noah Benabdallah
  */
 
+import { BusinessModel } from "./businessmodel";
+
 export interface DepartmentInterface {
 	name: string;
 }
@@ -11,11 +13,12 @@ export interface UpdateDepartmentInterface {
 	newName: string;
 }
 
-export class UpdateDepartment {
+export class UpdateDepartment extends BusinessModel {
 	private _oldName: string;
 	private _newName: string;
 
 	public constructor(oldName: string, newName: string) {
+		super();
 		this._oldName = oldName;
 		this._newName = newName;
 	}
@@ -44,10 +47,11 @@ export class UpdateDepartment {
 	}
 }
 
-export class Department {
+export class Department extends BusinessModel {
 	private _name: string; //Private fields
 
 	public constructor(name: string) {
+		super();
 		this._name = name;
 	}
 

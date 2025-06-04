@@ -1,5 +1,5 @@
 import sinon from "sinon";
-import { EmissionDatabase } from "../data/interfaces/emissiondatabase";
+import { EmissionDatabase } from "../../src/data/interfaces/emissiondatabase";
 import { EmissionService } from "../../src/service/emissionservice";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { Err, Ok, Result } from "../../src/util/result";
@@ -13,8 +13,8 @@ describe("EmissionService", () => {
 
 	beforeEach(() => {
 		mockDatabase = {
-			getEmissionByUserYear: sinon.stub().resolves(new Ok()),
-			getEmissionTypes: sinon.stub().resolves(new Ok())
+			getEmissionByUserYear: sinon.stub().resolves(new Ok(200)),
+			getEmissionTypes: sinon.stub().resolves(new Ok(200))
 		};
 		service = new EmissionService(mockDatabase);
 		sessionManager = SessionManager.initializer();

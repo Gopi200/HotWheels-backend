@@ -7,7 +7,7 @@ interface ResultInterface<T> {
 	 * Returns a boolean of whether the result was a success or a failure
 	 * @author Robin Walthuis
 	 */
-	isOk(): boolean;
+	isOk(): this is Ok<T>;
 
 	/**
 	 * Returns the value on a success, throws an error with a specified message on a failure
@@ -20,7 +20,7 @@ interface ResultInterface<T> {
 	 * Returns the value on a success, throws a generic error on a failure
 	 * @author Robin Walthuis
 	 */
-	unwrap(): T | never;
+	unwrap(): [number, T] | never;
 
 	/**
 	 * Returns the value on a success, returns a default value on a failure
@@ -41,9 +41,11 @@ interface ResultInterface<T> {
  * @author Robin Walthuis
  */
 export class Ok<T = undefined> implements ResultInterface<T> {
+	private status: number;
 	private value: T;
 
-	public constructor(value?: T) {
+	public constructor(status: number, value?: T) {
+		this.status = status;
 		this.value = value!;
 	}
 
@@ -52,7 +54,7 @@ export class Ok<T = undefined> implements ResultInterface<T> {
 	 * @returns Always true
 	 * @author Robin Walthuis
 	 */
-	public isOk(): boolean {
+	public isOk(): this is Ok<T> {
 		return true;
 	}
 
@@ -71,8 +73,8 @@ export class Ok<T = undefined> implements ResultInterface<T> {
 	 * @returns The value contained within the Ok
 	 * @author Robin Walthuis
 	 */
-	public unwrap(): T {
-		return this.value;
+	public unwrap(): [number, T] {
+		return [this.status, this.value];
 	}
 
 	/**
@@ -112,7 +114,7 @@ export class Err<T> implements ResultInterface<T> {
 	 * @returns Always false
 	 * @author Robin Walthuis
 	 */
-	public isOk(): boolean {
+	public isOk(): this is Ok<T> {
 		return false;
 	}
 

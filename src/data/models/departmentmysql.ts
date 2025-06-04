@@ -3,11 +3,14 @@ import { Department, DepartmentInterface, UpdateDepartment } from "../../model/d
 import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RowDataPacket } from "mysql2";
 import { Err, Ok, Result } from "../../util/result";
-import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
+import { DepartmentDatabase } from "../interfaces/departmentdatabase";
+import { dataModelDecorator } from "../../util/dependencyinjection";
 import { MysqlError } from "../../util/jsonobjects";
 import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
+import { handleSqlError } from "../../util/errorhandler";
 
-export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
+@dataModelDecorator("department", "SQL")
+export class MysqlDepartmentObject implements DepartmentDatabase {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor() {}
 
@@ -24,8 +27,9 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 
 			if (results != null && results != undefined) {
 				return new Ok(
+					200,
 					(results as DepartmentInterface[]).map((department) => {
-						return new Department(department.name);
+						return DepartmentModelFactory.initializer().createDepartmentData(department.name);
 					})
 				);
 			} else {
@@ -48,7 +52,7 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 		const [result] = await pool.promise().execute<RowDataPacket[]>(`update department SET name = ? WHERE name = ?`, [updateDepartment.newName, updateDepartment.oldName]);
 
 		if (result !== null && result !== undefined) {
-			return new Ok();
+			return new Ok(200);
 		} else {
 			return new Err(204, "No content");
 		}
@@ -61,19 +65,12 @@ export class MysqlDepartmentObject implements DepartmentDatabaseInteraction {
 	 */
 	public async createDepartments(createName: Department): Promise<Result> {
 		try {
-			const pool: Pool = RelationalDatabase.getPool()as Pool;
-		
-			await pool.promise().execute<RowDataPacket[]>(
-				`INSERT INTO department(name) VALUE(?)`, [createName.name]);
-			return new Ok();
+			const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+			await pool.promise().execute<RowDataPacket[]>(`INSERT INTO department(name) VALUE(?)`, [createName.jsonify({ include: ["name"] }).name]);
+			return new Ok(200);
 		} catch (error) {
-			const mysqlErr: MysqlError = error as MysqlError;
-
-			if (mysqlErr.errno === 1062) {
-				return new Err(409, "Department already exists");
-			}
-
-			return new Err(500, "Internal server error");
+			return new Err(handleSqlError(error as MysqlError));
 		}
-	} 
+	}
 }

@@ -11,7 +11,8 @@ export class DepartmentSequelizeObject extends Model {
 	@Column({
 		type: DataType.STRING(45),
 		unique: true,
-		allowNull: false })
+		allowNull: false
+	})
 	declare public name: string;
 
 	@HasOne(() => UserSequelizeObject)

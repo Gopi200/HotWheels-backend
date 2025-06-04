@@ -7,7 +7,7 @@ import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { Ok, Err, Result } from "../../src/util/result";
 import { UserObject, MysqlError } from "../../src/util/jsonobjects";
 import { UserData } from "../../src/model/userdata";
-import { AccountCreationData } from "../model/accountcreationdata";
+import { AccountCreationData } from "../../src/model/accountcreationdata";
 import { DatabaseError } from "sequelize";
 
 describe("UserSequilize", () => {
@@ -45,7 +45,7 @@ describe("UserSequilize", () => {
 
 		// Check if the result is an Ok object with the correct data
 		expect(result).to.be.instanceOf(Ok);
-		const data: UserData = result.unwrap();
+		const data: UserData = result.unwrap()[1];
 		expect(data.email).to.equal("test@example.com");
 		expect(data.role).to.equal("USER");
 	});

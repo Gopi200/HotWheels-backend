@@ -1,11 +1,13 @@
 import { hashWithArgon } from "../util/password";
+import { BusinessModel } from "./businessmodel";
 
-export class PasswordChange {
+export class PasswordChange extends BusinessModel {
 	private _email: string;
 	private _oldPassword: string;
 	private _newPassword: string;
 
 	public constructor(email: string, oldPassword: string) {
+		super();
 		this._email = email;
 		this._oldPassword = oldPassword;
 		this._newPassword = "";

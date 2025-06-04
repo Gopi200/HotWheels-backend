@@ -5,7 +5,10 @@ import { RowDataPacket } from "mysql2";
 import { EmissionData } from "../../util/jsonobjects";
 import { UserEmission } from "../../model/useremission";
 import { Ok, Result } from "../../util/result";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { UserEmissionModelFactory } from "../../util/useremissionmodelfactory";
 
+@dataModelDecorator("emission", "SQL")
 export class EmissionMysql implements EmissionDatabase {
 	public constructor() {}
 
@@ -29,8 +32,8 @@ export class EmissionMysql implements EmissionDatabase {
 		);
 
 		const result: EmissionData = results[0] as EmissionData;
-		const emission: UserEmission = new UserEmission(result.emission ?? 0, result.distance ?? 0);
-		return new Ok(emission);
+		const emission: UserEmission = UserEmissionModelFactory.getInstance().createUserEmission(result.emission ?? 0, result.distance ?? 0);
+		return new Ok(200, emission);
 	}
 
 	/**
@@ -46,6 +49,7 @@ export class EmissionMysql implements EmissionDatabase {
 		const result: { name: string }[] = results as { name: string }[];
 
 		return new Ok(
+			200,
 			result.map((emissionType) => {
 				return emissionType.name;
 			})

@@ -1,19 +1,23 @@
 import { Result } from "../util/result";
 import { YearReportResponseData } from "../model/yearreport";
-import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdatabse";
+import { YearReportDatabase } from "../data/interfaces/yearreportdatabse";
+import { Service } from "./superservice";
+import { serviceDecorator } from "../util/dependencyinjection";
+import "../data/models/yearreport.sequelize";
+import "../data/models/yearreportmysql";
 
-export class YearReportService {
-	
-
-	public constructor(private mysqlYearReportObject: YearReportDatabaseInteraction) {
+@serviceDecorator(["yearreport"])
+export class YearReportService extends Service<YearReportDatabase> {
+	public constructor(database: YearReportDatabase) {
+		super(database);
 	}
-	
+
 	/**
 	 * Gets all departments from the database.
 	 * @returns A result containing an array of all departments
 	 * @author Noah Benabdallah
 	 */
 	public async getYearReport(): Promise<Result<YearReportResponseData>> {
-		return this.mysqlYearReportObject.getYearReport();
+		return this.database.getYearReport();
 	}
 }

@@ -8,7 +8,7 @@ import { Ok, Err, Result } from "../../src/util/result";
 import { ReturnBody, Session, SessionManager } from "../../src/util/sessionmanager";
 import * as passwordUtil from "../../src/util/password";
 import { StubbedInstance } from "ts-sinon";
-import { ResponseBodyLogin } from "../util/jsonobjects";
+import { ResponseBodyLogin } from "../../src/util/jsonobjects";
 import { LoginData } from "../../src/model/logindata";
 import { AccountCreationData } from "../../src/model/accountcreationdata";
 
@@ -40,18 +40,18 @@ describe("UserService", () => {
 		sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(true);
 
 		// Mock mysqlUserObject.readUser method
-		mysqlUserObject.getUserByEmail.resolves(new Ok(userData));
+		mysqlUserObject.getUserByEmail.resolves(new Ok(200, userData));
 
 		// Mock sessionManager.createSession method
 		const returnBody: ReturnBody = { sessionId: "12345", expiryTime: 111111 };
-		sessionManager.createSession.returns(new Ok(returnBody));
+		sessionManager.createSession.returns(new Ok(200, returnBody));
 
 		// Call the handleLogin method
 		const result: Result<ResponseBodyLogin> = await userService.handleLogin("test@example.com", "Password123");
 
 		// Check if the result is an Ok object with the correct data
 		expect(result).to.be.instanceOf(Ok);
-		const data: ResponseBodyLogin = result.unwrap();
+		const data: ResponseBodyLogin = result.unwrap()[1];
 		expect(data.sessionId).to.equal("12345");
 		expect(data.role).to.equal("USER");
 	});
@@ -92,7 +92,7 @@ describe("UserService", () => {
 		sinon.stub(userData, "verify").returns(false);
 
 		// Mock mysqlUserObject.readUser method
-		mysqlUserObject.getUserByEmail.resolves(new Ok(new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software")));
+		mysqlUserObject.getUserByEmail.resolves(new Ok(200, new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software")));
 
 		// Call the handleLogin method
 		const result: Result<ResponseBodyLogin> = await userService.handleLogin("test@example.com", "Password123");
@@ -127,12 +127,12 @@ describe("UserService", () => {
 	});
 
 	it("Should return an password if data is correct", async () => {
-		mysqlUserObject.createUser.resolves(new Ok());
+		mysqlUserObject.createUser.resolves(new Ok(200));
 
 		const result: Result<{ password: string }> = await userService.handleAccountCreation("test@example.nl", "test", "example", "software");
 
 		expect(result).to.be.instanceOf(Ok);
-		const data: { password: string } = result.unwrap();
+		const data: { password: string } = result.unwrap()[1];
 		expect(data).to.have.property("password");
 		expect(data.password).to.be.a("string").with.length.greaterThan(0);
 	});
@@ -143,18 +143,18 @@ describe("UserService", () => {
 		sinon.stub(passwordUtil, "verifyPasswordWithArgon").resolves(true);
 
 		// Mock mysqlUserObject.readUser method
-		mysqlUserObject.getUserByEmail.resolves(new Ok(userData));
+		mysqlUserObject.getUserByEmail.resolves(new Ok(200, userData));
 
 		// Mock sessionManager.createSession method
 		const returnBody: ReturnBody = { sessionId: "12345", expiryTime: 111111 };
-		sessionManager.createSession.returns(new Ok(returnBody));
+		sessionManager.createSession.returns(new Ok(200, returnBody));
 
 		// Call the handleLogin method
 		const result: Result<ResponseBodyLogin> = await userService.handleLogin("test@example.com", "Password123");
 
 		// Check if the result is an Ok object with the correct data
 		expect(result).to.be.instanceOf(Ok);
-		const data: ResponseBodyLogin = result.unwrap();
+		const data: ResponseBodyLogin = result.unwrap()[1];
 		expect(data.sessionId).to.equal("12345");
 		expect(data.role).to.equal("USER");
 	});
@@ -185,20 +185,20 @@ describe("UserService", () => {
 
 	it("Should return Ok object if the password has changed correctly", async () => {
 		mysqlUserObject.getUserByEmail.resolves(
-			new Ok(new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
+			new Ok(200, new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
 		);
-		mysqlUserObject.updatePassword.resolves(new Ok());
+		mysqlUserObject.updatePassword.resolves(new Ok(200));
 
 		const result: Result = await userService.handlePasswordChange("ASDqwe123", "123qweASD", "test@example.com");
 
-		expect(result).to.deep.equal(new Ok());
+		expect(result).to.deep.equal(new Ok(200));
 	});
 
 	it("Should return Err object if the new password is incorrect", async () => {
 		mysqlUserObject.getUserByEmail.resolves(
-			new Ok(new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
+			new Ok(200, new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
 		);
-		mysqlUserObject.updatePassword.resolves(new Ok());
+		mysqlUserObject.updatePassword.resolves(new Ok(200));
 
 		const result: Result = await userService.handlePasswordChange("ASDqwe123", "hoiikbenfout", "test@example.com");
 
@@ -234,10 +234,10 @@ describe("UserService", () => {
 	});
 
 	it("Should return an Ok object when the email was a correct email", async () => {
-		mysqlUserObject.deleteUserAccount.resolves(new Ok());
+		mysqlUserObject.deleteUserAccount.resolves(new Ok(200));
 
 		const result: Result = await userService.handleAccountDeletion("test@example.com");
 
-		expect(result).to.deep.equal(new Ok());
+		expect(result).to.deep.equal(new Ok(200));
 	});
 });

@@ -1,10 +1,13 @@
 import { RelationalDatabase } from "../relationaldatabase";
-import { YearReportDatabaseInteraction } from "../interfaces/yearreportdatabse";
+import { YearReportDatabase } from "../interfaces/yearreportdatabse";
 import { YearReportResponseData, YearReportEmissionData, YearReportDistance } from "../../model/yearreport";
 import { Pool, RowDataPacket } from "mysql2";
 import { Ok, Result } from "../../util/result";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { YearreportModelFactory } from "../../util/yearreportmodelfactory";
 
-export class MysqlYearReportObject implements YearReportDatabaseInteraction {
+@dataModelDecorator("yearreport", "SQL")
+export class MysqlYearReportObject implements YearReportDatabase {
 	public constructor() {}
 
 	/**
@@ -25,26 +28,8 @@ export class MysqlYearReportObject implements YearReportDatabaseInteraction {
 
 		const distances: YearReportDistance[] = results[0] as YearReportDistance[];
 
-		const businessVehicles: Record<string, number> = {};
+		const yearReportResponseData: YearReportResponseData = YearreportModelFactory.getInstance().createYearreportResponseData(distances, results[1][0] as YearReportEmissionData);
 
-		distances.forEach((distance) => {
-			businessVehicles[distance.name] = distance.business ? +distance.totalDistance : 0;
-		});
-
-		const commutingVehicles: Record<string, number> = Object.fromEntries(
-			Object.keys(businessVehicles).map((key) => {
-				return [key, 0];
-			})
-		);
-
-		distances.forEach((distance) => {
-			if (distance.business === 0) {
-				commutingVehicles[distance.name] = +distance.totalDistance;
-			}
-		});
-
-		const yearReportResponseData: YearReportResponseData = new YearReportResponseData(businessVehicles, commutingVehicles, results[1][0] as YearReportEmissionData);
-
-		return new Ok(yearReportResponseData);
+		return new Ok(200, yearReportResponseData);
 	}
 }

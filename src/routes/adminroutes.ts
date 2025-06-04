@@ -1,16 +1,13 @@
 import { Router } from "express";
-import { DepartmentListClassController } from "../controller/deparmentcontroller";
+import { DepartmentListController } from "../controller/deparmentcontroller";
 import { YearReportController } from "../controller/yearreportcontroller";
 import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
-import { UserController } from "../controller/usercontroller";
 import { preflightMiddleware } from "../middleware/preflight";
-import { EndpointFactory } from "../util/endpointfactory";
+import { UserController } from "../controller/usercontroller";
+import { DependencyInjectionContainer } from "../util/dependencyinjection";
 
 const admin: Router = Router();
-const departmentListController: DepartmentListClassController = EndpointFactory.initializer().createDepartmentEndpoint();
-const yearreportController: YearReportController = EndpointFactory.initializer().createYearReportEndpoint();
-const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
 
 admin.use(preflightMiddleware);
 admin.use(cookieParser);
@@ -20,51 +17,47 @@ admin.use(loginMiddleware(["ADMIN"])); //if session Id does not Have ADMIN, not 
  * @author Noah Benabdallah
  */
 admin.get("/department-list", (req, res) => {
-	departmentListController.getDepartments(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentListController).getDepartments(req, res);
 });
 
 admin.get("/yearreport", (req, res) => {
-	yearreportController.getYearReport(req, res);
+	DependencyInjectionContainer.getInstance().getController(YearReportController).getYearReport(req, res);
 });
 
 admin.put("/department-list", (req, res) => {
-	departmentListController.updateDepartment(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentListController).updateDepartment(req, res);
 });
 
 admin.post("/department-list", (req, res) => {
-	departmentListController.createDepartment(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentListController).createDepartment(req, res);
 });
-
-// admin.delete("/department-list", (req, res) => {
-// });
-
 
 /**
  * @author Finn Tigchelaar
  */
 admin.get("/accountlist/amount", (req, res) => {
-	userController.getAccountListAmount(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).getAccountListAmount(req, res);
 });
 
 /**
  * @author Finn Tigchelaar
  */
 admin.get("/accountlist/:setNumber", (req, res) => {
-	userController.getAccountListData(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).getAccountListData(req, res);
 });
 
 /**
  * @author Finn Tigchelaar
  */
 admin.post("/account-creation", (req, res) => {
-	userController.accountCreation(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).accountCreation(req, res);
 });
 
 /**
  * @author Finn Tigchelaar
  */
 admin.delete("/delete-account", (req, res) => {
-	userController.deleteUserAccount(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).deleteUserAccount(req, res);
 });
 
 export default admin;

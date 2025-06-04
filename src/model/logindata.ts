@@ -1,10 +1,11 @@
 import { isEmail } from "validator";
+import { BusinessModel } from "./businessmodel";
 
 /**
  * Is the class to make an login object.
  * @author Finn Tigchelaar
  */
-export class LoginData {
+export class LoginData extends BusinessModel {
 	private _email: string;
 	private _password: string;
 
@@ -15,6 +16,7 @@ export class LoginData {
 	 * @author Finn Tigchelaar
 	 */
 	public constructor(email: string, password: string) {
+		super();
 		this._email = email;
 		this._password = password;
 	}
