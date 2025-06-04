@@ -1,7 +1,10 @@
-export class Role {
+import { BusinessModel } from "./businessmodel";
+
+export class Role extends BusinessModel {
 	private _name: string;
 
 	public constructor(role: string) {
+		super();
 		this._name = role;
 	}
 

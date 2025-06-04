@@ -1,9 +1,12 @@
-export class UpdateUser {
+import { BusinessModel } from "./businessmodel";
+
+export class UpdateUser extends BusinessModel {
 	private _email: string;
 	private _department: string;
 	private _role: string;
 
 	public constructor(email: string, department: string, role: string) {
+		super();
 		this._email = email;
 		this._department = department;
 		this._role = role;
