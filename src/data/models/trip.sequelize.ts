@@ -5,7 +5,10 @@ import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { TripSequelizeObject } from "./orm/trip";
 import { handleSequelizeError } from "../../util/errorhandler";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { TripModelFactory } from "../../util/tripmodelfactory";
 
+@dataModelDecorator("trip", "ORM")
 export class TripSequelize implements TripDatabase {
 	public constructor() {}
 
@@ -22,7 +25,7 @@ export class TripSequelize implements TripDatabase {
 			}
 		});
 
-		return new Ok(result);
+		return new Ok(200, result);
 	}
 
 	/**
@@ -47,9 +50,10 @@ export class TripSequelize implements TripDatabase {
 		});
 
 		return new Ok(
+			200,
 			resultArray.map((result) => {
 				const trip: TripData = result.get();
-				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date, email);
+				return TripModelFactory.getInstance().createTrip(trip.distance, trip.business, trip.emissionType, trip.date, email);
 			})
 		);
 	}
@@ -67,7 +71,7 @@ export class TripSequelize implements TripDatabase {
 					return trip.asSequelizeInsertable();
 				}) as Optional<TripSequelizeObject, keyof TripSequelizeObject>[]
 			);
-			return new Ok();
+			return new Ok(201);
 		} catch (error) {
 			return new Err(handleSequelizeError(error as DatabaseError));
 		}

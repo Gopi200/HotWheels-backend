@@ -1,20 +1,18 @@
 import { TripDatabase } from "../data/interfaces/tripdatabase";
-import { TripSequelize } from "../data/models/trip.sequelize";
-import { TripMysql } from "../data/models/tripmysql";
 import { Trip } from "../model/trip";
+import { serviceDecorator } from "../util/dependencyinjection";
 import { TripResponseData } from "../util/jsonobjects";
-import { Err, Result } from "../util/result";
+import { Err, Ok, Result } from "../util/result";
 import { validatePositiveInteger } from "../util/validator";
+import { Service } from "./superservice";
+import "../data/models/trip.sequelize";
+import "../data/models/tripmysql";
+import { TripModelFactory } from "../util/tripmodelfactory";
 
-export class TripService {
-	private tripDatabase: TripDatabase;
-
-	public constructor(tripDatabase?: TripDatabase) {
-		if (tripDatabase) {
-			this.tripDatabase = tripDatabase;
-		} else {
-			this.tripDatabase = process.env.DATABASE_TYPE === "sequelize" ? new TripSequelize() : new TripMysql();
-		}
+@serviceDecorator(["trip"])
+export class TripService extends Service<TripDatabase> {
+	public constructor(database: TripDatabase) {
+		super(database);
 	}
 
 	/**
@@ -23,8 +21,15 @@ export class TripService {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmountByUser(email: string): Promise<Result<number>> {
-		return this.tripDatabase.getTripAmountByUser(email);
+	public async getTripAmountByUser(email: string): Promise<Result<{ amount: number }>> {
+		const result: Result<number> = await this.database.getTripAmountByUser(email);
+
+		if (result.isOk()) {
+			const [status, value] = result.unwrap();
+			return new Ok(status, { amount: value });
+		} else {
+			return new Err(...result.getErr());
+		}
 	}
 
 	/**
@@ -36,7 +41,7 @@ export class TripService {
 	 */
 	public async getTripSetByUser(email: string, setNumber: number): Promise<Result<Trip[]>> {
 		if (validatePositiveInteger(setNumber)) {
-			return this.tripDatabase.getTripSetByUser(email, setNumber);
+			return this.database.getTripSetByUser(email, setNumber);
 		} else {
 			return new Err(400);
 		}
@@ -53,7 +58,7 @@ export class TripService {
 		const trips: Trip[] = [];
 
 		for (let i: number = 0; i < tripData.length; i++) {
-			const trip: Trip = new Trip(tripData[i].distance, tripData[i].business, tripData[i].emissionType, tripData[i].date, email);
+			const trip: Trip = TripModelFactory.getInstance().createTrip(tripData[i].distance, +tripData[i].business, tripData[i].emissionType, tripData[i].date, email);
 
 			if (trip.validate()) {
 				trips.push(trip);
@@ -62,6 +67,6 @@ export class TripService {
 			}
 		}
 
-		return this.tripDatabase.createTrips(trips);
+		return this.database.createTrips(trips);
 	}
 }

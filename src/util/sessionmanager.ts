@@ -57,7 +57,7 @@ export class SessionManager {
 				const expiryTime: number = Date.now() + 24 * 60 * 60 * 1000;
 				this.sessions[sessionId] = { email: email, role: role, expiryTime: expiryTime };
 				const returnBody: ReturnBody = { sessionId, expiryTime };
-				return new Ok(returnBody);
+				return new Ok(200, returnBody);
 			}
 		}
 

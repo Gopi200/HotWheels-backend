@@ -181,7 +181,7 @@ export default pluginTs.config({
 		"jsdoc/sort-tags": [
 			"warn",
 			{
-				"tagSequence": [{ "tags": ["param", "returns", "author", "todo"] }]
+				"tagSequence": [{ "tags": ["param", "returns", "template", "author", "todo"] }]
 			}
 		]
 	}

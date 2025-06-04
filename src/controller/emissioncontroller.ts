@@ -2,9 +2,14 @@ import { Request, Response } from "express";
 import { EmissionService } from "../service/emissionservice";
 import { Result } from "../util/result";
 import { UserEmission } from "../model/useremission";
+import { Controller } from "./supercontroller";
+import { serviceDecorator } from "../util/dependencyinjection";
 
-export class EmissionController {
-	public constructor(private emissionService: EmissionService = new EmissionService()) {}
+@serviceDecorator()
+export class EmissionController extends Controller<EmissionService> {
+	public constructor(service: EmissionService) {
+		super(service);
+	}
 
 	/**
 	 * Gets all emission of a user for a specified year.
@@ -14,14 +19,9 @@ export class EmissionController {
 	 */
 	public async getUserEmission(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<UserEmission> = await this.emissionService.getEmissionByUserYear(req.session!.email, +req.params.year);
+			const response: Result<UserEmission> = await this.service.getEmissionByUserYear(req.session!.email, +req.params.year);
 
-			if (response.isOk()) {
-				const responseData: UserEmission = response.unwrap();
-				res.status(200).json({ emission: responseData.emission, distance: responseData.distance });
-			} else {
-				res.sendStatus(response.getErr()[0]);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.sendStatus(500);
 		}
@@ -35,14 +35,9 @@ export class EmissionController {
 	 */
 	public async getEmissionTypes(_req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<string[]> = await this.emissionService.getEmissionTypes();
+			const response: Result<string[]> = await this.service.getEmissionTypes();
 
-			if (response.isOk()) {
-				const responseData: string[] = response.unwrap();
-				res.status(200).json(responseData);
-			} else {
-				res.sendStatus(response.getErr()[0]);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.sendStatus(500);
 		}

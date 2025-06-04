@@ -3,12 +3,13 @@ import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserData } from "../../model/userdata";
 import { UserCount } from "../../util/jsonobjects";
 import { Result } from "../../util/result";
+import { DatabaseInteraction } from "./superdatabase";
 
 /**
  * Is the interface for the usermysql class
  * @author Finn Tigchelaar
  */
-export interface UserDatabase {
+export interface UserDatabase extends DatabaseInteraction {
 	getUserByEmail(email: string): Promise<Result<UserData>>;
 	getUsers(offset: number): Promise<Result<UserData[]>>;
 	getUsersAmount(): Promise<Result<UserCount>>;

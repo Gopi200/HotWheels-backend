@@ -1,6 +1,8 @@
-export class UserEmission {
+import { BusinessModel } from "./businessmodel";
+
+export class UserEmission extends BusinessModel {
 	private _emission: number;
-	public get emission(): number {
+	private get emission(): number {
 		return this._emission;
 	}
 	private set emission(value: number) {
@@ -8,7 +10,7 @@ export class UserEmission {
 	}
 
 	private _distance: number;
-	public get distance(): number {
+	private get distance(): number {
 		return this._distance;
 	}
 	private set distance(value: number) {
@@ -16,6 +18,7 @@ export class UserEmission {
 	}
 
 	public constructor(emission: number, distance: number) {
+		super();
 		this._emission = emission;
 		this._distance = distance;
 	}
