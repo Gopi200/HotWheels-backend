@@ -1,4 +1,4 @@
-import { Column, DataType, HasOne, Model, PrimaryKey, Table } from "sequelize-typescript";
+import { Column, DataType, HasMany, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { UserSequelizeObject } from "./user";
 
 /**
@@ -15,6 +15,6 @@ export class DepartmentSequelizeObject extends Model {
 	})
 	declare public name: string;
 
-	@HasOne(() => UserSequelizeObject)
+	@HasMany(() => UserSequelizeObject)
 	declare public User: string;
 }

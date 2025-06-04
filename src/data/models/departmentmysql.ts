@@ -72,5 +72,29 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
 		}
+	} 
+
+	/**
+	 * @param name is the name of the department
+	 * @returns retuns a new Ok on succes and new Err on failure
+	 * @author Noah Benabdallah
+	 */
+	public async deleteDepartment(name: Department): Promise<Result> {
+		try {
+			const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+			await pool.promise().execute<RowDataPacket[]>(
+				`DELETE FROM department WHERE name = ?`, [name.name]
+			);
+			return new Ok(200);
+		} catch (error) {
+			const mysqlErr: MysqlError = error as MysqlError;
+
+			if (mysqlErr.errno === 1451) {
+				return new Err(409, "Department has users in it");
+			}
+			
+			return new Err(500, "Internal server error");
+		}
 	}
 }
