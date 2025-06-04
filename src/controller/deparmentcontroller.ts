@@ -1,10 +1,15 @@
-import express from "express";
+import { Request, Response } from "express";
 import { DepartmentListService } from "../service/departmentlistservice";
 import { Result } from "../util/result";
 import { Department, DepartmentInterface, UpdateDepartmentInterface } from "../model/departments";
+import { Controller } from "./supercontroller";
+import { serviceDecorator } from "../util/dependencyinjection";
 
-export class DepartmentListClassController {
-	public constructor(private departmentListService: DepartmentListService) {}
+@serviceDecorator()
+export class DepartmentListController extends Controller<DepartmentListService> {
+	public constructor(service: DepartmentListService) {
+		super(service);
+	}
 
 	/**
 	 * Handles a request to get all departments.
@@ -12,20 +17,11 @@ export class DepartmentListClassController {
 	 * @param res The express response object
 	 * @author Noah Benabdallah
 	 */
-	public async getDepartments(_req: express.Request, res: express.Response): Promise<void> {
+	public async getDepartments(_req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<Department[]> = await this.departmentListService.getDepartments();
+			const response: Result<Department[]> = await this.service.getDepartments();
 
-			if (response.isOk()) {
-				res.status(200).json(
-					response.unwrap().map((department) => {
-						return { name: department.name };
-					})
-				);
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -36,10 +32,10 @@ export class DepartmentListClassController {
 	 * @param res is the response from the service layer
 	 * @author Noah Benabdallah
 	 */
-	public async updateDepartment(req: express.Request, res: express.Response): Promise<void> {
+	public async updateDepartment(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: UpdateDepartmentInterface = req.body;
-			const response: Result = await this.departmentListService.updateDepartments(requestBody.oldName, requestBody.newName);
+			const response: Result = await this.service.updateDepartments(requestBody.oldName, requestBody.newName);
 
 			if (response.isOk()) {
 				res.status(200).json({ message: "Department updated" });
@@ -58,12 +54,10 @@ export class DepartmentListClassController {
 	 * @param res is the response from the service layer
 	 * @author Noah Benabdallah
 	 */
-	public async createDepartment(req: express.Request, res: express.Response): Promise<void>{
+	public async createDepartment(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: DepartmentInterface = req.body;
-			const response: Result = await this.departmentListService.createDepartments(requestBody.name);
-
-			
+			const response: Result = await this.service.createDepartments(requestBody.name);
 
 			if (response.isOk()) {
 				res.status(200).json({ message: "Department created" });

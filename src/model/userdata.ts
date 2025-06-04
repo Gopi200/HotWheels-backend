@@ -1,8 +1,10 @@
+import { BusinessModel } from "./businessmodel";
+
 /**
  * Is the class to make an userobject.
  * @author Finn Tigchelaar
  */
-export class UserData {
+export class UserData extends BusinessModel {
 	private _email: string;
 	private _password: string;
 	private _role: string;
@@ -23,6 +25,7 @@ export class UserData {
 	 * @author Finn Tigchelaar
 	 */
 	public constructor(email: string, password: string, role: string, firstname: string, lastname: string, department: string, emission?: number) {
+		super();
 		this._email = email;
 		this._password = password;
 		this._role = role;

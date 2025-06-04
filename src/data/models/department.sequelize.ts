@@ -1,11 +1,14 @@
 import { DepartmentSequelizeObject } from "./orm/department";
-import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
+import { DepartmentDatabase } from "../interfaces/departmentdatabase";
 import { Department, DepartmentInterface, UpdateDepartment } from "../../model/departments";
 import { Err, Ok, Result } from "../../util/result";
-import { UniqueConstraintError } from "sequelize";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { DatabaseError } from "sequelize";
 import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
+import { handleSequelizeError } from "../../util/errorhandler";
 
-export class DepartmentSequelize implements DepartmentDatabaseInteraction {
+@dataModelDecorator("department", "ORM")
+export class DepartmentSequelize implements DepartmentDatabase {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor() {}
 
@@ -21,7 +24,7 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 				const u: DepartmentInterface = departmentInstance.get();
 				return this.factory.createDepartmentData(u.name);
 			});
-			return new Ok(departments);
+			return new Ok(200, departments);
 		}
 
 		return new Err(204);
@@ -36,9 +39,9 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 		const [result] = await DepartmentSequelizeObject.update({ name: updateDepartment.newName }, { where: { name: updateDepartment.oldName } });
 
 		if (result !== 0) {
-			return new Ok();
+			return new Ok(200);
 		} else {
-			return new Err(204, "No content");
+			return new Ok(204);
 		}
 	}
 
@@ -52,13 +55,9 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 			await DepartmentSequelizeObject.create({
 				name: createName.name
 			});
-			return new Ok();
-		} catch (error: unknown) {
-			if (error instanceof UniqueConstraintError) {
-				return new Err(409, "Department already exists");
-			} else {
-				return new Err(500, "Internal server error");
-			}
+			return new Ok(201);
+		} catch (error) {
+			return new Err(handleSequelizeError(error as DatabaseError));
 		}
 	}
 }

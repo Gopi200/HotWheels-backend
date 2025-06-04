@@ -9,11 +9,13 @@ import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserModelFactory } from "../../util/usermodelfactory";
 import { handleSqlError } from "../../util/errorhandler";
+import { dataModelDecorator } from "../../util/dependencyinjection";
 
 /**
  * This is the mysql user class.
  * @author Finn Tigchelaar
  */
+@dataModelDecorator("user", "SQL")
 export class UserMysql implements UserDatabase {
 	private factory: UserModelFactory = UserModelFactory.initializer();
 
@@ -35,7 +37,7 @@ export class UserMysql implements UserDatabase {
 
 		if (result !== null && result !== undefined) {
 			const userData: UserData = this.factory.createUserData(result.email, result.hash, result.role, result.firstName, result.lastName, result.department);
-			return new Ok(userData);
+			return new Ok(200, userData);
 		}
 
 		return new Err(401, "Invalid email/password");
@@ -63,6 +65,7 @@ export class UserMysql implements UserDatabase {
 
 		if (result !== null && result !== undefined) {
 			return new Ok(
+				200,
 				result.map((user) => {
 					return this.factory.createUserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department, user.emission);
 				})
@@ -83,7 +86,7 @@ export class UserMysql implements UserDatabase {
 		const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
 
 		if (results[0] !== null && results[0] !== undefined) {
-			return new Ok(results[0] as UserCount);
+			return new Ok(200, results[0] as UserCount);
 		}
 
 		return new Err(204);
@@ -98,7 +101,7 @@ export class UserMysql implements UserDatabase {
 	public async updatePassword(passwords: PasswordChange): Promise<Result> {
 		const pool: Pool = RelationalDatabase.getPool()!;
 		await pool.promise().execute<RowDataPacket[]>("UPDATE Password SET hash = ? WHERE User_email = ?;", [passwords.newPassword, passwords.email]);
-		return new Ok();
+		return new Ok(200);
 	}
 
 	/**
@@ -116,7 +119,7 @@ export class UserMysql implements UserDatabase {
                 INSERT INTO password(hash, User_email) VALUES(?, ?);`,
 				[newAccount.email, newAccount.firstname, newAccount.lastname, newAccount.department, newAccount.hash, newAccount.email]
 			);
-			return new Ok();
+			return new Ok(201);
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
 		}
@@ -136,6 +139,6 @@ export class UserMysql implements UserDatabase {
             DELETE FROM user WHERE email = ?;`,
 			[email, email]
 		);
-		return new Ok();
+		return new Ok(200);
 	}
 }

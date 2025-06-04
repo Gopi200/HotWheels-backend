@@ -1,8 +1,9 @@
+import { BusinessModel } from "./businessmodel";
 import validator from "validator";
-import { MysqlInsertableTrip, SequelizeInsertableTrip, TripResponseData } from "../util/jsonobjects";
+import { MysqlInsertableTrip, SequelizeInsertableTrip } from "../util/jsonobjects";
 import { validateBoolean, validateNonEmptyString, validatePositiveInteger } from "../util/validator";
 
-export class Trip {
+export class Trip extends BusinessModel {
 	private _distance: number;
 	private get distance(): number {
 		return this._distance;
@@ -40,20 +41,12 @@ export class Trip {
 	}
 
 	public constructor(distance: number, business: boolean, emissionType: string, date: number, email: string) {
+		super();
 		this._distance = distance;
 		this._business = business;
 		this._emissionType = emissionType;
 		this._date = date;
 		this._email = email;
-	}
-
-	/**
-	 * Returns this trip as a TripResponseData JSON object.
-	 * @returns A TripResponseData object of this trip.
-	 * @author Robin Walthuis
-	 */
-	public jsonify(): TripResponseData {
-		return { date: this.date, business: this.business, emissionType: this.emissionType, distance: this.distance };
 	}
 
 	/**

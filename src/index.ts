@@ -2,6 +2,7 @@ import config from "dotenv";
 
 config.config({ path: "./config.env" });
 
+import "reflect-metadata";
 import express from "express";
 import { SequelizeDatabase } from "./data/ormdatabase";
 import { RelationalDatabase } from "./data/relationaldatabase";
@@ -10,13 +11,15 @@ import { UserController } from "./controller/usercontroller";
 import { cookieParser } from "./middleware/cookies";
 import employee from "./routes/employeeroutes";
 import { Session } from "./util/sessionmanager";
-import { EndpointFactory } from "./util/endpointfactory";
+import { DependencyInjectionContainer } from "./util/dependencyinjection";
 
 declare module "express-serve-static-core" {
 	interface Request {
 		session?: Session;
 	}
 }
+
+DependencyInjectionContainer.getInstance().initialize();
 
 sequelizeSync();
 
@@ -42,10 +45,8 @@ app.use("/admin", adminRouter);
 //Use the employee router
 app.use("/employee", employee);
 
-const userController: UserController = EndpointFactory.initializer().createUserEndpoint();
-
 app.post("/login", (req: express.Request, res: express.Response) => {
-	userController.login(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).login(req, res);
 });
 
 /**
@@ -53,7 +54,7 @@ app.post("/login", (req: express.Request, res: express.Response) => {
  * @author Robin Walthuis
  */
 app.delete("/session", cookieParser, (req: express.Request, res: express.Response) => {
-	userController.logout(req, res);
+	DependencyInjectionContainer.getInstance().getController(UserController).logout(req, res);
 });
 
 function sequelizeSync(): void {

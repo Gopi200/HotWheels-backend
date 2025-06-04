@@ -47,7 +47,7 @@ describe("UserMysql", () => {
 
 		// Check if the result is an Ok object with the correct data
 		expect(result).to.be.instanceOf(Ok);
-		const data: UserData = result.unwrap();
+		const data: UserData = result.unwrap()[1];
 		expect(data.email).to.equal("test@example.com");
 		expect(data.role).to.equal("USER");
 	});
