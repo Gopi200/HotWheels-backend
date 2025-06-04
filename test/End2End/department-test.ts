@@ -44,7 +44,7 @@ describe("Department End2End tests", () => {
 		expect(response.status).to.equal(200);
 	});
 
-	it("Departments update e2e", async () => {
+	it("Departments delete e2e", async () => {
 		//arrange
 		sinon.stub(DepartmentSequelizeObject, "destroy").resolves(1);
 		pool.promise.returns({

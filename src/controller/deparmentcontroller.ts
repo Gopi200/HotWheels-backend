@@ -82,12 +82,7 @@ export class DepartmentListController extends Controller<DepartmentListService> 
 			const requestBody: DepartmentInterface = req.body;
 			const response: Result = await this.service.deleteDepartment(requestBody.name);
 
-			if (response.isOk()) {
-				res.status(200).json({ message: "Department deleted" });
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("internal server error");
 		}
