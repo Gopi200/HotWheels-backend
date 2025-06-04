@@ -8,7 +8,7 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { expect } from "chai";
 import { RelationalDatabase } from "../../src/data/relationaldatabase";
 import { TripSequelizeObject } from "../../src/data/models/orm/trip";
-import { TripData, TripResponseData } from "../../src/util/jsonobjects";
+import { TripData, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../../src/util/jsonobjects";
 import { Trip } from "../../src/model/trip";
 import { assert } from "console";
 
@@ -85,9 +85,45 @@ describe("TripController", () => {
 		const response: Response = await request(app)
 			.post("/employee/trip")
 			.set("Cookie", [`sessionId=${sessionId}`])
-			.send(tripDataObject);
+			.send([tripDataObject]);
 
 		expect(response.status).to.equal(201);
-		assert(createStub.calledOnceWith(tripObject) !== queryStub.calledOnceWith(tripObject));
+		assert(createStub.calledOnceWith(tripObject.asSequelizeInsertable()) !== queryStub.calledOnceWith(tripObject.asMysqlInsertable()));
+	});
+
+	it("Should update a trip", async () => {
+		const updateTripData: UpdateTripData = { new: { distance: 20, business: true, date: 10, emissionType: "Test emission type" }, old: { business: true, date: 10 } };
+
+		const executeStub: sinon.SinonStub = sinon.stub();
+		pool.promise.returns({
+			execute: executeStub
+		} as unknown as PromisePool);
+
+		sinon.stub(TripSequelizeObject, "update");
+
+		const response: Response = await request(app)
+			.put("/employee/trip")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send(updateTripData);
+
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should delete a trip", async () => {
+		const tripIdentifier: TripIdentifierInterface = { business: true, date: 10 };
+
+		const executeStub: sinon.SinonStub = sinon.stub();
+		pool.promise.returns({
+			execute: executeStub
+		} as unknown as PromisePool);
+
+		sinon.stub(TripSequelizeObject, "destroy");
+
+		const response: Response = await request(app)
+			.delete("/employee/trip")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send(tripIdentifier);
+
+		expect(response.status).to.equal(200);
 	});
 });

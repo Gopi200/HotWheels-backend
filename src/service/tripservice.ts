@@ -1,13 +1,14 @@
 import { TripDatabase } from "../data/interfaces/tripdatabase";
 import { Trip } from "../model/trip";
 import { serviceDecorator } from "../util/dependencyinjection";
-import { TripResponseData } from "../util/jsonobjects";
+import { TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
 import { Err, Ok, Result } from "../util/result";
 import { validatePositiveInteger } from "../util/validator";
 import { Service } from "./superservice";
 import "../data/models/trip.sequelize";
 import "../data/models/tripmysql";
 import { TripModelFactory } from "../util/tripmodelfactory";
+import { TripIdentifier } from "../model/tripidentifier";
 
 @serviceDecorator(["trip"])
 export class TripService extends Service<TripDatabase> {
@@ -57,6 +58,10 @@ export class TripService extends Service<TripDatabase> {
 	public async createTrips(tripData: TripResponseData[], email: string): Promise<Result> {
 		const trips: Trip[] = [];
 
+		if (!Array.isArray(tripData)) {
+			return new Err(400, "Request body must be an array.");
+		}
+
 		for (let i: number = 0; i < tripData.length; i++) {
 			const trip: Trip = TripModelFactory.getInstance().createTrip(tripData[i].distance, +tripData[i].business, tripData[i].emissionType, tripData[i].date, email);
 
@@ -68,5 +73,40 @@ export class TripService extends Service<TripDatabase> {
 		}
 
 		return this.database.createTrips(trips);
+	}
+
+	/**
+	 * Validates a request and updates a trip in the database.
+	 * @param updateTripData The identifying data of the trip to be deleted and the new data to replace it with.
+	 * @param email The email of the user performing the operation.
+	 * @returns A result of whether the update was successful
+	 * @author Robin Walthuis
+	 */
+	public async updateTrip(updateTripData: UpdateTripData, email: string): Promise<Result> {
+		const newTrip: Trip = TripModelFactory.getInstance().createTrip(updateTripData.new.distance, +updateTripData.new.business, updateTripData.new.emissionType, updateTripData.new.date, email);
+		const oldTrip: TripIdentifier = TripModelFactory.getInstance().createTripIdentifier(updateTripData.old.business, updateTripData.old.date, email);
+
+		if (newTrip.validate() && oldTrip.validate()) {
+			return this.database.updateTrip(oldTrip, newTrip);
+		} else {
+			return new Err(400);
+		}
+	}
+
+	/**
+	 * Validates a request and deletes a trip in the database.
+	 * @param deleteTripData The identifying data of the trip to be deleted.
+	 * @param email The email of the user performing the operation.
+	 * @returns A result of whether the delete was successful
+	 * @author Robin Walthuis
+	 */
+	public async deleteTrip(deleteTripData: TripIdentifierInterface, email: string): Promise<Result> {
+		const trip: TripIdentifier = TripModelFactory.getInstance().createTripIdentifier(deleteTripData.business, deleteTripData.date, email);
+
+		if (trip.validate()) {
+			return this.database.deleteTrip(trip);
+		} else {
+			return new Err(400);
+		}
 	}
 }

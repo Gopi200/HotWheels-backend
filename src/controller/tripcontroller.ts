@@ -3,7 +3,7 @@ import { TripService } from "../service/tripservice";
 import { Result } from "../util/result";
 import { Trip } from "../model/trip";
 import { Controller } from "./supercontroller";
-import { TripResponseData } from "../util/jsonobjects";
+import { TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
 import { serviceDecorator } from "../util/dependencyinjection";
 
 @serviceDecorator()
@@ -55,6 +55,42 @@ export class TripController extends Controller<TripService> {
 			const trip: TripResponseData[] = req.body;
 
 			const response: Result = await this.service.createTrips(trip, req.session!.email);
+
+			this.sendFullResponse(response, res);
+		} catch {
+			res.sendStatus(500);
+		}
+	}
+
+	/**
+	 * Handles a request to update a trip.
+	 * @param req The express request object.
+	 * @param res The express response object.
+	 * @author Robin Walthuis
+	 */
+	public async updateTrip(req: Request, res: Response): Promise<void> {
+		try {
+			const updateTripData: UpdateTripData = req.body;
+
+			const response: Result = await this.service.updateTrip(updateTripData, req.session!.email);
+
+			this.sendFullResponse(response, res);
+		} catch {
+			res.sendStatus(500);
+		}
+	}
+
+	/**
+	 * Handles a request to delete a trip.
+	 * @param req The express request object.
+	 * @param res The express response object.
+	 * @author Robin Walthuis
+	 */
+	public async deleteTrip(req: Request, res: Response): Promise<void> {
+		try {
+			const deleteTripData: TripIdentifierInterface = req.body;
+
+			const response: Result = await this.service.deleteTrip(deleteTripData, req.session!.email);
 
 			this.sendFullResponse(response, res);
 		} catch {

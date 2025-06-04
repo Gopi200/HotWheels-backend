@@ -63,11 +63,19 @@ export interface TripData {
 	email: string;
 }
 
-export interface TripResponseData {
+export interface TripResponseData extends TripIdentifierInterface {
 	distance: number;
-	business: boolean;
 	emissionType: string;
+}
+
+export interface TripIdentifierInterface {
+	business: boolean;
 	date: number;
+}
+
+export interface UpdateTripData {
+	old: TripIdentifierInterface;
+	new: TripResponseData;
 }
 
 export interface SequelizeInsertableTrip {

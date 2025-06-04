@@ -57,12 +57,12 @@ export class DepartmentListService extends Service<DepartmentDatabase> {
 	}
 
 	/**
-	 * Sends the data after checking to the data layer. 
-	 * @param name is a string 
+	 * Sends the data after checking to the data layer.
+	 * @param name is a string
 	 * @returns the databse query
 	 * @author Noah Benabdallah
 	 */
-	public async deleteDepartment(name: string): Promise<Result>{
+	public async deleteDepartment(name: string): Promise<Result> {
 		const deleteDepartment: Department = this.factory.deleteDepartmentData(name);
 
 		if (!deleteDepartment.isValide()) {

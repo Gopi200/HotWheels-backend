@@ -15,7 +15,9 @@ describe("TripService", () => {
 		mockDatabase = {
 			getTripAmountByUser: sinon.stub().resolves(new Ok(200)),
 			getTripSetByUser: sinon.stub().resolves(new Ok(200)),
-			createTrips: sinon.stub().resolves(new Ok(201))
+			createTrips: sinon.stub().resolves(new Ok(201)),
+			updateTrip: sinon.stub().resolves(new Ok(200)),
+			deleteTrip: sinon.stub().resolves(new Ok(200))
 		};
 		service = new TripService(mockDatabase);
 		sessionManager = SessionManager.initializer();

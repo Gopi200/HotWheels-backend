@@ -7,6 +7,7 @@ import { MysqlError, TripData } from "../../util/jsonobjects";
 import { handleSqlError } from "../../util/errorhandler";
 import { dataModelDecorator } from "../../util/dependencyinjection";
 import { TripModelFactory } from "../../util/tripmodelfactory";
+import { TripIdentifier } from "../../model/tripidentifier";
 
 @dataModelDecorator("trip", "SQL")
 export class TripMysql implements TripDatabase {
@@ -71,5 +72,42 @@ export class TripMysql implements TripDatabase {
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
 		}
+	}
+
+	/**
+	 * Edits a trip in the database.
+	 * @param oldTrip The trip to be edited.
+	 * @param newTrip The new trip data.
+	 * @returns A result of whether the update was successful
+	 * @author Robin Walthuis
+	 */
+	public async updateTrip(oldTrip: TripIdentifier, newTrip: Trip): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+
+		try {
+			await pool
+				.promise()
+				.execute<ResultSetHeader>("UPDATE Trip SET distance=? WHERE User_email=? AND business=? AND date=FROM_UNIXTIME(?);", [
+					newTrip.distance,
+					oldTrip.email,
+					+oldTrip.business,
+					oldTrip.date.toString()
+				]);
+			return new Ok(200);
+		} catch (error) {
+			return new Err(handleSqlError(error as MysqlError));
+		}
+	}
+
+	/**
+	 * Deletes a trip in the database.
+	 * @param trip The trip to be deleted.
+	 * @returns A result of whether the delete was successful
+	 * @author Robin Walthuis
+	 */
+	public async deleteTrip(trip: TripIdentifier): Promise<Result> {
+		const pool: Pool = RelationalDatabase.getPool() as Pool;
+		await pool.promise().execute<ResultSetHeader>("DELETE FROM Trip WHERE User_email=? AND business=? AND date=FROM_UNIXTIME(?);", [trip.email, +trip.business, trip.date.toString()]);
+		return new Ok(200);
 	}
 }

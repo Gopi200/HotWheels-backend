@@ -1,17 +1,65 @@
-#GET http://localhost:3002 HTTP/1.1
-
-#DELETE http://localhost:3002/student/500000001 HTTP/1.1
-
-PATCH http://localhost:3002/student/ HTTP/1.1
-
-GET http://localhost:3002/student/all HTTP/1.1
-
-GET http://localhost:3002/student/500000001 HTTP/1.1
-
-POST http://localhost:3002/student/ HTTP/1.1
+POST http://localhost:3002/login HTTP/1.1
 content-type: application/json
 
 {
-   "name": "Pietjes",
-    "studentNumber": 500000001
+    "email": "finn@hva.nl",
+    "password": "ASDqwe123"
+}
+
+###
+
+GET http://localhost:3002/employee/trips/amount HTTP/1.1
+content-type: application/json
+Cookie: sessionId=38fd549b-d9d7-4a1f-8645-f064d50f2dbc
+
+###
+
+GET http://localhost:3002/employee/trips/0 HTTP/1.1
+content-type: application/json
+Cookie: sessionId=38fd549b-d9d7-4a1f-8645-f064d50f2dbc
+
+###
+
+POST http://localhost:3002/employee/trip HTTP/1.1
+content-type: application/json
+Cookie: sessionId=38fd549b-d9d7-4a1f-8645-f064d50f2dbc
+
+[
+    {
+        "distance": 25,
+        "emissionType": "Auto Benzine",
+        "business": true,
+        "date": 1749074400
+    }
+]
+
+###
+
+PUT http://localhost:3002/employee/trip HTTP/1.1
+content-type: application/json
+Cookie: sessionId=38fd549b-d9d7-4a1f-8645-f064d50f2dbc
+
+{
+    "old": {
+        "business": true,
+        "date": 1749074400
+    },
+
+    "new": {
+        "distance": 35,
+        "emissionType": "Auto Benzine",
+        "business": true,
+        "date": 1749074400
+    }
+}
+
+###
+
+DELETE http://localhost:3002/employee/trip HTTP/1.1
+content-type: application/json
+Cookie: sessionId=38fd549b-d9d7-4a1f-8645-f064d50f2dbc
+
+{
+    "business": true,
+    "date": 1749074400
 }

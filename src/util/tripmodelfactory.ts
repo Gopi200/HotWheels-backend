@@ -1,4 +1,5 @@
 import { Trip } from "../model/trip";
+import { TripIdentifier } from "../model/tripidentifier";
 
 export class TripModelFactory {
 	private static instance: TripModelFactory | null = null;
@@ -30,5 +31,17 @@ export class TripModelFactory {
 	 */
 	public createTrip(distance: number, business: number, emissionType: string, date: number, email: string): Trip {
 		return new Trip(distance, business === 1, emissionType, date, email);
+	}
+
+	/**
+	 * Creates a trip identifier business model from the data sent by a client.
+	 * @param business Whether it was a business trip or a regular trip
+	 * @param date The date on which the trip occurred
+	 * @param email The email of the user who made the trip
+	 * @returns A trip identifier object
+	 * @author Robin Walthuis
+	 */
+	public createTripIdentifier(business: boolean, date: number, email: string): TripIdentifier {
+		return new TripIdentifier(business, date, email);
 	}
 }
