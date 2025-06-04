@@ -7,23 +7,30 @@ import { UserDatabase } from "../data/interfaces/userdatabase";
 import { PasswordChange } from "../model/passwordchange";
 import { LoginData } from "../model/logindata";
 import { AccountCreationData } from "../model/accountcreationdata";
+import { Service } from "./superservice";
+import { serviceDecorator } from "../util/dependencyinjection";
 import { UserModelFactory } from "../util/usermodelfactory";
 import { UpdateUser } from "../model/updateuser";
 import { Role } from "../model/role";
+import "../data/models/user.sequelize";
+import "../data/models/usermysql";
 
 /**
  * Is the service class for users.
  * @author Finn Tigchelaar
  */
-export class UserService {
+@serviceDecorator(["user"])
+export class UserService extends Service<UserDatabase> {
 	private factory: UserModelFactory = UserModelFactory.initializer();
 
 	/**
 	 * Creates an instance of UserService.
-	 * @param databaseUserObject An object of the user database implementation currently in use
+	 * @param database An object of the user database implementation currently in use
 	 * @author Finn Tigchelaar
 	 */
-	public constructor(private databaseUserObject: UserDatabase) {}
+	public constructor(database: UserDatabase) {
+		super(database);
+	}
 
 	/**
 	 * Handles the business logic of the login.
@@ -37,13 +44,15 @@ export class UserService {
 		const sessions: SessionManager = SessionManager.initializer();
 
 		if (loginData.verify()) {
-			const result: Result<UserData> = await this.databaseUserObject.getUserByEmail(email);
+			const result: Result<UserData> = await this.database.getUserByEmail(email);
 
 			if (result.isOk()) {
-				if (await passwordUtil.verifyPasswordWithArgon(result.unwrap().password, password)) {
-					const session: ReturnBody = sessions.createSession(result.unwrap().email, result.unwrap().role).unwrap();
-					const response: ResponseBodyLogin = { sessionId: session.sessionId, expiryTime: session.expiryTime, role: result.unwrap().role };
-					return new Ok(response);
+				const resultValue: UserData = result.unwrap()[1];
+
+				if (await passwordUtil.verifyPasswordWithArgon(resultValue.password, password)) {
+					const session: ReturnBody = sessions.createSession(resultValue.email, resultValue.role).unwrap()[1];
+					const response: ResponseBodyLogin = { sessionId: session.sessionId, expiryTime: session.expiryTime, role: resultValue.role };
+					return new Ok(200, response);
 				}
 			}
 		}
@@ -59,7 +68,7 @@ export class UserService {
 	 */
 	public async handleAccounts(pageId: number): Promise<Result<UserData[]>> {
 		const offset: number = pageId * 50;
-		return this.databaseUserObject.getUsers(offset);
+		return this.database.getUsers(offset);
 	}
 
 	/**
@@ -68,7 +77,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleAccountAmount(): Promise<Result<UserCount>> {
-		return this.databaseUserObject.getUsersAmount();
+		return this.database.getUsersAmount();
 	}
 
 	/**
@@ -87,13 +96,13 @@ export class UserService {
 			return new Err(400, "Does not meet the minimum requirements");
 		}
 
-		const result: Result<UserData> = await this.databaseUserObject.getUserByEmail(email);
+		const result: Result<UserData> = await this.database.getUserByEmail(email);
 
-		if (!(await passwordUtil.verifyPasswordWithArgon(result.unwrap().password, oldPassword))) {
+		if (!(await passwordUtil.verifyPasswordWithArgon(result.unwrap()[1].password, oldPassword))) {
 			return new Err(400, "Invalid credentials");
 		}
 
-		return this.databaseUserObject.updatePassword(passwords);
+		return this.database.updatePassword(passwords);
 	}
 
 	/**
@@ -110,10 +119,10 @@ export class UserService {
 
 		if (newAccount.newAccountVerify()) {
 			await newAccount.makeHash(newAccount.password);
-			const result: Result = await this.databaseUserObject.createUser(newAccount);
+			const result: Result = await this.database.createUser(newAccount);
 
 			if (result.isOk()) {
-				return new Ok({ password: newAccount.password });
+				return new Ok(200, { password: newAccount.password });
 			}
 
 			return new Err(...result.getErr());
@@ -133,7 +142,7 @@ export class UserService {
 			throw new Error("Email is required");
 		}
 
-		return this.databaseUserObject.deleteUserAccount(email);
+		return this.database.deleteUserAccount(email);
 	}
 
 	/**
@@ -147,7 +156,7 @@ export class UserService {
 	public async handleAccountUpdate(email: string, department: string, role: string): Promise<Result> {
 		const userData: UpdateUser = this.factory.createUpdateUser(email, department, role);
 
-		return this.databaseUserObject.updateUserAccount(userData);
+		return this.database.updateUserAccount(userData);
 	}
 
 	/**
@@ -156,7 +165,7 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async handleRoles(): Promise<Result<Role[]>> {
-		return this.databaseUserObject.getAllRoles();
+		return this.database.getAllRoles();
 	}
 
 	/**
@@ -170,7 +179,7 @@ export class UserService {
 
 		if (sessionManager.getInfoBySession(sessionId)) {
 			sessionManager.deleteSession(sessionId);
-			return new Ok();
+			return new Ok(200);
 		} else {
 			return new Err(401);
 		}

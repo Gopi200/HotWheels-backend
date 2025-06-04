@@ -2,10 +2,15 @@ import { Request, Response } from "express";
 import { TripService } from "../service/tripservice";
 import { Result } from "../util/result";
 import { Trip } from "../model/trip";
+import { Controller } from "./supercontroller";
 import { TripResponseData } from "../util/jsonobjects";
+import { serviceDecorator } from "../util/dependencyinjection";
 
-export class TripController {
-	public constructor(private tripService: TripService = new TripService()) {}
+@serviceDecorator()
+export class TripController extends Controller<TripService> {
+	public constructor(service: TripService) {
+		super(service);
+	}
 
 	/**
 	 * Handles a request for the amount of trips a user has.
@@ -15,14 +20,9 @@ export class TripController {
 	 */
 	public async getTripAmountByUser(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<number> = await this.tripService.getTripAmountByUser(req.session!.email);
+			const response: Result<{ amount: number }> = await this.service.getTripAmountByUser(req.session!.email);
 
-			if (response.isOk()) {
-				const responseData: number = response.unwrap();
-				res.status(200).json({ amount: responseData });
-			} else {
-				res.sendStatus(response.getErr()[0]);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.sendStatus(500);
 		}
@@ -36,18 +36,9 @@ export class TripController {
 	 */
 	public async getTripSetByUser(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<Trip[]> = await this.tripService.getTripSetByUser(req.session!.email, +req.params.setNumber);
+			const response: Result<Trip[]> = await this.service.getTripSetByUser(req.session!.email, +req.params.setNumber);
 
-			if (response.isOk()) {
-				const responseData: Trip[] = response.unwrap();
-				res.status(200).json(
-					responseData.map((trip) => {
-						return trip.jsonify();
-					})
-				);
-			} else {
-				res.sendStatus(response.getErr()[0]);
-			}
+			this.sendFullResponse(response, res, { exclude: ["email"] });
 		} catch {
 			res.sendStatus(500);
 		}
@@ -63,13 +54,9 @@ export class TripController {
 		try {
 			const trip: TripResponseData[] = req.body;
 
-			const response: Result = await this.tripService.createTrips(trip, req.session!.email);
+			const response: Result = await this.service.createTrips(trip, req.session!.email);
 
-			if (response.isOk()) {
-				res.sendStatus(200);
-			} else {
-				res.sendStatus(response.getErr()[0]);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.sendStatus(500);
 		}

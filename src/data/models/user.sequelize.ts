@@ -14,11 +14,13 @@ import { handleSequelizeError } from "../../util/errorhandler";
 import { UpdateUser } from "../../model/updateuser";
 import { Role } from "../../model/role";
 import { UserRoleSequelizeObject } from "./orm/userrole";
+import { dataModelDecorator } from "../../util/dependencyinjection";
 
 /**
  * The sequelize class for users.
  * @author Finn Tigchelaar
  */
+@dataModelDecorator("user", "ORM")
 export class UserSequelize implements UserDatabase {
 	private factory: UserModelFactory = UserModelFactory.initializer();
 
@@ -48,7 +50,7 @@ export class UserSequelize implements UserDatabase {
 		if (userSequelize) {
 			const user: UserObject = userSequelize.get();
 			const result: UserData = this.factory.createUserData(user.email, user.hash, user.role, user.firstName, user.lastName, user.department);
-			return new Ok(result);
+			return new Ok(200, result);
 		}
 
 		return new Err(401, "Invalid email/password");
@@ -103,7 +105,7 @@ export class UserSequelize implements UserDatabase {
 				const u: UserObject = user.get();
 				return this.factory.createUserData(u.email, u.hash, u.role, u.firstName, u.lastName, u.department, u.emission);
 			});
-			return new Ok(users);
+			return new Ok(200, users);
 		}
 
 		return new Err(204);
@@ -119,7 +121,7 @@ export class UserSequelize implements UserDatabase {
 			col: "email"
 		});
 		const userCount: UserCount = { count: count };
-		return new Ok(userCount);
+		return new Ok(200, userCount);
 	}
 
 	/**
@@ -144,7 +146,7 @@ export class UserSequelize implements UserDatabase {
 			throw new Error("Could not find the user");
 		}
 
-		return new Ok();
+		return new Ok(200);
 	}
 
 	/**
@@ -167,7 +169,7 @@ export class UserSequelize implements UserDatabase {
 				User_email: newAccount.email
 			});
 
-			return new Ok();
+			return new Ok(201);
 		} catch (error) {
 			return new Err(handleSequelizeError(error as DatabaseError));
 		}
@@ -190,7 +192,7 @@ export class UserSequelize implements UserDatabase {
 				email: email
 			}
 		});
-		return new Ok();
+		return new Ok(200);
 	}
 
 	/**
@@ -218,7 +220,7 @@ export class UserSequelize implements UserDatabase {
 			throw new Error("Could not find the user");
 		}
 
-		return new Ok();
+		return new Ok(200);
 	}
 
 	/**
@@ -234,6 +236,7 @@ export class UserSequelize implements UserDatabase {
 		}
 
 		return new Ok(
+			200,
 			userRoleSequelize.map((roles) => {
 				const r: Role = roles.get();
 				return this.factory.createRole(r.name);

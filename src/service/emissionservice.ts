@@ -1,19 +1,16 @@
 import { EmissionDatabase } from "../data/interfaces/emissiondatabase";
-import { EmissionSequelize } from "../data/models/emission.sequelize";
-import { EmissionMysql } from "../data/models/emissionmysql";
 import { UserEmission } from "../model/useremission";
+import { serviceDecorator } from "../util/dependencyinjection";
 import { Err, Result } from "../util/result";
 import { validatePositiveInteger } from "../util/validator";
+import { Service } from "./superservice";
+import "../data/models/emission.sequelize";
+import "../data/models/emissionmysql";
 
-export class EmissionService {
-	private emissionDatabase: EmissionDatabase;
-
-	public constructor(emissionDatabase?: EmissionDatabase) {
-		if (emissionDatabase) {
-			this.emissionDatabase = emissionDatabase;
-		} else {
-			this.emissionDatabase = process.env.DATABASE_TYPE === "sequelize" ? new EmissionSequelize() : new EmissionMysql();
-		}
+@serviceDecorator(["emission"])
+export class EmissionService extends Service<EmissionDatabase> {
+	public constructor(database: EmissionDatabase) {
+		super(database);
 	}
 
 	/**
@@ -25,7 +22,7 @@ export class EmissionService {
 	 */
 	public async getEmissionByUserYear(email: string, year: number): Promise<Result<UserEmission>> {
 		if (validatePositiveInteger(year)) {
-			return this.emissionDatabase.getEmissionByUserYear(email, year);
+			return this.database.getEmissionByUserYear(email, year);
 		} else {
 			return new Err(400);
 		}
@@ -37,6 +34,6 @@ export class EmissionService {
 	 * @author Robin Walthuis
 	 */
 	public async getEmissionTypes(): Promise<Result<string[]>> {
-		return this.emissionDatabase.getEmissionTypes();
+		return this.database.getEmissionTypes();
 	}
 }

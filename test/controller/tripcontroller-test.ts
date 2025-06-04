@@ -68,7 +68,7 @@ describe("TripController", () => {
 			.set("Cookie", [`sessionId=${sessionId}`]);
 
 		expect(response.status).to.equal(200);
-		expect(response.body).to.deep.equal([new Trip(10, true, "Test emission type", 10, "test@test.com").jsonify()]);
+		expect(response.body).to.deep.equal([new Trip(10, true, "Test emission type", 10, "test@test.com").jsonify({ exclude: ["email"] })]);
 	});
 
 	it("Should create trips", async () => {
@@ -87,7 +87,7 @@ describe("TripController", () => {
 			.set("Cookie", [`sessionId=${sessionId}`])
 			.send(tripDataObject);
 
-		expect(response.status).to.equal(200);
+		expect(response.status).to.equal(201);
 		assert(createStub.calledOnceWith(tripObject) !== queryStub.calledOnceWith(tripObject));
 	});
 });

@@ -5,7 +5,10 @@ import { TripSequelizeObject } from "./orm/trip";
 import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
 import { col, fn, literal, Op, where } from "sequelize";
 import { EmissionData } from "../../util/jsonobjects";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { UserEmissionModelFactory } from "../../util/useremissionmodelfactory";
 
+@dataModelDecorator("emission", "ORM")
 export class EmissionSequelize implements EmissionDatabase {
 	public constructor() {}
 
@@ -41,10 +44,9 @@ export class EmissionSequelize implements EmissionDatabase {
 
 		if (result) {
 			const resultData: EmissionData = result.get();
-			const userEmission: UserEmission = new UserEmission(resultData.emission, resultData.distance);
-			return new Ok(userEmission);
+			return new Ok(200, UserEmissionModelFactory.getInstance().createUserEmission(resultData.emission, resultData.distance));
 		} else {
-			return new Ok(new UserEmission(0, 0));
+			return new Ok(200, UserEmissionModelFactory.getInstance().createUserEmission(0, 0));
 		}
 	}
 
@@ -59,6 +61,7 @@ export class EmissionSequelize implements EmissionDatabase {
 		});
 
 		return new Ok(
+			200,
 			results.map((emissionType) => {
 				return emissionType.get().name;
 			})

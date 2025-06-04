@@ -1,14 +1,14 @@
 import { expect } from "chai";
 import { YearReportService } from "../../src/service/yearreportservice";
-import { YearReportDatabaseInteraction } from "../data/interfaces/yearreportdatabse";
+import { YearReportDatabase } from "../../src/data/interfaces/yearreportdatabse";
 import sinon, { SinonStubbedInstance } from "sinon";
 
 describe("YearReportService", () => {
-	let mockDatabase: SinonStubbedInstance<YearReportDatabaseInteraction>;
+	let mockDatabase: SinonStubbedInstance<YearReportDatabase>;
 	let service: YearReportService;
 
 	beforeEach(() => {
-		mockDatabase = { getYearReport: sinon.stub() } as SinonStubbedInstance<YearReportDatabaseInteraction>;
+		mockDatabase = { getYearReport: sinon.stub() } as SinonStubbedInstance<YearReportDatabase>;
 		service = new YearReportService(mockDatabase);
 	});
 
@@ -21,9 +21,9 @@ describe("YearReportService", () => {
 	});
 
 	it("should initialize with a provided mysqlYearReportObject", () => {
-		const mockDatabaseInteraction: YearReportDatabaseInteraction = {} as YearReportDatabaseInteraction;
+		const mockDatabaseInteraction: YearReportDatabase = {} as YearReportDatabase;
 		const service: YearReportService = new YearReportService(mockDatabaseInteraction);
 
-		expect(service).to.have.property("mysqlYearReportObject", mockDatabaseInteraction);
+		expect(service).to.have.property("database", mockDatabaseInteraction);
 	});
 });

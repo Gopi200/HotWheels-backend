@@ -4,13 +4,18 @@ import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCou
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 import { Role } from "../model/role";
+import { Controller } from "./supercontroller";
+import { serviceDecorator } from "../util/dependencyinjection";
 
 /**
  * This is controller class for the user.
  * @author Finn Tigchelaar
  */
-export class UserController {
-	public constructor(private userService: UserService) {}
+@serviceDecorator()
+export class UserController extends Controller<UserService> {
+	public constructor(service: UserService) {
+		super(service);
+	}
 
 	/**
 	 * This will get the request and will sent a response for the login functionality.
@@ -21,14 +26,14 @@ export class UserController {
 	public async login(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyLogin = req.body;
-			const response: Result<ResponseBodyLogin> = await this.userService.handleLogin(requestBody.email, requestBody.password);
+			const response: Result<ResponseBodyLogin> = await this.service.handleLogin(requestBody.email, requestBody.password);
 
 			if (response.isOk()) {
-				res.cookie("sessionId", response.unwrap().sessionId, { expires: new Date(response.unwrap().expiryTime) });
-				res.status(200).json({ role: response.unwrap().role });
+				const [status, value] = response.unwrap();
+				res.cookie("sessionId", value.sessionId, { expires: new Date(value.expiryTime) });
+				res.status(status).json({ role: value.role });
 			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
+				this.sendErrorResponse(response, res);
 			}
 		} catch {
 			res.status(500).json("Internal server error");
@@ -44,18 +49,9 @@ export class UserController {
 	public async getAccountListData(req: Request, res: Response): Promise<void> {
 		try {
 			const setNumber: number = +req.params.setNumber;
-			const response: Result<UserData[]> = await this.userService.handleAccounts(setNumber);
+			const response: Result<UserData[]> = await this.service.handleAccounts(setNumber);
 
-			if (response.isOk()) {
-				res.status(200).json(
-					response.unwrap().map((user) => {
-						return { firstname: user.firstname, lastname: user.lastname, email: user.email, department: user.department, role: user.role, emission: user.emission };
-					})
-				);
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res, { exclude: ["password"] });
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -69,14 +65,9 @@ export class UserController {
 	 */
 	public async getAccountListAmount(_req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<UserCount> = await this.userService.handleAccountAmount();
+			const response: Result<UserCount> = await this.service.handleAccountAmount();
 
-			if (response.isOk()) {
-				res.status(200).json(response.unwrap());
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -91,7 +82,7 @@ export class UserController {
 	public async changePassword(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyPasswordChange = req.body;
-			const response: Result = await this.userService.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.session!.email);
+			const response: Result = await this.service.handlePasswordChange(requestBody.oldPassword, requestBody.newPassword, req.session!.email);
 
 			if (response.isOk()) {
 				res.status(200).json({
@@ -115,14 +106,9 @@ export class UserController {
 	public async accountCreation(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyAccountCreation = req.body;
-			const response: Result<{ password: string }> = await this.userService.handleAccountCreation(requestBody.email, requestBody.firstname, requestBody.lastname, requestBody.department);
+			const response: Result<{ password: string }> = await this.service.handleAccountCreation(requestBody.email, requestBody.firstname, requestBody.lastname, requestBody.department);
 
-			if (response.isOk()) {
-				res.status(200).json(response.unwrap());
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -137,14 +123,9 @@ export class UserController {
 	public async deleteUserAccount(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyAccountDelete = req.body;
-			const response: Result = await this.userService.handleAccountDeletion(requestBody.email);
+			const response: Result = await this.service.handleAccountDeletion(requestBody.email);
 
-			if (response.isOk()) {
-				res.status(200).json(response.unwrap());
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -159,14 +140,9 @@ export class UserController {
 	public async updateUserAccount(req: Request, res: Response): Promise<void> {
 		try {
 			const requestBody: RequestBodyAccountDelete = req.body;
-			const response: Result = await this.userService.handleAccountUpdate(requestBody.email, requestBody.department, requestBody.role);
+			const response: Result = await this.service.handleAccountUpdate(requestBody.email, requestBody.department, requestBody.role);
 
-			if (response.isOk()) {
-				res.status(200).json(response.unwrap());
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -180,14 +156,9 @@ export class UserController {
 	 */
 	public async getAllRoles(_req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<Role[]> = await this.userService.handleRoles();
+			const response: Result<Role[]> = await this.service.handleRoles();
 
-			if (response.isOk()) {
-				res.status(200).json(response.unwrap());
-			} else {
-				const [errorcode, errormessage] = response.getErr();
-				res.status(errorcode).json(errormessage);
-			}
+			this.sendFullResponse(response, res);
 		} catch {
 			res.status(500).json("Internal server error");
 		}
@@ -201,7 +172,7 @@ export class UserController {
 	 */
 	public async logout(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result = this.userService.handleLogout(req.cookies.sessionId);
+			const response: Result = this.service.handleLogout(req.cookies.sessionId);
 
 			if (response.isOk()) {
 				res.sendStatus(200);

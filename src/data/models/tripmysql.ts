@@ -5,7 +5,10 @@ import { RelationalDatabase } from "../relationaldatabase";
 import { Trip } from "../../model/trip";
 import { MysqlError, TripData } from "../../util/jsonobjects";
 import { handleSqlError } from "../../util/errorhandler";
+import { dataModelDecorator } from "../../util/dependencyinjection";
+import { TripModelFactory } from "../../util/tripmodelfactory";
 
+@dataModelDecorator("trip", "SQL")
 export class TripMysql implements TripDatabase {
 	public constructor() {}
 
@@ -21,7 +24,7 @@ export class TripMysql implements TripDatabase {
 		const [result] = await pool.promise().execute<RowDataPacket[]>(`SELECT COUNT(*) AS amount FROM HotWheels.Trip WHERE User_email = ?`, [email]);
 		const resultValue: { amount: number } = result[0] as { amount: number };
 
-		return new Ok(resultValue.amount);
+		return new Ok(200, resultValue.amount);
 	}
 
 	/**
@@ -42,8 +45,9 @@ export class TripMysql implements TripDatabase {
 		const resultValue: TripData[] = result as TripData[];
 
 		return new Ok(
+			200,
 			resultValue.map((trip) => {
-				return new Trip(trip.distance, trip.business === 1, trip.emissionType, trip.date, trip.email);
+				return TripModelFactory.getInstance().createTrip(trip.distance, trip.business, trip.emissionType, trip.date, trip.email);
 			})
 		);
 	}
@@ -63,7 +67,7 @@ export class TripMysql implements TripDatabase {
 					return trip.asMysqlInsertable();
 				})
 			]);
-			return new Ok();
+			return new Ok(201);
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
 		}

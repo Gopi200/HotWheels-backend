@@ -13,9 +13,9 @@ describe("TripService", () => {
 
 	beforeEach(() => {
 		mockDatabase = {
-			getTripAmountByUser: sinon.stub().resolves(new Ok()),
-			getTripSetByUser: sinon.stub().resolves(new Ok()),
-			createTrips: sinon.stub().resolves(new Ok())
+			getTripAmountByUser: sinon.stub().resolves(new Ok(200)),
+			getTripSetByUser: sinon.stub().resolves(new Ok(200)),
+			createTrips: sinon.stub().resolves(new Ok(201))
 		};
 		service = new TripService(mockDatabase);
 		sessionManager = SessionManager.initializer();

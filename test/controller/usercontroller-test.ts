@@ -32,7 +32,7 @@ describe("UserController", () => {
 	});
 
 	it("Should return 200 if data for an account is correctly send", async () => {
-		userService.handleAccountDeletion.resolves(new Ok());
+		userService.handleAccountDeletion.resolves(new Ok(200));
 
 		const response: Response = await request(application).delete("/delete-account").send({
 			firstname: "test",
@@ -53,7 +53,7 @@ describe("UserController", () => {
 	});
 
 	it("Should login successfully and set a cookie", async () => {
-		userService.handleLogin.resolves(new Ok({ sessionId: "12345", expiryTime: 111111111, role: "USER" }));
+		userService.handleLogin.resolves(new Ok(200, { sessionId: "12345", expiryTime: 111111111, role: "USER" }));
 
 		const response: Response = await request(application).post("/login").send({
 			_email: "test@example.com",
@@ -101,7 +101,7 @@ describe("UserController", () => {
 	});
 
 	it("Should successfully create a account", async () => {
-		userService.handleAccountCreation.resolves(new Ok({ password: "ASDASDasdada1" }));
+		userService.handleAccountCreation.resolves(new Ok(201, { password: "ASDASDasdada1" }));
 
 		const response: Response = await request(application).post("/account-creation").send({
 			email: "test@example.nl",
@@ -110,8 +110,8 @@ describe("UserController", () => {
 			department: "Software"
 		});
 
-		// Check if the status code is 200
-		expect(response.status).to.equal(200);
+		// Check if the status code is 201
+		expect(response.status).to.equal(201);
 
 		// Check if the response data is "ASDASDasdada1"
 		expect(response.body.password).to.equal("ASDASDasdada1");
