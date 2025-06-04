@@ -2,8 +2,9 @@ import { DepartmentSequelizeObject } from "./orm/department";
 import { DepartmentDatabaseInteraction } from "../interfaces/departmentdatabase";
 import { Department, DepartmentInterface, UpdateDepartment } from "../../model/departments";
 import { Err, Ok, Result } from "../../util/result";
-import { UniqueConstraintError } from "sequelize";
+import { ForeignKeyConstraintError, UniqueConstraintError } from "sequelize";
 import { DepartmentModelFactory } from "../../util/departmentmodelfactory";
+
 
 export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
@@ -56,6 +57,31 @@ export class DepartmentSequelize implements DepartmentDatabaseInteraction {
 		} catch (error: unknown) {
 			if (error instanceof UniqueConstraintError) {
 				return new Err(409, "Department already exists");
+			} else {
+				return new Err(500, "Internal server error");
+			}
+		}
+	}
+
+
+	/**
+	 * This function deletes a department if empty.
+	 * @param deleteName is the name of the department
+	 * @returns an Ok object on succes.
+	 * @author Noah Benabdallah
+	 */
+	public async deleteDepartment(deleteName: Department): Promise<Result> {
+		try {
+			await DepartmentSequelizeObject.destroy({
+				where: {
+					name: deleteName.name
+				}
+			});
+
+			return new Ok();
+		} catch (error: unknown) {
+			if (error instanceof ForeignKeyConstraintError) {
+				return new Err(409, "Department still has users in it");
 			} else {
 				return new Err(500, "Internal server error");
 			}

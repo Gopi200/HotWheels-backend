@@ -24,7 +24,7 @@ describe("Department End2End tests", () => {
 		sinon.restore();
 	});
 
-	it("Departments e2e", async () => {
+	it("Departments update e2e", async () => {
 		//arrange
 		sinon.stub(DepartmentSequelizeObject, "update").resolves([1]);
 		pool.promise.returns({
@@ -36,8 +36,27 @@ describe("Department End2End tests", () => {
 			.put("/admin/department-list")
 			.set("Cookie", [`sessionId=${sessionId}`])
 			.send({
-				oldName: "Fincance",
-				newName: "Zakelijk"
+				oldName: "Testing",
+				newName: "Test 1"
+			});
+
+		//assert
+		expect(response.status).to.equal(200);
+	});
+
+	it("Departments update e2e", async () => {
+		//arrange
+		sinon.stub(DepartmentSequelizeObject, "destroy").resolves(1);
+		pool.promise.returns({
+			execute: sinon.stub().resolves([[], []])
+		} as unknown as PromisePool);
+
+		//act
+		const response: Response = await request(app)
+			.delete("/admin/department-list")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({
+				name: "Test department"
 			});
 
 		//assert

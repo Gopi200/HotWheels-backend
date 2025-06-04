@@ -13,7 +13,8 @@ describe("DepartmentListService", () => {
 		mockDatabase = {
 			getDepartments: sinon.stub(),
 			updateDepartments: sinon.stub(),
-			createDepartments: sinon.stub()
+			createDepartments: sinon.stub(),
+			deleteDepartment:sinon.stub()
 		} as SinonStubbedInstance<DepartmentDatabaseInteraction>;
 		service = new DepartmentListService(mockDatabase);
 	});
@@ -92,4 +93,14 @@ describe("DepartmentListService", () => {
 		expect(createDepartment).to.deep.equal(new Ok());
 	});
 
+	it("Should return Ok for correct deleteName", async () => {
+		mockDatabase.deleteDepartment.resolves(new Ok());
+		const deleteDepartment: Result = await service.deleteDepartment("Test department");
+		expect(deleteDepartment).to.deep.equal(new Ok());
+	});
+
+	it("Should return Err for empty createName", async () => {
+		const deleteDepartment: Result = await service.deleteDepartment("");
+		expect(deleteDepartment).to.deep.equal(new Err(400, "Bad request"));
+	});
 });

@@ -41,4 +41,15 @@ export class DepartmentModelFactory{
     public createDepartmentData(name: string): Department{
         return new Department(name);
     }
+
+
+    /**
+     * Creates a new department instance.
+     * @param name is a string
+     * @returns returns a new Department
+     * @author Noah Benabdallah
+     */
+    public deleteDepartmentData(name: string): Department{
+        return new Department(name);
+    }
 }

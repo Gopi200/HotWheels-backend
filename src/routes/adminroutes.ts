@@ -35,8 +35,9 @@ admin.post("/department-list", (req, res) => {
 	departmentListController.createDepartment(req, res);
 });
 
-// admin.delete("/department-list", (req, res) => {
-// });
+admin.delete("/department-list", (req, res) => {
+	departmentListController.deleteDepartment(req, res);
+});
 
 
 /**
