@@ -146,7 +146,7 @@ export class UserService extends Service<UserDatabase> {
 	}
 
 	/**
-	 * Handles the business logic of the account deletion.
+	 * Handles the business logic of the account updating.
 	 * @param email is the email of the user u want to update.
 	 * @param department is the new department of the user u want to update.
 	 * @param role is the new role of the user u want to update.
