@@ -2,6 +2,10 @@ import { expect } from "chai";
 import { hashWithArgon, verifyPasswordWithArgon, generateRandomString, hashPassword, verifyPassword } from "../../src/util/password";
 import { it } from "mocha";
 
+
+/**
+ * @author Finn Tigchelaar
+ */
 describe("argon2", () => {
 	it("can hash a password", async () => {
 		expect(await hashWithArgon("mypassword")).lengthOf(97);

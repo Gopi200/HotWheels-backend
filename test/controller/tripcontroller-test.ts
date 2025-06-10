@@ -12,6 +12,10 @@ import { TripData, TripIdentifierInterface, TripResponseData, UpdateTripData } f
 import { Trip } from "../../src/model/trip";
 import { assert } from "console";
 
+
+/**
+ * @author Robin Walthuis
+ */
 describe("TripController", () => {
 	let sessionId: string;
 	let pool: sinon.SinonStubbedInstance<Pool>;

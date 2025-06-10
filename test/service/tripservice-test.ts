@@ -6,6 +6,10 @@ import { TripDatabase } from "../../src/data/interfaces/tripdatabase";
 import { TripService } from "../../src/service/tripservice";
 import { Trip } from "../../src/model/trip";
 
+
+/**
+ * @author Robin Walthuis
+ */
 describe("TripService", () => {
 	let mockDatabase: TripDatabase;
 	let service: TripService;
