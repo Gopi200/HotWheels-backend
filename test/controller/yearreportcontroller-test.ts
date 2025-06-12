@@ -15,6 +15,10 @@ describe("yearReportController", () => {
 		SessionManager.initializer().deleteSession(sessionId);
 	});
 
+	/**
+	 * Controller should respond with status 200 on succes
+	 * @author Noah Benabdallah
+	 */
 	it("Should return the vehicles and the totaldistance per vehicle", async () => {
 		const response: Response = await request(app)
 			.get("/admin/yearreport")

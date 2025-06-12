@@ -29,6 +29,7 @@ admin.put("/department-list", (req, res) => {
 });
 
 admin.post("/department-list", (req, res) => {
+	
 	DependencyInjectionContainer.getInstance().getController(DepartmentListController).createDepartment(req, res);
 });
 
