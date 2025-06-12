@@ -1,0 +1,114 @@
+import { Pool } from "mysql2/typings/mysql/lib/Pool";
+import { RelationalDatabase } from "../data/relationaldatabase";
+import { CreationAttributes, Model, WhereOptions } from "sequelize";
+
+/**
+ * Inserts data in de database.
+ * @param tableName is de tablename
+ * @param columnNames is an array of columns
+ * @param data is the data that you want to set in the database.
+ * @author Finn Tigchelaar
+ */
+export async function insertMysql(tableName: string, columnNames: string[], data: unknown[]): Promise<void> {
+	try {
+		const pool: Pool | null = RelationalDatabase.getPool()!;
+
+		const names: string = createColumnNames(columnNames);
+		const questionMarks: string = createQuestionMarks(columnNames.length);
+
+		const query: string = `INSERT INTO ${tableName} (${names}) VALUES (${questionMarks})`;
+
+		await pool.promise().execute(query, data);
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/**
+ * Makes an array to a string.
+ * @param arrayToConcatanate is the array of column names
+ * @returns a string of column names
+ * @author Finn Tigchelaar
+ */
+function createColumnNames(arrayToConcatanate: string[]): string {
+	let stringToMake: string = "";
+
+	for (let i: number = 0; i < arrayToConcatanate.length; i++) {
+		stringToMake += arrayToConcatanate[i] + ", ";
+
+		if (i == arrayToConcatanate.length - 1) {
+			stringToMake += arrayToConcatanate[i];
+		}
+	}
+
+	return stringToMake;
+}
+
+/**
+ * Makes an questionmarks string.
+ * @param length is the amount of things that need to be in the database.
+ * @returns an string of questionmarks
+ * @author Finn Tigchelaar
+ */
+function createQuestionMarks(length: number): string {
+	let questionMarks: string = "";
+
+	for (let i: number = 0; i < length; i++) {
+		questionMarks = questionMarks + "?, ";
+
+		if (i == length - 1) {
+			questionMarks = questionMarks + "?";
+			break;
+		}
+	}
+
+	return questionMarks;
+}
+
+/**
+ * Deletes something in the database.
+ * @param tableName is the name of the table
+ * @param condition is the condition that u need to delete something
+ * @author Finn Tigchelaar
+ */
+export async function deleteMysql(tableName: string, condition: string): Promise<void> {
+	try {
+		const pool: Pool | null = RelationalDatabase.getPool()!;
+
+		const query: string = `DELETE FROM ${tableName} WHERE ${condition};`;
+
+		await pool.promise().execute(query);
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/**
+ * Generic function to create a new record in any Sequelize model.
+ * @param model is the sequelize model
+ * @param model.create is for create
+ * @param data Object containing the data to insert
+ * @author Finn Tigchelaar
+ */
+export async function insertSequelize<T extends Model>(model: { create: (data: CreationAttributes<T>) => Promise<T> }, data: CreationAttributes<T>): Promise<void> {
+	try {
+		await model.create(data);
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/**
+ * Generic function to delete a record from any Sequelize model.
+ * @param model is the sequelize model
+ * @param model.destroy is for destroy
+ * @param where condition to delete something
+ * @author Finn Tigchelaar
+ */
+export async function deleteSequelize(model: { destroy: (options: { where: WhereOptions }) => Promise<number> }, where: WhereOptions): Promise<void> {
+	try {
+		await model.destroy({ where });
+	} catch (err) {
+		console.error(err);
+	}
+}
