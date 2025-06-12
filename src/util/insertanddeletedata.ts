@@ -34,11 +34,12 @@ function createColumnNames(arrayToConcatanate: string[]): string {
 	let stringToMake: string = "";
 
 	for (let i: number = 0; i < arrayToConcatanate.length; i++) {
-		stringToMake += arrayToConcatanate[i] + ", ";
-
 		if (i == arrayToConcatanate.length - 1) {
 			stringToMake += arrayToConcatanate[i];
+			break;
 		}
+
+		stringToMake += arrayToConcatanate[i] + ", ";
 	}
 
 	return stringToMake;
@@ -54,12 +55,12 @@ function createQuestionMarks(length: number): string {
 	let questionMarks: string = "";
 
 	for (let i: number = 0; i < length; i++) {
-		questionMarks = questionMarks + "?, ";
-
 		if (i == length - 1) {
 			questionMarks = questionMarks + "?";
 			break;
 		}
+
+		questionMarks = questionMarks + "?, ";
 	}
 
 	return questionMarks;
