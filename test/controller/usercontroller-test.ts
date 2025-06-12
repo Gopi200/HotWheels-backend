@@ -31,6 +31,10 @@ describe("UserController", () => {
 		sinon.restore();
 	});
 
+	/**
+	 * Tests if de /delete-account route works.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return 200 if data for an account is correctly send", async () => {
 		userService.handleAccountDeletion.resolves(new Ok(200));
 

@@ -1,5 +1,6 @@
 import { expect } from "chai";
 import { AccountCreationData } from "../../src/model/accountcreationdata";
+import sinon from "sinon";
 
 describe("AccountCreationData", () => {
 	it("Should return the email", () => {
@@ -23,12 +24,17 @@ describe("AccountCreationData", () => {
 	});
 
 	it("Should return the password", () => {
+		const spy: sinon.SinonSpy<[], string> = sinon.spy(AccountCreationData.prototype, "generateNewPassword");
+
 		const result: AccountCreationData = new AccountCreationData("user@example.com", "test", "example", "software");
 		const password: string = result.password;
 
+		expect(spy.calledOnce).to.equal(true);
 		expect(password).to.match(/[A-Z]{8}/);
 		expect(password).to.match(/[a-z]{8}/);
 		expect(password).to.match(/[0-9]{1}/);
+
+		spy.restore();
 	});
 
 	it("Should return the empty hash", () => {

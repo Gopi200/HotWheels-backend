@@ -108,7 +108,7 @@ export interface MysqlError extends Error {
 	sqlmessage: string;
 }
 
-export interface RequestBodyAccountDelete {
+export interface RequestBodyAccount {
 	firstname: string;
 	lastname: string;
 	email: string;

@@ -9,10 +9,10 @@ import { Pool as PromisePool } from "mysql2/promise";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { SessionManager } from "../../src/util/sessionmanager";
-import { app } from "../../src";
+import { app } from "../../src/";
 import { UserRoleSequelizeObject } from "../../src/data/models/orm/userrole";
 
-describe("User End2End tests", () => {
+describe("User integration tests", () => {
 	let pool: sinon.SinonStubbedInstance<Pool>;
 	let sessionId: string;
 
@@ -27,7 +27,7 @@ describe("User End2End tests", () => {
 		SessionManager.initializer().deleteSession(sessionId);
 	});
 
-	it("Account creation e2e", async () => {
+	it("Should return 200 when account is created", async () => {
 		sinon.stub(UserSequelizeObject, "create").resolves();
 		sinon.stub(PasswordSequelizeObject, "create").resolves();
 		pool.promise.returns({
