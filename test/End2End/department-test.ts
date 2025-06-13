@@ -9,7 +9,7 @@ import { Pool as PromisePool } from "mysql2/promise";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
 import { DepartmentSequelizeObject } from "../../src/data/models/orm/department";
-import { deleteMysql, insertMysql } from "../../src/util/insertanddeletedata";
+import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../../src/util/insertanddeletedata";
 
 
 /**
@@ -52,11 +52,13 @@ describe("Department End2End tests", () => {
 		expect(response.status).to.equal(200);
 
 		deleteMysql("department", "name = 'Keuken dienst'");
+		deleteSequelize(DepartmentSequelizeObject, { name: "Keuken dienst" });
 	});
 
 	it("Should return 200 when succesfully updated department", async () => {
 		//arrange
 		insertMysql("department", ["name"], ["Makelaar"]);
+		insertSequelize(DepartmentSequelizeObject, { name: "Makelaar" });
 
 		//act
 		const response: Response = await request(app)
@@ -71,11 +73,13 @@ describe("Department End2End tests", () => {
 		expect(response.status).to.equal(200);
 
 		deleteMysql("department", "name = 'Huizen Beheer'");
+		deleteSequelize(DepartmentSequelizeObject, { name: "Huizen Beheer" });
 	});
 
 	it("Should return 200 when succesfully deleted department", async () => {
 		//arrange
 		insertMysql("department", ["name"], ["Testing"]);
+		insertSequelize(DepartmentSequelizeObject, { name: "Testing" });
 
 		//act
 		const response: Response = await request(app)
