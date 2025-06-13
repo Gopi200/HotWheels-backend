@@ -2,7 +2,7 @@ import { UserData } from "../model/userdata";
 import * as passwordUtil from "../util/password";
 import { Err, Ok, Result } from "../util/result";
 import { ReturnBody, SessionManager } from "../util/sessionmanager";
-import { ResponseBodyLogin, UserCount } from "../util/jsonobjects";
+import { ResponseBodyLogin, Count } from "../util/jsonobjects";
 import { UserDatabase } from "../data/interfaces/userdatabase";
 import { PasswordChange } from "../model/passwordchange";
 import { LoginData } from "../model/logindata";
@@ -76,7 +76,7 @@ export class UserService extends Service<UserDatabase> {
 	 * @returns a usercount object.
 	 * @author Finn Tigchelaar
 	 */
-	public async handleAccountAmount(): Promise<Result<UserCount>> {
+	public async handleAccountAmount(): Promise<Result<Count>> {
 		return this.database.getUsersAmount();
 	}
 

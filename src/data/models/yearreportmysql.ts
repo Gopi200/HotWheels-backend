@@ -21,7 +21,7 @@ export class MysqlYearReportObject implements YearReportDatabase {
 		const [results] = await pool.promise().query<
 			RowDataPacket[][]
 		>(`SELECT name, SUM(distance) as totalDistance, business FROM EmissionType LEFT JOIN Trip ON EmissionType_name = name GROUP BY name, business ORDER BY business;
-        SELECT SUM(distance*emission)/1.07 AS totalEmission 
+        SELECT ROUND(SUM(distance*emission)/1070, 1) AS totalEmission 
         FROM EmissionType 
         JOIN Trip ON EmissionType_name = name;
     `);

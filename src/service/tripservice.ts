@@ -1,7 +1,7 @@
 import { TripDatabase } from "../data/interfaces/tripdatabase";
 import { Trip } from "../model/trip";
 import { serviceDecorator } from "../util/dependencyinjection";
-import { TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
+import { Count, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
 import { Err, Ok, Result } from "../util/result";
 import { validatePositiveInteger } from "../util/validator";
 import { Service } from "./superservice";
@@ -22,12 +22,12 @@ export class TripService extends Service<TripDatabase> {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmountByUser(email: string): Promise<Result<{ amount: number }>> {
+	public async getTripAmountByUser(email: string): Promise<Result<Count>> {
 		const result: Result<number> = await this.database.getTripAmountByUser(email);
 
 		if (result.isOk()) {
 			const [status, value] = result.unwrap();
-			return new Ok(status, { amount: value });
+			return new Ok(status, { count: value });
 		} else {
 			return new Err(...result.getErr());
 		}

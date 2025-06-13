@@ -3,7 +3,7 @@ import { TripService } from "../service/tripservice";
 import { Result } from "../util/result";
 import { Trip } from "../model/trip";
 import { Controller } from "./supercontroller";
-import { TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
+import { Count, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
 import { serviceDecorator } from "../util/dependencyinjection";
 
 @serviceDecorator()
@@ -20,7 +20,7 @@ export class TripController extends Controller<TripService> {
 	 */
 	public async getTripAmountByUser(req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<{ amount: number }> = await this.service.getTripAmountByUser(req.session!.email);
+			const response: Result<Count> = await this.service.getTripAmountByUser(req.session!.email);
 
 			this.sendFullResponse(response, res);
 		} catch {

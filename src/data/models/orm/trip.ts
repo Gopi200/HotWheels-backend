@@ -1,7 +1,6 @@
 import { AllowNull, BelongsTo, Column, DataType, ForeignKey, Model, PrimaryKey, Table } from "sequelize-typescript";
 import { UserSequelizeObject } from "./user";
 import { EmissionTypeSequelizeObject } from "./emissiontype";
-import { CarSequelizeObject } from "./car";
 
 /**
  * ORM Trip table.
@@ -14,7 +13,7 @@ export class TripSequelizeObject extends Model {
 	declare public distance: number;
 
 	@PrimaryKey
-	@Column({ type: DataType.BOOLEAN })
+	@Column({ type: DataType.TINYINT })
 	declare public business: number;
 
 	@ForeignKey(() => EmissionTypeSequelizeObject)
@@ -35,11 +34,4 @@ export class TripSequelizeObject extends Model {
 	@PrimaryKey
 	@Column({ type: DataType.DATEONLY })
 	declare public date: Date;
-
-	@ForeignKey(() => CarSequelizeObject)
-	@Column({ type: DataType.STRING(10) })
-	declare public Car_licencePlate: string;
-
-	@BelongsTo(() => CarSequelizeObject)
-	declare public Car: CarSequelizeObject;
 }
