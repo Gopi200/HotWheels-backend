@@ -8,6 +8,10 @@ import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 import { SessionManager } from "../../src/util/sessionmanager";
 
+
+/**
+ * @author Finn Tigchelaar
+ */
 describe("UserController", () => {
 	let application: express.Application;
 	let userService: sinon.SinonStubbedInstance<UserService>;

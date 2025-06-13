@@ -4,6 +4,9 @@ import request, { Response } from "supertest";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { expect } from "chai";
 
+/**
+ * @author Noah Benabdallah
+ */
 describe("yearReportController", () => {
 	let sessionId: string;
 

@@ -4,14 +4,6 @@
 
 import { BusinessModel } from "./businessmodel";
 
-export interface DepartmentInterface {
-	name: string;
-}
-
-export interface UpdateDepartmentInterface {
-	oldName: string;
-	newName: string;
-}
 
 export class UpdateDepartment extends BusinessModel {
 	private _oldName: string;

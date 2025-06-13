@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
 import { DepartmentListService } from "../service/departmentlistservice";
 import { Result } from "../util/result";
-import { Department, DepartmentInterface, UpdateDepartmentInterface } from "../model/departments";
+import { Department} from "../model/departments";
 import { Controller } from "./supercontroller";
 import { serviceDecorator } from "../util/dependencyinjection";
+import { DepartmentInterface, UpdateDepartmentInterface } from "../util/jsonobjects";
 
 @serviceDecorator()
 export class DepartmentListController extends Controller<DepartmentListService> {

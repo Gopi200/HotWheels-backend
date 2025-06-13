@@ -3,6 +3,10 @@ import { YearReportService } from "../../src/service/yearreportservice";
 import { YearReportDatabase } from "../../src/data/interfaces/yearreportdatabse";
 import sinon, { SinonStubbedInstance } from "sinon";
 
+
+/**
+ * @author Noah Benabdallah
+ */
 describe("YearReportService", () => {
 	let mockDatabase: SinonStubbedInstance<YearReportDatabase>;
 	let service: YearReportService;
