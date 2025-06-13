@@ -8,6 +8,10 @@ import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 import { SessionManager } from "../../src/util/sessionmanager";
 
+
+/**
+ * @author Finn Tigchelaar
+ */
 describe("UserController", () => {
 	let application: express.Application;
 	let userService: sinon.SinonStubbedInstance<UserService>;
@@ -31,6 +35,10 @@ describe("UserController", () => {
 		sinon.restore();
 	});
 
+	/**
+	 * Tests if de /delete-account route works.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return 200 if data for an account is correctly send", async () => {
 		userService.handleAccountDeletion.resolves(new Ok(200));
 
@@ -46,12 +54,20 @@ describe("UserController", () => {
 		expect(response.status).to.equal(200);
 	});
 
+	/**
+	 * Tests if there is an error thrown when there was send an empty body.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should throw an error if there is no account data send", async () => {
 		const response: Response = await request(application).delete("/delete-account").send({});
 
 		expect(response.status).to.equal(500);
 	});
 
+	/**
+	 * Tests if the cookies is set when login is a succes.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should login successfully and set a cookie", async () => {
 		userService.handleLogin.resolves(new Ok(200, { sessionId: "12345", expiryTime: 111111111, role: "USER" }));
 
@@ -72,6 +88,10 @@ describe("UserController", () => {
 		expect(cookies[0]).to.include("sessionId=12345");
 	});
 
+	/**
+	 * Tests if it returns an error when login fails.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if login fails", async () => {
 		userService.handleLogin.resolves(new Err(401, "Invalid email/password"));
 
@@ -86,6 +106,10 @@ describe("UserController", () => {
 		expect(response.body).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Tests if a exception occurs that it can handle that
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return 500 if an exception occurs on login", async () => {
 		userService.handleLogin.rejects(new Error("Internal server error"));
 
@@ -100,6 +124,10 @@ describe("UserController", () => {
 		expect(response.body).to.equal("Internal server error");
 	});
 
+	/**
+	 * Tests what happens when an account is created.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should successfully create a account", async () => {
 		userService.handleAccountCreation.resolves(new Ok(201, { password: "ASDASDasdada1" }));
 
@@ -117,6 +145,10 @@ describe("UserController", () => {
 		expect(response.body.password).to.equal("ASDASDasdada1");
 	});
 
+	/**
+	 * Tests what happens when account creation fails.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if account creation fails", async () => {
 		userService.handleAccountCreation.resolves(new Err(400, "Invalid credentials"));
 
@@ -133,6 +165,10 @@ describe("UserController", () => {
 		expect(response.body).to.equal("Invalid credentials");
 	});
 
+	/**
+	 * Tests what happens when an exception occurs.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return 500 if an exception occurs on account creation", async () => {
 		userService.handleAccountCreation.rejects(new Error("Internal server error"));
 

@@ -3,7 +3,7 @@ import { hashWithArgon } from "../util/password";
 import { LoginData } from "./logindata";
 
 /**
- * Is the class to make an userobject.
+ * Is the class to make an accountcreationobject.
  * @author Finn Tigchelaar
  */
 export class AccountCreationData extends LoginData {

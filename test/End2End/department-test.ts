@@ -10,6 +10,10 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
 import { DepartmentSequelizeObject } from "../../src/data/models/orm/department";
 
+
+/**
+ * @author Noah Benabdallah
+ */
 describe("Department End2End tests", () => {
 	let pool: sinon.SinonStubbedInstance<Pool>;
 	let sessionId: string;

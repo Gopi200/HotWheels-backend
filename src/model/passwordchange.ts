@@ -1,6 +1,10 @@
 import { hashWithArgon } from "../util/password";
 import { BusinessModel } from "./businessmodel";
 
+/**
+ * Class to make an passwordchange object
+ * @author Finn Tigchelaar
+ */
 export class PasswordChange extends BusinessModel {
 	private _email: string;
 	private _oldPassword: string;

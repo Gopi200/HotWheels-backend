@@ -45,6 +45,9 @@ app.use("/admin", adminRouter);
 //Use the employee router
 app.use("/employee", employee);
 
+/**
+ * @author Finn Tigchelaar
+ */
 app.post("/login", (req: express.Request, res: express.Response) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).login(req, res);
 });

@@ -11,6 +11,9 @@ import { EmissionTypeSequelizeObject } from "../../src/data/models/orm/emissiont
 import { EmissionData } from "../../src/util/jsonobjects";
 import { TripSequelizeObject } from "../../src/data/models/orm/trip";
 
+/**
+ * @author Robin Walthuis
+ */
 describe("EmissionController", () => {
 	let sessionId: string;
 	let pool: sinon.SinonStubbedInstance<Pool>;

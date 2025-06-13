@@ -2,6 +2,10 @@ import { assert, expect } from "chai";
 import { describe, it } from "mocha";
 import { Department, UpdateDepartment } from "../../src/model/departments";
 
+
+/**
+ * @author Noah Benabdallah
+ */
 describe("create department object", () => {
 	it("isValid should return true if name is defined", () => {
 		const department: Department = new Department("SOFTWARE");

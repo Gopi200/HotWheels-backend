@@ -108,11 +108,26 @@ export interface MysqlError extends Error {
 	sqlmessage: string;
 }
 
-export interface RequestBodyAccountDelete {
+export interface RequestBodyAccount {
 	firstname: string;
 	lastname: string;
 	email: string;
 	department: string;
 	role: string;
 	emission: number;
+}
+
+/**
+ * @author Noah Benabdallah
+ */
+export interface DepartmentInterface {
+	name: string;
+}
+
+/**
+ * @author Noah Benabdallah
+ */
+export interface UpdateDepartmentInterface {
+	oldName: string;
+	newName: string;
 }
