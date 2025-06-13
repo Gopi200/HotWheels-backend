@@ -67,7 +67,6 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 	public async createDepartments(createName: Department): Promise<Result> {
 		try {
 			const pool: Pool = RelationalDatabase.getPool() as Pool;
-			console.log("JSONified name:", createName.jsonify({ include: ["name"] }));
 			await pool.promise().execute<RowDataPacket[]>(`INSERT INTO department(name) VALUE(?)`, [createName.jsonify({ include: ["name"] }).name]);
 			
 			return new Ok(200);

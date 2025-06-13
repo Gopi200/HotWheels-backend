@@ -12,7 +12,7 @@ import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../.
  */
 describe("Department End2End tests", () => {
 	let sessionId: string;
-	
+
 	beforeEach(() => {
 		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 	});
@@ -63,8 +63,8 @@ describe("Department End2End tests", () => {
 	 */
 	it("Should return 200 when succesfully updated department", async () => {
 		//arrange
-		insertMysql("department", ["name"], ["Makelaar"]);
-		insertSequelize(DepartmentSequelizeObject, { name: "Makelaar" });
+		await insertMysql("department", ["name"], ["Makelaar"]);
+		await insertSequelize(DepartmentSequelizeObject, { name: "Makelaar" });
 
 		//act
 		const response: Response = await request(app)
@@ -89,8 +89,8 @@ describe("Department End2End tests", () => {
 	 */
 	it("Should return 200 when succesfully deleted department", async () => {
 		//arrange
-		insertMysql("department", ["name"], ["Testen"]);
-		insertSequelize(DepartmentSequelizeObject, { name: "Testen" });
+		await insertMysql("department", ["name"], ["Testen"]);
+		await insertSequelize(DepartmentSequelizeObject, { name: "Testen" });
 
 		//act
 		const response: Response = await request(app)
