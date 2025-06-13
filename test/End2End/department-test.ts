@@ -9,14 +9,17 @@ import { Pool as PromisePool } from "mysql2/promise";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
 import { DepartmentSequelizeObject } from "../../src/data/models/orm/department";
+import { deleteMysql, insertMysql } from "../../src/util/insertanddeletedata";
+
 
 
 describe("Department End2End tests", () => {
-	let pool: sinon.SinonStubbedInstance<Pool>;
+	// eslint-disable-next-line @typescript-eslint/typedef
+	let pool= RelationalDatabase.getPool();
 	let sessionId: string;
 
 	beforeEach(() => {
-		pool = sinon.stub(mysql.createPool({}));
+		pool = RelationalDatabase.getPool();
 		sinon.stub(RelationalDatabase, "getPool").returns(pool as unknown as Pool);
 		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 	});
@@ -25,39 +28,48 @@ describe("Department End2End tests", () => {
 		sinon.restore();
 	});
 
+	it("Departments create e2e", async () => {
+		//act
+		const response: Response = await request(app)
+			.post("/admin/department-list")
+			.set("Cookie", [`sessionId=${sessionId}`])
+			.send({name: "Keuken dienst"});
+
+		//assert
+		expect(response.status).to.equal(200);
+
+		deleteMysql("department", "name = 'Keuken dienst'");
+	});
+
 	it("Departments update e2e", async () => {
 		//arrange
-		sinon.stub(DepartmentSequelizeObject, "update").resolves([1]);
-		pool.promise.returns({
-			execute: sinon.stub().resolves([[], []])
-		} as unknown as PromisePool);
+		insertMysql("department", ["name"], ["Makelaar"]);
 
 		//act
 		const response: Response = await request(app)
 			.put("/admin/department-list")
 			.set("Cookie", [`sessionId=${sessionId}`])
 			.send({
-				oldName: "Testing",
-				newName: "Test 1"
-			});
+				oldName: "Makelaar",
+				newName: "Huizen Beheer"
+			 });
 
 		//assert
 		expect(response.status).to.equal(200);
+
+		deleteMysql("department", "name = 'Huizen Beheer'");
 	});
 
 	it("Departments delete e2e", async () => {
 		//arrange
-		sinon.stub(DepartmentSequelizeObject, "destroy").resolves(1);
-		pool.promise.returns({
-			execute: sinon.stub().resolves([[], []])
-		} as unknown as PromisePool);
+		insertMysql("department", ["name"], ["Testing"]);
 
 		//act
 		const response: Response = await request(app)
 			.delete("/admin/department-list")
 			.set("Cookie", [`sessionId=${sessionId}`])
 			.send({
-				name: "Test department"
+				name: "Testing"
 			});
 
 		//assert
