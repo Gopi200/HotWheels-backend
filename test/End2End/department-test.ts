@@ -12,8 +12,6 @@ import { DepartmentSequelizeObject } from "../../src/data/models/orm/department"
 import { deleteMysql, insertMysql } from "../../src/util/insertanddeletedata";
 
 
-
-
 /**
  * @author Noah Benabdallah
  */
@@ -32,7 +30,18 @@ describe("Department End2End tests", () => {
 		sinon.restore();
 	});
 
-	it("Departments create e2e", async () => {
+	it("Should return 200 when succesfully get department", async () => {
+
+		//act
+		const response: Response = await request(app)
+			.get("/admin/department-list")
+			.set("Cookie", [`sessionId=${sessionId}`]);
+
+		//assert
+		expect(response.status).to.equal(200);
+	});
+
+	it("Should return 200 when succesfully created department", async () => {
 		//act
 		const response: Response = await request(app)
 			.post("/admin/department-list")
@@ -45,7 +54,7 @@ describe("Department End2End tests", () => {
 		deleteMysql("department", "name = 'Keuken dienst'");
 	});
 
-	it("Departments update e2e", async () => {
+	it("Should return 200 when succesfully updated department", async () => {
 		//arrange
 		insertMysql("department", ["name"], ["Makelaar"]);
 
@@ -64,7 +73,7 @@ describe("Department End2End tests", () => {
 		deleteMysql("department", "name = 'Huizen Beheer'");
 	});
 
-	it("Departments delete e2e", async () => {
+	it("Should return 200 when succesfully deleted department", async () => {
 		//arrange
 		insertMysql("department", ["name"], ["Testing"]);
 
