@@ -1,5 +1,9 @@
 import { BusinessModel } from "./businessmodel";
 
+/**
+ * Class to make an updateUser object
+ * @author Finn Tigchelaar
+ */
 export class UpdateUser extends BusinessModel {
 	private _email: string;
 	private _department: string;

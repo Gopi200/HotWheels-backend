@@ -5,6 +5,10 @@ import { Role } from "../model/role";
 import { UpdateUser } from "../model/updateuser";
 import { UserData } from "../model/userdata";
 
+/**
+ * Factory to create businessmodels.
+ * @author Finn Tigchelaar
+ */
 export class UserModelFactory {
 	private static obj: UserModelFactory | null = null;
 
