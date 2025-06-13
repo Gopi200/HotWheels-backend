@@ -1,6 +1,7 @@
 import { DepartmentSequelizeObject } from "./orm/department";
 import { DepartmentDatabase } from "../interfaces/departmentdatabase";
-import { Department, DepartmentInterface, UpdateDepartment } from "../../model/departments";
+import { Department, UpdateDepartment } from "../../model/departments";
+import { DepartmentInterface } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { ForeignKeyConstraintError } from "sequelize";
 import { dataModelDecorator } from "../../util/dependencyinjection";

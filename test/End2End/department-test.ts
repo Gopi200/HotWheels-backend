@@ -13,6 +13,10 @@ import { deleteMysql, insertMysql } from "../../src/util/insertanddeletedata";
 
 
 
+
+/**
+ * @author Noah Benabdallah
+ */
 describe("Department End2End tests", () => {
 	// eslint-disable-next-line @typescript-eslint/typedef
 	let pool= RelationalDatabase.getPool();

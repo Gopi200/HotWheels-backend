@@ -1,5 +1,6 @@
 import { RelationalDatabase } from "../relationaldatabase";
-import { Department, DepartmentInterface, UpdateDepartment } from "../../model/departments";
+import { Department, UpdateDepartment } from "../../model/departments";
+import { DepartmentInterface } from "../../util/jsonobjects";
 import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RowDataPacket } from "mysql2";
 import { Err, Ok, Result } from "../../util/result";

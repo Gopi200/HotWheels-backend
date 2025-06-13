@@ -12,6 +12,10 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
 import { UserRoleSequelizeObject } from "../../src/data/models/orm/userrole";
 
+
+/**
+ * @author Finn Tigchelaar
+ */
 describe("User End2End tests", () => {
 	let pool: sinon.SinonStubbedInstance<Pool>;
 	let sessionId: string;
