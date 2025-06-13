@@ -6,6 +6,7 @@ import { app } from "../../src";
 import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../../src/util/insertanddeletedata";
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
+import { UserRoleSequelizeObject } from "../../src/data/models/orm/userrole";
 
 /**
  * @author Finn Tigchelaar
@@ -93,11 +94,24 @@ describe("User E2E tests", () => {
 	 * @author Finn Tigchelaar
 	 */
 	it("Should return the amount of users that are in the database", async () => {
+		await insertMysql("User", ["email", "firstName", "lastName", "Department_name"], ["test@example.com", "test", "example", "Software"]);
+		await insertMysql("Password", ["hash", "User_email"], ["$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", "test@example.com"]);
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(UserSequelizeObject, { email: "test@example.com", firstName: "test", lastName: "example", Department_name: "Software" });
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(PasswordSequelizeObject, { hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", User_email: "test@example.com" });
+
 		const response: Response = await request(app)
 			.get("/admin/accountlist/amount")
 			.set("Cookie", [`sessionId=${sessionId1}`]);
 
 		expect(response.status).to.equal(200);
+
+		await deleteMysql("Password", "User_email = 'test@example.com'");
+		await deleteMysql("User", "email = 'test@example.com'");
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
+		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
 	});
 
 	/**
@@ -107,11 +121,24 @@ describe("User E2E tests", () => {
 	 * @author Finn Tigchelaar
 	 */
 	it("Should return the list of users from the database", async () => {
+		await insertMysql("User", ["email", "firstName", "lastName", "Department_name"], ["test@example.com", "test", "example", "Software"]);
+		await insertMysql("Password", ["hash", "User_email"], ["$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", "test@example.com"]);
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(UserSequelizeObject, { email: "test@example.com", firstName: "test", lastName: "example", Department_name: "Software" });
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(PasswordSequelizeObject, { hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", User_email: "test@example.com" });
+
 		const response: Response = await request(app)
 			.get("/admin/accountlist/0")
 			.set("Cookie", [`sessionId=${sessionId1}`]);
 
 		expect(response.status).to.equal(200);
+
+		await deleteMysql("Password", "User_email = 'test@example.com'");
+		await deleteMysql("User", "email = 'test@example.com'");
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
+		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
 	});
 
 	/**
@@ -191,11 +218,17 @@ describe("User E2E tests", () => {
 	 * @author Finn Tigchelaar
 	 */
 	it("Should return the list of roles in the database", async () => {
+		await insertMysql("UserRole", ["name"], ["test"]);
+		await insertSequelize(UserRoleSequelizeObject, { name: "test" });
+
 		const response: Response = await request(app)
 			.get("/admin/get-roles")
 			.set("Cookie", [`sessionId=${sessionId1}`]);
 
 		expect(response.status).to.equal(200);
+
+		await deleteMysql("UserRole", "name = 'test");
+		await deleteSequelize(UserRoleSequelizeObject, { name: "test" });
 	});
 
 	/**
