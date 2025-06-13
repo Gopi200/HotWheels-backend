@@ -1,7 +1,7 @@
 import { UserSequelizeObject } from "./orm/user";
 import { PasswordSequelizeObject } from "./orm/password";
 import { UserData } from "../../model/userdata";
-import { UserCount, UserObject } from "../../util/jsonobjects";
+import { Count, UserObject } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { AccountCreationData } from "../../model/accountcreationdata";
@@ -116,11 +116,11 @@ export class UserSequelize implements UserDatabase {
 	 * @returns a result containing a usercount.
 	 * @author Finn Tigchelaar
 	 */
-	public async getUsersAmount(): Promise<Result<UserCount>> {
+	public async getUsersAmount(): Promise<Result<Count>> {
 		const count: number = await UserSequelizeObject.count({
 			col: "email"
 		});
-		const userCount: UserCount = { count: count };
+		const userCount: Count = { count: count };
 		return new Ok(200, userCount);
 	}
 

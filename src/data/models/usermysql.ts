@@ -5,7 +5,7 @@ import { UserData } from "../../model/userdata";
 import { Err, Ok, Result } from "../../util/result";
 import { UserDatabase } from "../interfaces/userdatabase";
 import { PasswordChange } from "../../model/passwordchange";
-import { UserCount, UserObject, MysqlError } from "../../util/jsonobjects";
+import { Count, UserObject, MysqlError } from "../../util/jsonobjects";
 import { AccountCreationData } from "../../model/accountcreationdata";
 import { UserModelFactory } from "../../util/usermodelfactory";
 import { handleSqlError } from "../../util/errorhandler";
@@ -82,13 +82,13 @@ export class UserMysql implements UserDatabase {
 	 * @returns a result containing a usercount.
 	 * @author Finn Tigchelaar
 	 */
-	public async getUsersAmount(): Promise<Result<UserCount>> {
+	public async getUsersAmount(): Promise<Result<Count>> {
 		const pool: Pool = RelationalDatabase.getPool()!;
 
 		const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT COUNT(email) AS count FROM User;");
 
 		if (results[0] !== null && results[0] !== undefined) {
-			return new Ok(200, results[0] as UserCount);
+			return new Ok(200, results[0] as Count);
 		}
 
 		return new Err(204);

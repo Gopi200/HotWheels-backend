@@ -40,7 +40,7 @@ export class YearReportSequelize implements YearReportDatabase {
 					required: true
 				}
 			],
-			attributes: [[literal("SUM(distance*emission)/1.07"), "totalEmission"]],
+			attributes: [[literal("ROUND(SUM(distance*emission)/1070, 1)"), "totalEmission"]],
 			group: []
 		})) as TripSequelizeObject;
 
