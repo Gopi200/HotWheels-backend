@@ -41,6 +41,9 @@ employee.delete("/trip", (req: Request, res: Response) => {
 	DependencyInjectionContainer.getInstance().getController(TripController).deleteTrip(req, res);
 });
 
+/**
+ * @author Finn Tigchelaar
+ */
 employee.patch("/password", (req: Request, res: Response) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).changePassword(req, res);
 });

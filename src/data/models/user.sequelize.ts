@@ -120,8 +120,13 @@ export class UserSequelize implements UserDatabase {
 		const count: number = await UserSequelizeObject.count({
 			col: "email"
 		});
-		const userCount: UserCount = { count: count };
-		return new Ok(200, userCount);
+
+		if (count !== null && count !== undefined) {
+			const userCount: UserCount = { count: count };
+			return new Ok(200, userCount);
+		}
+
+		return new Err(500);
 	}
 
 	/**

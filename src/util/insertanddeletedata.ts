@@ -2,12 +2,15 @@ import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RelationalDatabase } from "../data/relationaldatabase";
 import { CreationAttributes, Model, WhereOptions } from "sequelize";
 
+// Quinten staat hier ook bij omdat we samen hier aan gewerkt hebben.
+
 /**
  * Inserts data in de database.
  * @param tableName is de tablename
  * @param columnNames is an array of columns
  * @param data is the data that you want to set in the database.
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 export async function insertMysql(tableName: string, columnNames: string[], data: unknown[]): Promise<void> {
 	try {
@@ -29,6 +32,7 @@ export async function insertMysql(tableName: string, columnNames: string[], data
  * @param arrayToConcatanate is the array of column names
  * @returns a string of column names
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 function createColumnNames(arrayToConcatanate: string[]): string {
 	let stringToMake: string = "";
@@ -50,6 +54,7 @@ function createColumnNames(arrayToConcatanate: string[]): string {
  * @param length is the amount of things that need to be in the database.
  * @returns an string of questionmarks
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 function createQuestionMarks(length: number): string {
 	let questionMarks: string = "";
@@ -71,6 +76,7 @@ function createQuestionMarks(length: number): string {
  * @param tableName is the name of the table
  * @param condition is the condition that u need to delete something
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 export async function deleteMysql(tableName: string, condition: string): Promise<void> {
 	try {
@@ -90,6 +96,7 @@ export async function deleteMysql(tableName: string, condition: string): Promise
  * @param model.create is for create
  * @param data Object containing the data to insert
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 export async function insertSequelize<T extends Model>(model: { create: (data: CreationAttributes<T>) => Promise<T> }, data: CreationAttributes<T>): Promise<void> {
 	try {
@@ -105,6 +112,7 @@ export async function insertSequelize<T extends Model>(model: { create: (data: C
  * @param model.destroy is for destroy
  * @param where condition to delete something
  * @author Finn Tigchelaar
+ * @author Quinten Vos
  */
 export async function deleteSequelize(model: { destroy: (options: { where: WhereOptions }) => Promise<number> }, where: WhereOptions): Promise<void> {
 	try {

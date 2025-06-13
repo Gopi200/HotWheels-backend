@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation, RequestBodyAccountDelete } from "../util/jsonobjects";
+import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation, RequestBodyAccount } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 import { Role } from "../model/role";
@@ -122,7 +122,7 @@ export class UserController extends Controller<UserService> {
 	 */
 	public async deleteUserAccount(req: Request, res: Response): Promise<void> {
 		try {
-			const requestBody: RequestBodyAccountDelete = req.body;
+			const requestBody: RequestBodyAccount = req.body;
 			const response: Result = await this.service.handleAccountDeletion(requestBody.email);
 
 			this.sendFullResponse(response, res);
@@ -139,7 +139,7 @@ export class UserController extends Controller<UserService> {
 	 */
 	public async updateUserAccount(req: Request, res: Response): Promise<void> {
 		try {
-			const requestBody: RequestBodyAccountDelete = req.body;
+			const requestBody: RequestBodyAccount = req.body;
 			const response: Result = await this.service.handleAccountUpdate(requestBody.email, requestBody.department, requestBody.role);
 
 			this.sendFullResponse(response, res);

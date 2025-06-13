@@ -162,7 +162,8 @@ export default pluginTs.config({
 					"Tin Nguyen",
 					"Finn Tigchelaar",
 					"Robin Walthuis",
-					"Martijn Thorig"
+					"Martijn Thorig",
+                    "Quinten Vos"
 				]
 			}
 		],

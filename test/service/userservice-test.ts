@@ -38,6 +38,10 @@ describe("UserService", () => {
 		sinon.restore();
 	});
 
+	/**
+	 * Should return a session ID and role on successful login.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return a session ID and role on successful login", async () => {
 		// Mock UserData and verifyPasswordWithArgon
 		const userData: UserData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software");
@@ -60,6 +64,10 @@ describe("UserService", () => {
 		expect(data.role).to.equal("USER");
 	});
 
+	/**
+	 * Should return an error if password verification fails.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if password verification fails", async () => {
 		// Mock UserData and verifyPasswordWithArgon
 		const userData: LoginData = new LoginData("test@example.com", "WrongPassword");
@@ -76,6 +84,10 @@ describe("UserService", () => {
 		expect(errorMessage).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Should return an error if user is not found.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if user is not found", async () => {
 		// Mock mysqlUserObject.readUser method to return an error
 		mysqlUserObject.getUserByEmail.resolves(new Err(401, "Invalid email/password"));
@@ -90,6 +102,10 @@ describe("UserService", () => {
 		expect(errorMessage).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Should return an error if UserData verification fails.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if UserData verification fails", async () => {
 		// Mock UserData
 		const userData: LoginData = new LoginData("test@example.com", "$2b$10$hashedpassword");
@@ -108,6 +124,10 @@ describe("UserService", () => {
 		expect(errorMessage).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Should return an error if the session does not exist.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if the session does not exist", async () => {
 		sessionManager.validateSession.returns(false);
 
@@ -118,6 +138,10 @@ describe("UserService", () => {
 		expect(errorCode).to.equal(401);
 	});
 
+	/**
+	 * Should return an error if account creation data is not correct.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if account creation data is not correct", async () => {
 		const newAccount: AccountCreationData = new AccountCreationData("test@example", "test", "example", "software");
 		sinon.stub(newAccount, "newAccountVerify").returns(false);
@@ -130,6 +154,10 @@ describe("UserService", () => {
 		expect(errormessage).to.equal("Invalid credentials");
 	});
 
+	/**
+	 * Should return an password if data is correct.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an password if data is correct", async () => {
 		mysqlUserObject.createUser.resolves(new Ok(200));
 
@@ -141,6 +169,10 @@ describe("UserService", () => {
 		expect(data.password).to.be.a("string").with.length.greaterThan(0);
 	});
 
+	/**
+	 * Should return a session ID and role on successful login.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return a session ID and role on successful login", async () => {
 		// Mock UserData and verifyPasswordWithArgon
 		const userData: UserData = new UserData("test@example.com", "$2b$10$hashedpassword", "USER", "test", "example", "software");
@@ -163,6 +195,10 @@ describe("UserService", () => {
 		expect(data.role).to.equal("USER");
 	});
 
+	/**
+	 * Should return an error if user is not found.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if user is not found", async () => {
 		// Mock mysqlUserObject.readUser method to return an error
 		mysqlUserObject.getUserByEmail.resolves(new Err(401, "Invalid email/password"));
@@ -177,6 +213,10 @@ describe("UserService", () => {
 		expect(errorMessage).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Should return an error if the session does not exist.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if the session does not exist", async () => {
 		sessionManager.getInfoBySession.returns(undefined as unknown as Session);
 
@@ -187,6 +227,10 @@ describe("UserService", () => {
 		expect(errorCode).to.equal(401);
 	});
 
+	/**
+	 * Should return Ok object if the password has changed correctly.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return Ok object if the password has changed correctly", async () => {
 		mysqlUserObject.getUserByEmail.resolves(
 			new Ok(200, new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
@@ -198,6 +242,10 @@ describe("UserService", () => {
 		expect(result).to.deep.equal(new Ok(200));
 	});
 
+	/**
+	 * Should return Err object if the new password is incorrect.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return Err object if the new password is incorrect", async () => {
 		mysqlUserObject.getUserByEmail.resolves(
 			new Ok(200, new UserData("test@example.com", "$argon2id$v=19$m=65536,t=3,p=4$iN+vO7l8xIZyAZI5fSfafw$dUEM1mBbLuAzgViBtsRptLStRN2IktNqY5lyn0Zs8zQ", "ADMIN", "Test", "Example", "Software"))
@@ -209,6 +257,10 @@ describe("UserService", () => {
 		expect(result).to.deep.equal(new Err(400, "Does not meet the minimum requirements"));
 	});
 
+	/**
+	 * Should throw an error when email is undefined.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should throw an error when email is undefined", async () => {
 		const noEmail: unknown = undefined;
 
@@ -223,6 +275,10 @@ describe("UserService", () => {
 		}
 	});
 
+	/**
+	 * Should throw an error when email is empty string.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should throw an error when email is empty string", async () => {
 		const noEmail: string = "";
 
@@ -237,6 +293,10 @@ describe("UserService", () => {
 		}
 	});
 
+	/**
+	 * Should return an Ok object when the email was a correct email.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an Ok object when the email was a correct email", async () => {
 		mysqlUserObject.deleteUserAccount.resolves(new Ok(200));
 
