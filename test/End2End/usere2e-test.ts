@@ -7,6 +7,9 @@ import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../.
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 
+/**
+ * @author Finn Tigchelaar
+ */
 describe("User E2E tests", () => {
 	//I needed two sessionids one just for admin and the other to change its password.
 	let sessionId1: string;
