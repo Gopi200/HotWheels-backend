@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { DepartmentService } from "../service/DepartmentService";
+import { DepartmentService } from "../service/departmentservice";
 import { Result } from "../util/result";
 import { Department } from "../model/departments";
 import { Controller } from "./supercontroller";

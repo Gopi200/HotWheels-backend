@@ -1,6 +1,6 @@
 import { assert, expect } from "chai";
 import sinon, { SinonStubbedInstance } from "sinon";
-import { DepartmentService } from "../../src/service/DepartmentService";
+import { DepartmentService } from "./departmentservice";
 import { Err, Ok, Result } from "../../src/util/result";
 import { Department } from "../../src/model/departments";
 import { DepartmentDatabase } from "../../src/data/interfaces/departmentdatabase";
