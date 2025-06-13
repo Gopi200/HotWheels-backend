@@ -1,6 +1,6 @@
 import { UserService } from "../service/userservice";
 import { Request, Response } from "express";
-import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, UserCount, RequestBodyAccountCreation, RequestBodyAccount } from "../util/jsonobjects";
+import { RequestBodyLogin, RequestBodyPasswordChange, ResponseBodyLogin, Count, RequestBodyAccountCreation, RequestBodyAccount } from "../util/jsonobjects";
 import { Result } from "../util/result";
 import { UserData } from "../model/userdata";
 import { Role } from "../model/role";
@@ -65,7 +65,7 @@ export class UserController extends Controller<UserService> {
 	 */
 	public async getAccountListAmount(_req: Request, res: Response): Promise<void> {
 		try {
-			const response: Result<UserCount> = await this.service.handleAccountAmount();
+			const response: Result<Count> = await this.service.handleAccountAmount();
 
 			this.sendFullResponse(response, res);
 		} catch {

@@ -32,10 +32,10 @@ export interface UserObject {
 }
 
 /**
- * Is the interface for the total users count from the database.
+ * Is the interface for the total amount of rows from the database.
  * @author Finn Tigchelaar
  */
-export interface UserCount {
+export interface Count {
 	count: number;
 }
 
