@@ -12,6 +12,10 @@ import { ResponseBodyLogin } from "../../src/util/jsonobjects";
 import { LoginData } from "../../src/model/logindata";
 import { AccountCreationData } from "../../src/model/accountcreationdata";
 
+
+/**
+ * @author Finn Tigchelaar
+ */
 describe("UserService", () => {
 	let userService: UserService;
 	let mysqlUserObject: sinon.SinonStubbedInstance<UserMysql>;

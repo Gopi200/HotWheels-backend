@@ -3,6 +3,9 @@ import { it } from "mocha";
 import { ReturnBody, Session, SessionManager } from "../../src/util/sessionmanager";
 import { Ok, Result } from "../../src/util/result";
 
+/**
+ * @author Finn Tigchelaar
+ */
 describe("SessionManager", () => {
 	let sessionManager: SessionManager;
 
