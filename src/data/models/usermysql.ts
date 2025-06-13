@@ -63,9 +63,9 @@ export class UserMysql implements UserDatabase {
                 LIMIT 50 OFFSET ?;`,
 			[offset.toString()]
 		);
-		const result: UserObject[] = results as UserObject[];
 
-		if (result !== null && result !== undefined) {
+		if (results[0] !== null && results[0] !== undefined) {
+			const result: UserObject[] = results as UserObject[];
 			return new Ok(
 				200,
 				result.map((user) => {
@@ -91,7 +91,7 @@ export class UserMysql implements UserDatabase {
 			return new Ok(200, results[0] as UserCount);
 		}
 
-		return new Err(204);
+		return new Err(500);
 	}
 
 	/**

@@ -1,5 +1,9 @@
 import { BusinessModel } from "./businessmodel";
 
+/**
+ * Class for making a role object.
+ * @author Finn Tigchelaar
+ */
 export class Role extends BusinessModel {
 	private _name: string;
 

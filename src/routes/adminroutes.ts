@@ -64,10 +64,16 @@ admin.delete("/delete-account", (req, res) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).deleteUserAccount(req, res);
 });
 
+/**
+ * @author Finn Tigchelaar
+ */
 admin.patch("/update-user", (req, res) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).updateUserAccount(req, res);
 });
 
+/**
+ * @author Finn Tigchelaar
+ */
 admin.get("/get-roles", (req, res) => {
 	DependencyInjectionContainer.getInstance().getController(UserController).getAllRoles(req, res);
 });

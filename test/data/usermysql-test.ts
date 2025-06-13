@@ -27,6 +27,10 @@ describe("UserMysql", () => {
 		sinon.restore();
 	});
 
+	/**
+	 * Tests if data is correctly collected.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return user data on successful readUser", async () => {
 		// Mock the database response
 		const userObject: UserObject = {
@@ -52,6 +56,10 @@ describe("UserMysql", () => {
 		expect(data.role).to.equal("USER");
 	});
 
+	/**
+	 * Tests if error is returned when an account is not found.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an error if user is not found", async () => {
 		// Mock the database response to return an empty array
 		pool.promise.returns({
@@ -68,6 +76,10 @@ describe("UserMysql", () => {
 		expect(errorMessage).to.equal("Invalid email/password");
 	});
 
+	/**
+	 * Tests if when a account is created that it returns an Ok object.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an empty Ok on successfully creating a user", async () => {
 		const newUserObject: AccountCreationData = {
 			email: "test@example.nl",
@@ -87,6 +99,10 @@ describe("UserMysql", () => {
 		expect(result).to.be.instanceOf(Ok);
 	});
 
+	/**
+	 * Tests if an Err object is returned when there is an duplicate entry.
+	 * @author Finn Tigchelaar
+	 */
 	it("Should return an Err when there is a duplicate entry", async () => {
 		const newUserObject: AccountCreationData = {
 			email: "test@example.nl",

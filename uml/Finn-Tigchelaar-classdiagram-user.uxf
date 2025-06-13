@@ -1,0 +1,245 @@
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><help_text>it==&lt;&lt;</help_text><element><id>UMLClass</id><coordinates><x>504</x><y>153</y><w>360</w><h>189</h></coordinates><panel_attributes>
+UserController
+-
+-service: UserService
+-
++constructor(service: userService): UserController
++login(req: Request, res: Response): Promise&lt;void&gt; 
++getAccountListData(req: Request, res: Response): Promise&lt;void&gt; 
++getAccountListAmount(_req: Request, res: Response): Promise&lt;void&gt; 
++changePassword(req: Request, res: Response): Promise&lt;void&gt; 
++accountCreation(req: Request, res: Response): Promise&lt;void&gt; 
++deleteUserAccount(req: Request, res: Response): Promise&lt;void&gt;
++updateUserAccount(req: Request, res: Response): Promise&lt;void&gt;
++getAllRoles(_req: Request, res: Response): Promise&lt;void&gt;
++logout(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>180</x><y>738</y><w>297</w><h>117</h></coordinates><panel_attributes>LoginData
+-
+-_email: string 
+-_password: string 
+-
++constructor(email: string, password: string): LoginData
+-emailVerifier(): boolean 
+-passwordVerifier(): boolean 
++verify(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>261</x><y>702</y><w>63</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;40;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>531</y><w>333</w><h>180</h></coordinates><panel_attributes>AccountCreationData
+-
+-_firstname: string 
+-_lastname: string 
+-_department: string 
+-_hash: string
+-
++constructor(email: string, firstname: string, lastname: string, 
+department: string): AccountCreationData
+-checkEmpty(): boolean 
++newAccountVerify(): boolean 
+-generateUppercase(length: number): string 
++generateNewPassword(): string 
++makeHash(password: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>846</x><y>756</y><w>297</w><h>162</h></coordinates><panel_attributes>Userdata
+-
+-_email: string 
+-_password: string 
+-_role: string 
+-_firstname: string 
+-_lastname: string 
+-_department: string 
+-_emission?: number
+-
++constructor(email: string, password: string, role: string, 
+firstname: string, lastname: string, department: string, 
+emission?: number): UserData</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>405</y><w>126</w><h>81</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+ResponseBodyLogin
+-
++sessionId: string 
++expiryTime: number 
++role: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>315</x><y>153</y><w>126</w><h>72</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+RequestBodyLogin
+-
++email: string 
++password: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1530</x><y>828</y><w>126</w><h>135</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+UserObject
+-
++email: string 
++firstName: string 
++lastName: string 
++role: string 
++department: string 
++hash: string 
++emission?: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>279</y><w>162</w><h>90</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+RequestBodyAccountCreation
+-
++email: string 
++firstname: string 
++lastname: string 
++department: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1152</x><y>828</y><w>126</w><h>54</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+UserCount
+-
++count: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>198</y><w>162</w><h>63</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+RequestBodyPasswordChange
+-
++oldPassword: string 
++newPassword: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1341</x><y>828</y><w>126</w><h>126</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+MysqlError
+-
++error: string 
++code: string 
++errno: number 
++sql: string 
++sqlstate: string 
++sqlmessage: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>630</x><y>369</y><w>207</w><h>144</h></coordinates><panel_attributes>SessionManager
+-
+_-obj: SessionManager_
+-sessions: Record&lt;string, Session&gt;
+-
+_+initializer(): SessionManager_
++createSession(): Result&lt;ReturnBody&gt; 
++getInfoBySession(): Session 
++deleteSession(): void 
++validateSession(): boolean 
+-clearInterval(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>432</x><y>441</y><w>126</w><h>81</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+Session
+-
++email: string 
++role: string 
++expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>432</x><y>351</y><w>126</w><h>72</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+Returnbody
+-
++sessionId: string 
++expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1224</x><y>387</y><w>342</w><h>153</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+UserDatabase
+-
+getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
+getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
+getUsersAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
+updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
+createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
+deleteUserAccount(email: string): Promise&lt;Result&gt;
+updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
+getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1413</x><y>603</y><w>342</w><h>135</h></coordinates><panel_attributes>UserMysql
+-
++getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
++getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
++getUsersAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
++updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
++createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
++deleteUserAccount(email: string): Promise&lt;Result&gt;
++updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1035</x><y>603</y><w>342</w><h>135</h></coordinates><panel_attributes>UserSequelize
+-
++getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
++getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
++getUsersAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
++updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
++createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
++deleteUserAccount(email: string): Promise&lt;Result&gt;
++updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1386</x><y>531</y><w>90</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;.
+Implements</panel_attributes><additional_attributes>10;10;10;40;80;40;80;80</additional_attributes></element><element><id>Relation</id><coordinates><x>1323</x><y>531</y><w>90</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>80;10;80;40;10;40;10;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>909</x><y>153</y><w>684</w><h>189</h></coordinates><panel_attributes>UserService
+-
+-factory: UserModelFactory
+-database: UserDatabase 
+-
++constructor(database: UserDatabase): UserService
++handleLogin(email: string, password: string): Promise&lt;Result&lt;ResponseBodyLogin&gt;&gt;
++handleAccounts(pageId: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
++handleAccountAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
++handlePasswordChange(oldPassword: string, newPassword: string, email: string): Promise&lt;Result&gt;
++handleAccountCreation(email: string, firstname: string, lastname: string, department: string): Promise&lt;Result&lt;{ password: string }&gt;&gt;
++handleAccountDeletion(email: string): Promise&lt;Result&gt;
++handleAccountUpdate(email: string, department: string, role: string): Promise&lt;Result&gt;
++handleRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;
++handleLogout(sessionId: string): Result</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>252</x><y>306</y><w>270</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;80;120;80;120;10;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1575</x><y>729</y><w>90</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1323</x><y>729</y><w>279</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>290;110;290;30;10;30;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1260</x><y>729</y><w>162</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>160;110;160;70;10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1395</x><y>729</y><w>144</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;70;140;70;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1197</x><y>729</y><w>90</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1197</x><y>729</y><w>279</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;50;290;50;290;10</additional_attributes></element><element><id>Relation</id><coordinates><x>549</x><y>369</y><w>99</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>153</y><w>90</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>297</x><y>243</y><w>225</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;230;20</additional_attributes></element><element><id>Relation</id><coordinates><x>297</x><y>288</y><w>225</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;230;20</additional_attributes></element><element><id>Relation</id><coordinates><x>675</x><y>504</y><w>117</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+composition</panel_attributes><additional_attributes>10;10;10;40;110;40;110;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>936</y><w>351</w><h>108</h></coordinates><panel_attributes>PasswordChange
+-
+-_email: string 
+-_oldPassword: string 
+-_newPassword: string
+-
++constructor(email: string, oldPassword: string): PasswordChange
++verifyPassword(password: string): boolean 
++setHash(newPassword: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>396</y><w>126</w><h>117</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+RequestBodyAccount
+-
++firstname: string
++lastname: string
++email: string
++department: string
++role: string
++emission: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>387</x><y>315</y><w>135</w><h>99</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;90;10;20;130;20</additional_attributes></element><element><id>Relation</id><coordinates><x>855</x><y>252</y><w>72</w><h>36</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>10;20;60;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1413</x><y>333</y><w>54</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>1080</x><y>342</y><w>117</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+composition</panel_attributes><additional_attributes>110;40;110;20;10;20;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>891</x><y>378</y><w>315</w><h>198</h></coordinates><panel_attributes>UserModelFactory
+-
+_-obj: UserModelFactory | null_
+-
+_+initializer(): UserModelFactory_
++createLoginData(email: string, password: string): LoginData
++createAccountCreationData(email: string, firstname: string,
+lastname: string, department: string): AccountCreationData
++createPasswordChange(email: string, oldPassword: string): 
+PasswordChange
++createUserData(email: string, password: string, role: string, 
+firstname: string, lastname: string, department: string, 
+emission?: number): UserData
++createUpdateUser(email: string, deparment: string, role: string): UpdateUser
++createRole(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>972</x><y>333</y><w>90</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;50;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>567</y><w>27</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>567</y><w>495</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;10;10;30;530;30;530;40</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>558</y><w>441</w><h>225</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;230;50;230;50;20;470;20</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>540</y><w>441</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;470;20</additional_attributes></element><element><id>Relation</id><coordinates><x>954</x><y>567</y><w>90</w><h>207</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;210;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>810</x><y>567</y><w>144</w><h>387</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;410;10;190;140;190;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>333</y><w>126</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;40;50;40;50;10;90;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>873</y><w>378</w><h>99</h></coordinates><panel_attributes>UpdateUser
+-
+-_email: string 
+-_department: string 
+-_role: string
+-
++constructor(email: string, department: string, role: string): UpdateUser
+-verify(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>567</y><w>405</w><h>324</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;340;10;30;430;30;430;10</additional_attributes></element><element><id>Relation</id><coordinates><x>549</x><y>450</y><w>99</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>990</y><w>378</w><h>54</h></coordinates><panel_attributes>Role
+-
+-_name: string 
+-
++constructor(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>567</y><w>423</w><h>459</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;490;220;490;220;160;450;160;450;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>531</x><y>612</y><w>378</w><h>54</h></coordinates><panel_attributes>BusinessModel
+-
+-removeLeadingUnderscore(s: string): string
++jsonify(options?: JsonifyOptions): Record&lt;string, unknown&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>657</y><w>117</w><h>135</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>110;130;10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>729</x><y>657</y><w>81</w><h>333</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>70;350;10;350;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>657</y><w>225</w><h>351</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;370;190;370;190;10</additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>657</y><w>207</w><h>297</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;310;170;310;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>657</y><w>207</w><h>198</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;200;170;200;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>657</y><w>135</w><h>63</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;50;130;50;130;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>261</x><y>0</y><w>675</w><h>117</h></coordinates><panel_attributes>template=T: Service
+/Controller/
+--
+-service: T
+--
++constructor(service: T): Controller
+#sendErrorResponse(result: Err&lt;unknown&gt;, res: Response): void
+#sendFullResponse(result: Result&lt;unknown&gt;, res: Response, options?: JsonifyOptions): void
+-recursiveBusinessModelJsonifier&lt;T&gt;(val: T, options?: JsonifyOptions): T | Record&lt;string, unknown&gt; | recursiveArrayType&lt;T&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>603</x><y>108</y><w>117</w><h>63</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserService&gt;</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1035</x><y>36</y><w>306</w><h>72</h></coordinates><panel_attributes>template=T: DatabaseInteraction = DatabaseInteraction
+/Service/
+--
+-database: T
+--
++constructor(database: T): Service</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>99</y><w>126</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserDatabase&gt;</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>918</x><y>9</y><w>135</w><h>81</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;70;10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1287</x><y>45</y><w>135</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;60;10;60;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1404</x><y>63</y><w>189</w><h>45</h></coordinates><panel_attributes>/DatabaseInteraction/
+--
++constructor(): DatabaseInteraction</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1557</x><y>81</y><w>117</w><h>387</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>40;10;70;10;70;410;10;410</additional_attributes></element></diagram>
