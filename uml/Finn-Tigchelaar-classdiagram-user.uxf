@@ -1,8 +1,9 @@
-<diagram program="umletino" version="15.1"><zoom_level>7</zoom_level><help_text>it==&lt;&lt;</help_text><element><id>UMLClass</id><coordinates><x>322</x><y>112</y><w>280</w><h>140</h></coordinates><panel_attributes>UserController
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><help_text>it==&lt;&lt;</help_text><element><id>UMLClass</id><coordinates><x>504</x><y>153</y><w>360</w><h>189</h></coordinates><panel_attributes>
+UserController
 -
 -service: UserService
 -
-+constructor(userService: userService): UserController
++constructor(service: userService): UserController
 +login(req: Request, res: Response): Promise&lt;void&gt; 
 +getAccountListData(req: Request, res: Response): Promise&lt;void&gt; 
 +getAccountListAmount(_req: Request, res: Response): Promise&lt;void&gt; 
@@ -11,7 +12,7 @@
 +deleteUserAccount(req: Request, res: Response): Promise&lt;void&gt;
 +updateUserAccount(req: Request, res: Response): Promise&lt;void&gt;
 +getAllRoles(_req: Request, res: Response): Promise&lt;void&gt;
-+logout(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>77</x><y>462</y><w>231</w><h>91</h></coordinates><panel_attributes>LoginData
++logout(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>180</x><y>738</y><w>297</w><h>117</h></coordinates><panel_attributes>LoginData
 -
 -_email: string 
 -_password: string 
@@ -19,8 +20,8 @@
 +constructor(email: string, password: string): LoginData
 -emailVerifier(): boolean 
 -passwordVerifier(): boolean 
-+verify(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>147</x><y>546</y><w>49</w><h>63</h></coordinates><panel_attributes>lt=&lt;&lt;-
-Extends</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>77</x><y>595</y><w>259</w><h>140</h></coordinates><panel_attributes>AccountCreationData
++verify(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>261</x><y>702</y><w>63</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;40;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>531</y><w>333</w><h>180</h></coordinates><panel_attributes>AccountCreationData
 -
 -_firstname: string 
 -_lastname: string 
@@ -33,7 +34,7 @@ department: string): AccountCreationData
 +newAccountVerify(): boolean 
 -generateUppercase(length: number): string 
 +generateNewPassword(): string 
-+makeHash(password: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>427</x><y>567</y><w>231</w><h>126</h></coordinates><panel_attributes>Userdata
++makeHash(password: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>846</x><y>756</y><w>297</w><h>162</h></coordinates><panel_attributes>Userdata
 -
 -_email: string 
 -_password: string 
@@ -45,16 +46,16 @@ department: string): AccountCreationData
 -
 +constructor(email: string, password: string, role: string, 
 firstname: string, lastname: string, department: string, 
-emission?: number): UserData</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>168</x><y>7</y><w>98</w><h>63</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+emission?: number): UserData</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>405</y><w>126</w><h>81</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 ResponseBodyLogin
 -
 +sessionId: string 
 +expiryTime: number 
-+role: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>294</x><y>14</y><w>98</w><h>56</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++role: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>315</x><y>153</y><w>126</w><h>72</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 RequestBodyLogin
 -
 +email: string 
-+password: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>966</x><y>623</y><w>98</w><h>105</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++password: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1530</x><y>828</y><w>126</w><h>135</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 UserObject
 -
 +email: string 
@@ -63,20 +64,20 @@ UserObject
 +role: string 
 +department: string 
 +hash: string 
-+emission?: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>574</x><y>0</y><w>126</w><h>70</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++emission?: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>279</y><w>162</w><h>90</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 RequestBodyAccountCreation
 -
 +email: string 
 +firstname: string 
 +lastname: string 
-+department: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>623</y><w>98</w><h>42</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++department: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1152</x><y>828</y><w>126</w><h>54</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 UserCount
 -
-+count: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>420</x><y>21</y><w>126</w><h>49</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++count: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>198</y><w>162</w><h>63</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 RequestBodyPasswordChange
 -
 +oldPassword: string 
-+newPassword: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>819</x><y>623</y><w>98</w><h>98</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++newPassword: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1341</x><y>828</y><w>126</w><h>126</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 MysqlError
 -
 +error: string 
@@ -84,7 +85,7 @@ MysqlError
 +errno: number 
 +sql: string 
 +sqlstate: string 
-+sqlmessage: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>231</x><y>301</y><w>161</w><h>112</h></coordinates><panel_attributes>SessionManager
++sqlmessage: string</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>630</x><y>369</y><w>207</w><h>144</h></coordinates><panel_attributes>SessionManager
 -
 _-obj: SessionManager_
 -sessions: Record&lt;string, Session&gt;
@@ -94,25 +95,27 @@ _+initializer(): SessionManager_
 +getInfoBySession(): Session 
 +deleteSession(): void 
 +validateSession(): boolean 
--clearInterval(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>77</x><y>357</y><w>98</w><h>63</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+-clearInterval(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>432</x><y>441</y><w>126</w><h>81</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 Session
 -
 +email: string 
 +role: string 
-+expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>77</x><y>280</y><w>98</w><h>56</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>432</x><y>351</y><w>126</w><h>72</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 Returnbody
 -
 +sessionId: string 
-+expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>735</x><y>308</y><w>266</w><h>91</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++expiryTime: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1224</x><y>387</y><w>342</w><h>153</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 UserDatabase
 -
-+getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
-+getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
-+getUsersAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
-+updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
-+createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
-+deleteUserAccount(email: string): Promise&lt;Result&gt;
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>875</x><y>469</y><w>266</w><h>84</h></coordinates><panel_attributes>UserMysql
+getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
+getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
+getUsersAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
+updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
+createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
+deleteUserAccount(email: string): Promise&lt;Result&gt;
+updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
+getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1413</x><y>603</y><w>342</w><h>135</h></coordinates><panel_attributes>UserMysql
 -
 +getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
 +getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
@@ -120,7 +123,8 @@ UserDatabase
 +updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
 +createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
 +deleteUserAccount(email: string): Promise&lt;Result&gt;
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>581</x><y>469</y><w>266</w><h>84</h></coordinates><panel_attributes>UserSequelize
++updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1035</x><y>603</y><w>342</w><h>135</h></coordinates><panel_attributes>UserSequelize
 -
 +getUserByEmail(email: string): Promise&lt;Result&lt;UserData&gt;&gt;
 +getUsers(offset: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
@@ -128,13 +132,14 @@ UserDatabase
 +updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
 +createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
 +deleteUserAccount(email: string): Promise&lt;Result&gt;
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>854</x><y>392</y><w>70</w><h>91</h></coordinates><panel_attributes>lt=&lt;&lt;.
-Implements</panel_attributes><additional_attributes>10;10;10;60;80;60;80;110</additional_attributes></element><element><id>Relation</id><coordinates><x>805</x><y>392</y><w>70</w><h>91</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>80;10;80;60;10;60;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>651</x><y>112</y><w>532</w><h>147</h></coordinates><panel_attributes>UserService
++updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++getAllRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1386</x><y>531</y><w>90</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;.
+Implements</panel_attributes><additional_attributes>10;10;10;40;80;40;80;80</additional_attributes></element><element><id>Relation</id><coordinates><x>1323</x><y>531</y><w>90</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>80;10;80;40;10;40;10;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>909</x><y>153</y><w>684</w><h>189</h></coordinates><panel_attributes>UserService
 -
 -factory: UserModelFactory
 -database: UserDatabase 
 -
-+constructor(databaseUserObject?: UserDatabase): UserService
++constructor(database: UserDatabase): UserService
 +handleLogin(email: string, password: string): Promise&lt;Result&lt;ResponseBodyLogin&gt;&gt;
 +handleAccounts(pageId: number): Promise&lt;Result&lt;UserData[]&gt;&gt;
 +handleAccountAmount(): Promise&lt;Result&lt;UserCount&gt;&gt;
@@ -143,16 +148,16 @@ Implements</panel_attributes><additional_attributes>10;10;10;60;80;60;80;110</ad
 +handleAccountDeletion(email: string): Promise&lt;Result&gt;
 +handleAccountUpdate(email: string, department: string, role: string): Promise&lt;Result&gt;
 +handleRoles(): Promise&lt;Result&lt;Role[]&gt;&gt;
-+handleLogout(sessionId: string): Result</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>210</x><y>63</y><w>154</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;10;10;50;200;50;200;70</additional_attributes></element><element><id>Relation</id><coordinates><x>1001</x><y>546</y><w>70</w><h>91</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>805</x><y>546</y><w>217</w><h>91</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>290;110;290;30;10;30;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>756</x><y>546</y><w>126</w><h>91</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>160;110;160;70;10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>861</x><y>546</y><w>112</w><h>91</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;70;140;70;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>707</x><y>546</y><w>70</w><h>91</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>707</x><y>546</y><w>217</w><h>91</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;50;290;50;290;10</additional_attributes></element><element><id>Relation</id><coordinates><x>168</x><y>294</y><w>77</w><h>28</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>63</y><w>70</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;10;10;30;70;30;70;70</additional_attributes></element><element><id>Relation</id><coordinates><x>427</x><y>63</y><w>70</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>80;10;80;30;10;30;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>462</x><y>63</y><w>189</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>250;10;250;50;10;50;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>266</x><y>406</y><w>91</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-composition</panel_attributes><additional_attributes>10;10;10;40;110;40;110;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>364</x><y>707</y><w>273</w><h>84</h></coordinates><panel_attributes>PasswordChange
++handleLogout(sessionId: string): Result</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>252</x><y>306</y><w>270</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;80;120;80;120;10;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1575</x><y>729</y><w>90</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1323</x><y>729</y><w>279</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>290;110;290;30;10;30;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1260</x><y>729</y><w>162</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>160;110;160;70;10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1395</x><y>729</y><w>144</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;70;140;70;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1197</x><y>729</y><w>90</w><h>117</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1197</x><y>729</y><w>279</w><h>117</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;110;10;50;290;50;290;10</additional_attributes></element><element><id>Relation</id><coordinates><x>549</x><y>369</y><w>99</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>153</y><w>90</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>297</x><y>243</y><w>225</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;230;20</additional_attributes></element><element><id>Relation</id><coordinates><x>297</x><y>288</y><w>225</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;230;20</additional_attributes></element><element><id>Relation</id><coordinates><x>675</x><y>504</y><w>117</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+composition</panel_attributes><additional_attributes>10;10;10;40;110;40;110;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>936</y><w>351</w><h>108</h></coordinates><panel_attributes>PasswordChange
 -
 -_email: string 
 -_oldPassword: string 
@@ -160,7 +165,7 @@ composition</panel_attributes><additional_attributes>10;10;10;40;110;40;110;10</
 -
 +constructor(email: string, oldPassword: string): PasswordChange
 +verifyPassword(password: string): boolean 
-+setHash(newPassword: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>161</x><y>126</y><w>98</w><h>91</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++setHash(newPassword: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>396</y><w>126</w><h>117</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 RequestBodyAccount
 -
 +firstname: string
@@ -168,11 +173,11 @@ RequestBodyAccount
 +email: string
 +department: string
 +role: string
-+emission: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>252</x><y>140</y><w>84</w><h>28</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;20;100;20</additional_attributes></element><element><id>Relation</id><coordinates><x>595</x><y>189</y><w>70</w><h>28</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-Has a</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>861</x><y>252</y><w>42</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-Has a</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>Relation</id><coordinates><x>441</x><y>434</y><w>77</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-composition</panel_attributes><additional_attributes>10;10;10;40;90;40;90;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>420</x><y>287</y><w>245</w><h>154</h></coordinates><panel_attributes>UserModelFactory
++emission: number</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>387</x><y>315</y><w>135</w><h>99</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;90;10;20;130;20</additional_attributes></element><element><id>Relation</id><coordinates><x>855</x><y>252</y><w>72</w><h>36</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>10;20;60;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1413</x><y>333</y><w>54</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+Has a</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>1080</x><y>342</y><w>117</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+composition</panel_attributes><additional_attributes>110;40;110;20;10;20;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>891</x><y>378</y><w>315</w><h>198</h></coordinates><panel_attributes>UserModelFactory
 -
 _-obj: UserModelFactory | null_
 -
@@ -186,21 +191,55 @@ PasswordChange
 firstname: string, lastname: string, department: string, 
 emission?: number): UserData
 +createUpdateUser(email: string, deparment: string, role: string): UpdateUser
-+createRole(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>658</x><y>252</y><w>112</w><h>84</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;100;70;100;70;10</additional_attributes></element><element><id>Relation</id><coordinates><x>623</x><y>434</y><w>21</w><h>49</h></coordinates><panel_attributes>lt=&lt;.
-</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>623</x><y>434</y><w>385</w><h>49</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;10;10;30;530;30;530;50</additional_attributes></element><element><id>Relation</id><coordinates><x>301</x><y>434</y><w>133</w><h>42</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;40;170;40;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>322</x><y>434</y><w>126</w><h>175</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;230;10;80;160;80;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>518</x><y>434</y><w>70</w><h>147</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;190;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>378</x><y>434</y><w>154</w><h>287</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;390;10;170;200;170;200;10</additional_attributes></element><element><id>Relation</id><coordinates><x>357</x><y>252</y><w>315</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;70;10;40;430;40;430;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>42</x><y>763</y><w>294</w><h>77</h></coordinates><panel_attributes>UpdateUser
++createRole(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>972</x><y>333</y><w>90</w><h>63</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;50;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>567</y><w>27</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>567</y><w>495</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;10;10;30;530;30;530;40</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>558</y><w>441</w><h>225</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;230;50;230;50;20;470;20</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>540</y><w>441</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;470;20</additional_attributes></element><element><id>Relation</id><coordinates><x>954</x><y>567</y><w>90</w><h>207</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;210;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>810</x><y>567</y><w>144</w><h>387</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;410;10;190;140;190;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>333</y><w>126</w><h>54</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;40;50;40;50;10;90;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>873</y><w>378</w><h>99</h></coordinates><panel_attributes>UpdateUser
 -
 -_email: string 
 -_department: string 
 -_role: string
 -
 +constructor(email: string, department: string, role: string): UpdateUser
--verify(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>329</x><y>434</y><w>196</w><h>343</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;470;30;470;30;100;260;100;260;10</additional_attributes></element><element><id>Relation</id><coordinates><x>168</x><y>364</y><w>77</w><h>28</h></coordinates><panel_attributes>lt=&lt;.
-Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element></diagram>
+-verify(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>567</y><w>405</w><h>324</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;340;10;30;430;30;430;10</additional_attributes></element><element><id>Relation</id><coordinates><x>549</x><y>450</y><w>99</w><h>36</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;20;90;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>144</x><y>990</y><w>378</w><h>54</h></coordinates><panel_attributes>Role
+-
+-_name: string 
+-
++constructor(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>567</y><w>423</w><h>459</h></coordinates><panel_attributes>lt=&lt;.
+Depends on</panel_attributes><additional_attributes>10;490;220;490;220;160;450;160;450;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>531</x><y>612</y><w>378</w><h>54</h></coordinates><panel_attributes>BusinessModel
+-
+-removeLeadingUnderscore(s: string): string
++jsonify(options?: JsonifyOptions): Record&lt;string, unknown&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>657</y><w>117</w><h>135</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>110;130;10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>729</x><y>657</y><w>81</w><h>333</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>70;350;10;350;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>657</y><w>225</w><h>351</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;370;190;370;190;10</additional_attributes></element><element><id>Relation</id><coordinates><x>513</x><y>657</y><w>207</w><h>297</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;310;170;310;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>657</y><w>207</w><h>198</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;200;170;200;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>468</x><y>657</y><w>135</w><h>63</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>10;50;130;50;130;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>261</x><y>0</y><w>675</w><h>117</h></coordinates><panel_attributes>template=T: Service
+/Controller/
+--
+-service: T
+--
++constructor(service: T): Controller
+#sendErrorResponse(result: Err&lt;unknown&gt;, res: Response): void
+#sendFullResponse(result: Result&lt;unknown&gt;, res: Response, options?: JsonifyOptions): void
+-recursiveBusinessModelJsonifier&lt;T&gt;(val: T, options?: JsonifyOptions): T | Record&lt;string, unknown&gt; | recursiveArrayType&lt;T&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>603</x><y>108</y><w>117</w><h>63</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserService&gt;</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1035</x><y>36</y><w>306</w><h>72</h></coordinates><panel_attributes>template=T: DatabaseInteraction = DatabaseInteraction
+/Service/
+--
+-database: T
+--
++constructor(database: T): Service</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1089</x><y>99</y><w>126</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserDatabase&gt;</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>918</x><y>9</y><w>135</w><h>81</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;70;10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1287</x><y>45</y><w>135</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>130;60;10;60;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1404</x><y>63</y><w>189</w><h>45</h></coordinates><panel_attributes>/DatabaseInteraction/
+--
++constructor(): DatabaseInteraction</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1557</x><y>81</y><w>117</w><h>387</h></coordinates><panel_attributes>lt=&lt;&lt;-
+Extends</panel_attributes><additional_attributes>40;10;70;10;70;410;10;410</additional_attributes></element></diagram>
