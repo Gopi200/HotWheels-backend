@@ -1,6 +1,6 @@
 import { assert, expect } from "chai";
 import sinon, { SinonStubbedInstance } from "sinon";
-import { DepartmentListService } from "../../src/service/departmentlistservice";
+import { DepartmentService } from "../../src/service/DepartmentService";
 import { Err, Ok, Result } from "../../src/util/result";
 import { Department } from "../../src/model/departments";
 import { DepartmentDatabase } from "../../src/data/interfaces/departmentdatabase";
@@ -9,9 +9,9 @@ import { DepartmentDatabase } from "../../src/data/interfaces/departmentdatabase
 /**
  * @author Noah Benabdallah
  */
-describe("DepartmentListService", () => {
+describe("DepartmentService", () => {
 	let mockDatabase: SinonStubbedInstance<DepartmentDatabase>;
-	let service: DepartmentListService;
+	let service: DepartmentService;
 
 	beforeEach(() => {
 		mockDatabase = {
@@ -20,15 +20,15 @@ describe("DepartmentListService", () => {
 			createDepartments: sinon.stub(),
 			deleteDepartment: sinon.stub()
 		} as SinonStubbedInstance<DepartmentDatabase>;
-		service = new DepartmentListService(mockDatabase);
+		service = new DepartmentService(mockDatabase);
 	});
 
 	afterEach(() => {
 		sinon.restore();
 	});
 
-	it("should create an instance of DepartmentListService", () => {
-		expect(service).to.be.instanceOf(DepartmentListService);
+	it("should create an instance of DepartmentService", () => {
+		expect(service).to.be.instanceOf(DepartmentService);
 	});
 
 	it("should return a list of departments when getDepartments is called", async () => {

@@ -1,11 +1,11 @@
 <diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>648</x><y>168</y><w>208</w><h>88</h></coordinates><panel_attributes>DepartmentController
 --
--DepartmentListService
+-DepartmentService
 --
 +getDepartments(req, res):Promise&lt;void&gt;
 +updateDepartment(req, res):Promise&lt;void&gt;
 +createDepartment(req, res):Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>536</x><y>200</y><w>128</w><h>32</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-Has a</panel_attributes><additional_attributes>140;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>192</x><y>168</y><w>352</w><h>88</h></coordinates><panel_attributes>departmentlistService
+Has a</panel_attributes><additional_attributes>140;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>192</x><y>168</y><w>352</w><h>88</h></coordinates><panel_attributes>DepartmentService
 --
 -DepartmentDatabaseInteraction
 --
@@ -39,12 +39,12 @@ Has a</panel_attributes><additional_attributes>10;10;10;60</additional_attribute
 Implements</panel_attributes><additional_attributes>10;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>384</y><w>160</w><h>168</h></coordinates><panel_attributes>lt=&lt;.
 Depends On</panel_attributes><additional_attributes>110;10;110;190;10;190</additional_attributes></element><element><id>Relation</id><coordinates><x>512</x><y>384</y><w>104</w><h>288</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>110;10;110;340;10;340</additional_attributes></element><element><id>UMLClass</id><coordinates><x>896</x><y>416</y><w>208</w><h>88</h></coordinates><panel_attributes>UpdateDepartment
 --
--DepartmentListService
+-DepartmentService
 --
 +constructor(oldName: string, newName: string)
 +isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>896</x><y>304</y><w>208</w><h>88</h></coordinates><panel_attributes>Department
 --
--DepartmentListService
+-DepartmentService
 --
 +constructor(name: string)
 +isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>808</x><y>320</y><w>104</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
