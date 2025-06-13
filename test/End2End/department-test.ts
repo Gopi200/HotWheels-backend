@@ -1,11 +1,6 @@
 import { it, describe } from "mocha";
 import request, { Response } from "supertest";
 import { expect } from "chai";
-import sinon from "sinon";
-import { RelationalDatabase } from "../../src/data/relationaldatabase";
-import * as mysql from "mysql2";
-import { Pool } from "mysql2";
-import { Pool as PromisePool } from "mysql2/promise";
 import { SessionManager } from "../../src/util/sessionmanager";
 import { app } from "../../src";
 import { DepartmentSequelizeObject } from "../../src/data/models/orm/department";
@@ -16,20 +11,21 @@ import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../.
  * @author Noah Benabdallah
  */
 describe("Department End2End tests", () => {
-	// eslint-disable-next-line @typescript-eslint/typedef
-	let pool= RelationalDatabase.getPool();
 	let sessionId: string;
-
+	
 	beforeEach(() => {
-		pool = RelationalDatabase.getPool();
-		sinon.stub(RelationalDatabase, "getPool").returns(pool as unknown as Pool);
 		sessionId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 	});
 
 	afterEach(() => {
-		sinon.restore();
+		SessionManager.initializer().deleteSession(sessionId);
 	});
 
+	/**
+	 * It sends a call through the backend to the described endpoint.
+	 * Then is gets a status send back, what should be 200
+	 * @author Noah Benabdallah
+	 */
 	it("Should return 200 when succesfully get department", async () => {
 
 		//act
@@ -41,6 +37,11 @@ describe("Department End2End tests", () => {
 		expect(response.status).to.equal(200);
 	});
 
+	/**
+	 * It sends a call through the backend to the described endpoint.
+	 * Then is gets a status send back, what should be 200
+	 * @author Noah Benabdallah
+	 */
 	it("Should return 200 when succesfully created department", async () => {
 		//act
 		const response: Response = await request(app)
@@ -51,10 +52,15 @@ describe("Department End2End tests", () => {
 		//assert
 		expect(response.status).to.equal(200);
 
-		deleteMysql("department", "name = 'Keuken dienst'");
-		deleteSequelize(DepartmentSequelizeObject, { name: "Keuken dienst" });
+		await deleteMysql("department", "name = 'Keuken dienst'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Keuken dienst" });
 	});
 
+	/**
+	 * It sends a call through the backend to the described endpoint.
+	 * Then is gets a status send back, what should be 200
+	 * @author Noah Benabdallah
+	 */
 	it("Should return 200 when succesfully updated department", async () => {
 		//arrange
 		insertMysql("department", ["name"], ["Makelaar"]);
@@ -72,26 +78,30 @@ describe("Department End2End tests", () => {
 		//assert
 		expect(response.status).to.equal(200);
 
-		deleteMysql("department", "name = 'Huizen Beheer'");
-		deleteSequelize(DepartmentSequelizeObject, { name: "Huizen Beheer" });
+		await deleteMysql("department", "name = 'Huizen Beheer'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Huizen Beheer" });
 	});
 
+	/**
+	 * It sends a call through the backend to the described endpoint.
+	 * Then is gets a status send back, what should be 200
+	 * @author Noah Benabdallah
+	 */
 	it("Should return 200 when succesfully deleted department", async () => {
 		//arrange
-		insertMysql("department", ["name"], ["Testing"]);
-		insertSequelize(DepartmentSequelizeObject, { name: "Testing" });
+		insertMysql("department", ["name"], ["Testen"]);
+		insertSequelize(DepartmentSequelizeObject, { name: "Testen" });
 
 		//act
 		const response: Response = await request(app)
 			.delete("/admin/department-list")
 			.set("Cookie", [`sessionId=${sessionId}`])
 			.send({
-				name: "Testing"
+				name: "Testen"
 			});
 
 		//assert
 		expect(response.status).to.equal(200);
 	});
 
-	
 });
