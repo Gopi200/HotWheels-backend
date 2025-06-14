@@ -1,6 +1,7 @@
 import { Pool } from "mysql2/typings/mysql/lib/Pool";
 import { RelationalDatabase } from "../data/relationaldatabase";
 import { CreationAttributes, Model, WhereOptions } from "sequelize";
+import { ResultSetHeader } from "mysql2";
 
 // Quinten staat hier ook bij omdat we samen hier aan gewerkt hebben.
 
@@ -75,19 +76,19 @@ function createQuestionMarks(length: number): string {
  * Deletes something in the database.
  * @param tableName is the name of the table
  * @param condition is the condition that u need to delete something
+ * @returns A boolean of whether anything was affected in the database.
+ * @author Robin Walthuis
  * @author Finn Tigchelaar
  * @author Quinten Vos
  */
-export async function deleteMysql(tableName: string, condition: string): Promise<void> {
-	try {
-		const pool: Pool | null = RelationalDatabase.getPool()!;
+export async function deleteMysql(tableName: string, condition: string): Promise<boolean> {
+	const pool: Pool | null = RelationalDatabase.getPool()!;
 
-		const query: string = `DELETE FROM ${tableName} WHERE ${condition};`;
+	const query: string = `DELETE FROM ${tableName} WHERE ${condition};`;
 
-		await pool.promise().execute(query);
-	} catch (err) {
-		console.error(err);
-	}
+	const [result] = await pool.promise().execute<ResultSetHeader>(query);
+
+	return result.affectedRows > 0;
 }
 
 /**
@@ -111,13 +112,13 @@ export async function insertSequelize<T extends Model>(model: { create: (data: C
  * @param model is the sequelize model
  * @param model.destroy is for destroy
  * @param where condition to delete something
+ * @returns A boolean of whether anything was affected in the database.
+ * @author Robin Walthuis
  * @author Finn Tigchelaar
  * @author Quinten Vos
  */
-export async function deleteSequelize(model: { destroy: (options: { where: WhereOptions }) => Promise<number> }, where: WhereOptions): Promise<void> {
-	try {
-		await model.destroy({ where });
-	} catch (err) {
-		console.error(err);
-	}
+export async function deleteSequelize(model: { destroy: (options: { where: WhereOptions }) => Promise<number> }, where: WhereOptions): Promise<boolean> {
+	const result: number = await model.destroy({ where });
+
+	return result > 0;
 }

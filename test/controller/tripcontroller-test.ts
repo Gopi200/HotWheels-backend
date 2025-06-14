@@ -8,7 +8,7 @@ import { SessionManager } from "../../src/util/sessionmanager";
 import { expect } from "chai";
 import { RelationalDatabase } from "../../src/data/relationaldatabase";
 import { TripSequelizeObject } from "../../src/data/models/orm/trip";
-import { TripData, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../../src/util/jsonobjects";
+import { Count, TripData, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../../src/util/jsonobjects";
 import { Trip } from "../../src/model/trip";
 import { assert } from "console";
 
@@ -32,7 +32,7 @@ describe("TripController", () => {
 	});
 
 	it("Should return the amount of trips of a user", async () => {
-		const tripAmountObject: { amount: number } = { amount: 2 };
+		const tripAmountObject: Count = { count: 2 };
 
 		const rowDataPacket: RowDataPacket[] = [tripAmountObject as RowDataPacket];
 		pool.promise.returns({
@@ -46,7 +46,7 @@ describe("TripController", () => {
 			.set("Cookie", [`sessionId=${sessionId}`]);
 
 		expect(response.status).to.equal(200);
-		expect(response.body.amount).to.equal(2);
+		expect(response.body.count).to.equal(2);
 	});
 
 	it("Should return the trips of a user", async () => {

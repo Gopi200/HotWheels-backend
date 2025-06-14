@@ -3,7 +3,7 @@ import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { RelationalDatabase } from "../relationaldatabase";
 import { Trip } from "../../model/trip";
-import { MysqlError, TripData } from "../../util/jsonobjects";
+import { Count, MysqlError, TripData } from "../../util/jsonobjects";
 import { handleSqlError } from "../../util/errorhandler";
 import { dataModelDecorator } from "../../util/dependencyinjection";
 import { TripModelFactory } from "../../util/tripmodelfactory";
@@ -22,10 +22,10 @@ export class TripMysql implements TripDatabase {
 	public async getTripAmountByUser(email: string): Promise<Result<number>> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-		const [result] = await pool.promise().execute<RowDataPacket[]>(`SELECT COUNT(*) AS amount FROM HotWheels.Trip WHERE User_email = ?`, [email]);
-		const resultValue: { amount: number } = result[0] as { amount: number };
+		const [result] = await pool.promise().execute<RowDataPacket[]>(`SELECT COUNT(*) AS count FROM Trip WHERE User_email = ?`, [email]);
+		const resultValue: Count = result[0] as Count;
 
-		return new Ok(200, resultValue.amount);
+		return new Ok(200, resultValue.count);
 	}
 
 	/**
@@ -42,7 +42,7 @@ export class TripMysql implements TripDatabase {
 			.promise()
 			.execute<
 				RowDataPacket[]
-			>(`SELECT distance, business, EmissionType_name AS emissionType, UNIX_TIMESTAMP(date) AS date, User_email AS email FROM HotWheels.Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
+			>(`SELECT distance, business, EmissionType_name AS emissionType, UNIX_TIMESTAMP(date) AS date, User_email AS email FROM Trip WHERE User_email = ? ORDER BY date DESC, business DESC LIMIT 50 OFFSET ?`, [email, (setNumber * 50).toString()]);
 		const resultValue: TripData[] = result as TripData[];
 
 		return new Ok(

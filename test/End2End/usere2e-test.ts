@@ -47,13 +47,13 @@ describe("User E2E tests", () => {
 			password: "ASDqwe123"
 		});
 
-		expect(response.status).to.equal(200);
-
 		await deleteMysql("Password", "User_email = 'test@example.com'");
 		await deleteMysql("User", "email = 'test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+
+		expect(response.status).to.equal(200);
 	});
 
 	/**
@@ -74,17 +74,17 @@ describe("User E2E tests", () => {
 				department: "Software"
 			});
 
-		const password: string = response.body.password;
-		expect(password).to.be.a("string").and.to.have.length.above(0);
-		expect(password).to.match(/[A-Z]{8}/);
-		expect(password).to.match(/[a-z]{8}/);
-		expect(password).to.match(/[0-9]{1}/);
-
 		await deleteMysql("Password", "User_email = 'test@example.com'");
 		await deleteMysql("User", "email = 'test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+
+		const password: string = response.body.password;
+		expect(password).to.be.a("string").and.to.have.length.above(0);
+		expect(password).to.match(/[A-Z]{8}/);
+		expect(password).to.match(/[a-z]{8}/);
+		expect(password).to.match(/[0-9]{1}/);
 	});
 
 	/**
@@ -169,13 +169,13 @@ describe("User E2E tests", () => {
 				emission: 0
 			});
 
-		expect(response.status).to.equal(200);
-
 		await deleteMysql("Password", "User_email='test@example.com'");
 		await deleteMysql("User", "email='test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+
+		expect(response.status).to.equal(200);
 	});
 
 	/**
@@ -202,13 +202,13 @@ describe("User E2E tests", () => {
 				newPassword: "123qweASD"
 			});
 
-		expect(response.status).to.equal(200);
-
 		await deleteMysql("Password", "User_email='test@example.com'");
 		await deleteMysql("User", "email='test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+
+		expect(response.status).to.equal(200);
 	});
 
 	/**
@@ -227,7 +227,7 @@ describe("User E2E tests", () => {
 
 		expect(response.status).to.equal(200);
 
-		await deleteMysql("UserRole", "name = 'test");
+		await deleteMysql("UserRole", "name = 'test'");
 		await deleteSequelize(UserRoleSequelizeObject, { name: "test" });
 	});
 
@@ -259,12 +259,12 @@ describe("User E2E tests", () => {
 				emission: 0
 			});
 
-		expect(response.status).to.equal(200);
-
 		await deleteMysql("Password", "User_email='test@example.com'");
 		await deleteMysql("User", "email='test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+
+		expect(response.status).to.equal(200);
 	});
 });

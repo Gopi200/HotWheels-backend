@@ -43,6 +43,7 @@ export class SequelizeDatabase {
 			SequelizeDatabase.sequelize = new Sequelize({
 				database: process.env.SCHEMA_ORM_DB,
 				dialect: "mysql",
+				timezone: "+02:00",
 				username: process.env.USER_RELATIONAL_DB,
 				password: process.env.PASSWORD_RELATIONAL_DB,
 				models: [

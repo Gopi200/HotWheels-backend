@@ -56,8 +56,8 @@ export class UserMysql implements UserDatabase {
 
 		const [results] = await pool.promise().execute<RowDataPacket[]>(
 			`SELECT User.email, User.firstName, User.lastName, User.UserRole_name AS role, User.Department_name AS department , Password.hash, (
-                SELECT ROUND(SUM(distance * emission)/1000, 1) FROM HotWheels.Trip, HotWheels.EmissionType 
-                WHERE User_email=User.email AND HotWheels.EmissionType.name = EmissionType_name) AS emission FROM User
+                SELECT ROUND(SUM(distance * emission)/1000, 1) FROM Trip, EmissionType 
+                WHERE User_email=User.email AND EmissionType.name = EmissionType_name) AS emission FROM User
                 JOIN Password ON Password.User_email = User.email
                 ORDER BY lastName, firstName
                 LIMIT 50 OFFSET ?;`,
@@ -117,8 +117,8 @@ export class UserMysql implements UserDatabase {
 			const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 			await pool.promise().query<RowDataPacket[]>(
-				`INSERT INTO user(email, firstname, lastname, Department_name) VALUES(?, ?, ?, ?);
-                INSERT INTO password(hash, User_email) VALUES(?, ?);`,
+				`INSERT INTO User(email, firstname, lastname, Department_name) VALUES(?, ?, ?, ?);
+                INSERT INTO Password(hash, User_email) VALUES(?, ?);`,
 				[newAccount.email, newAccount.firstname, newAccount.lastname, newAccount.department, newAccount.hash, newAccount.email]
 			);
 			return new Ok(201);
@@ -137,8 +137,8 @@ export class UserMysql implements UserDatabase {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 		await pool.promise().query<RowDataPacket[]>(
-			`DELETE FROM password WHERE User_email = ?;
-            DELETE FROM user WHERE email = ?;`,
+			`DELETE FROM Password WHERE User_email = ?;
+            DELETE FROM User WHERE email = ?;`,
 			[email, email]
 		);
 		return new Ok(200);
@@ -153,7 +153,7 @@ export class UserMysql implements UserDatabase {
 	public async updateUserAccount(userdata: UpdateUser): Promise<Result> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-		await pool.promise().execute<RowDataPacket[]>("update user set Department_name = ?, UserRole_name = ? where email = ?;", [userdata.department, userdata.role, userdata.email]);
+		await pool.promise().execute<RowDataPacket[]>("UPDATE User SET Department_name = ?, UserRole_name = ? WHERE email = ?;", [userdata.department, userdata.role, userdata.email]);
 		return new Ok(200);
 	}
 
@@ -165,7 +165,7 @@ export class UserMysql implements UserDatabase {
 	public async getAllRoles(): Promise<Result<Role[]>> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-		const [results] = await pool.promise().execute<RowDataPacket[]>("select * from UserRole;");
+		const [results] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM UserRole;");
 		const result: Role[] = results as Role[];
 
 		if (result === null && result === undefined) {
