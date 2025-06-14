@@ -4,19 +4,19 @@ import * as sinon from "sinon";
 import { Err, Ok } from "../../src/util/result";
 import request, { Response } from "supertest";
 import express from "express";
-import { DepartmentListService } from "../../src/service/departmentlistservice";
-import { DepartmentListController } from "../../src/controller/deparmentcontroller";
+import { DepartmentService } from "../../src/service/departmentservice";
+import { DepartmentController } from "../../src/controller/deparmentcontroller";
 import { SessionManager } from "../../src/util/sessionmanager";
 
 
 describe("departmentController", () => {
     let application: express.Application;
-    let departmentService: sinon.SinonStubbedInstance<DepartmentListService>;
+    let departmentService: sinon.SinonStubbedInstance<DepartmentService>;
     let sessoinId: string;
 
     beforeEach(() => {
-        departmentService = sinon.createStubInstance(DepartmentListService);
-        const departmentController: DepartmentListController = new DepartmentListController(departmentService as unknown as DepartmentListService);
+        departmentService = sinon.createStubInstance(DepartmentService);
+        const departmentController: DepartmentController = new DepartmentController(departmentService as unknown as DepartmentService);
         sessoinId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 
         application = express();
@@ -57,7 +57,7 @@ describe("departmentController", () => {
 
         expect(response.status).to.equal(400);
     });
-    
+
     /**
      * Checks if the controller sends a 500 status on internal server error.
      * @author Noah Benabdallah
@@ -69,5 +69,5 @@ describe("departmentController", () => {
 
         expect(response.status).to.equal(500);
     });
-   
+
 });
