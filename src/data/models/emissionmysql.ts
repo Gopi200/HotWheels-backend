@@ -24,8 +24,8 @@ export class EmissionMysql implements EmissionDatabase {
 
 		const [results] = await pool.promise().execute<RowDataPacket[]>(
 			`SELECT SUM(distance) AS distance, ROUND(SUM(distance * emission)/1000, 1) AS emission 
-            FROM HotWheels.Trip, HotWheels.EmissionType 
-            WHERE HotWheels.EmissionType.name = EmissionType_name 
+            FROM Trip, EmissionType 
+            WHERE EmissionType.name = EmissionType_name 
             AND User_email = ?
             AND YEAR(date)=?;`,
 			[email, year]
