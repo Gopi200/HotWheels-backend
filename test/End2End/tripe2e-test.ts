@@ -119,7 +119,11 @@ describe("Trip E2E tests", () => {
     });
 
     it("Should delete a trip", async () => {
-        const tripIdentifier: TripIdentifierInterface = { business: true, date: 10 };
+        await insertMysql("Trip", ["distance", "business", "date", "EmissionType_name", "User_email"], ["10", "1", "2025-06-13", "Test emission type", "test@test.com"]);
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        await insertSequelize(TripSequelizeObject, { distance: 10, business: 1, date: new Date(2025, 5, 13), EmissionType_name: "Test emission type", User_email: "test@test.com" });
+
+        const tripIdentifier: TripIdentifierInterface = { business: true, date: 1749765600 };
 
         const response: Response = await request(app)
             .delete("/employee/trip")
@@ -131,6 +135,6 @@ describe("Trip E2E tests", () => {
         const sequelizeres: boolean = await deleteSequelize(TripSequelizeObject, { date: new Date(2025, 5, 13), User_email: "test@test.com", business: 1 });
 
         expect(response.status).to.equal(200);
-        assert(!sqlres && !sequelizeres);
+        assert(sqlres !== sequelizeres, "Either both or neither table still had a trip to delete");
     });
 });
