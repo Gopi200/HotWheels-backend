@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { DepartmentListController } from "../controller/deparmentcontroller";
+import { DepartmentController } from "../controller/deparmentcontroller";
 import { YearReportController } from "../controller/yearreportcontroller";
 import { loginMiddleware } from "../middleware/auth";
 import { cookieParser } from "../middleware/cookies";
@@ -17,7 +17,7 @@ admin.use(loginMiddleware(["ADMIN"])); //if session Id does not Have ADMIN, not 
  * @author Noah Benabdallah
  */
 admin.get("/department-list", (req, res) => {
-	DependencyInjectionContainer.getInstance().getController(DepartmentListController).getDepartments(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentController).getDepartments(req, res);
 });
 
 admin.get("/yearreport", (req, res) => {
@@ -25,15 +25,15 @@ admin.get("/yearreport", (req, res) => {
 });
 
 admin.put("/department-list", (req, res) => {
-	DependencyInjectionContainer.getInstance().getController(DepartmentListController).updateDepartment(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentController).updateDepartment(req, res);
 });
 
 admin.post("/department-list", (req, res) => {
-	DependencyInjectionContainer.getInstance().getController(DepartmentListController).createDepartment(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentController).createDepartment(req, res);
 });
 
 admin.delete("/department-list", (req, res) => {
-	DependencyInjectionContainer.getInstance().getController(DepartmentListController).deleteDepartment(req, res);
+	DependencyInjectionContainer.getInstance().getController(DepartmentController).deleteDepartment(req, res);
 });
 
 /**

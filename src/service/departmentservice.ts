@@ -8,7 +8,7 @@ import "../data/models/department.sequelize";
 import "../data/models/departmentmysql";
 
 @serviceDecorator(["department"])
-export class DepartmentListService extends Service<DepartmentDatabase> {
+export class DepartmentService extends Service<DepartmentDatabase> {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
 	public constructor(database: DepartmentDatabase) {
 		super(database);
