@@ -13,7 +13,7 @@ import { handleSqlError } from "../../util/errorhandler";
 @dataModelDecorator("department", "SQL")
 export class MysqlDepartmentObject implements DepartmentDatabase {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
-	public constructor() {}
+	public constructor() { }
 
 	/**
 	 * Gets all departments from the MySQL database.
@@ -50,7 +50,7 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 	public async updateDepartments(updateDepartment: UpdateDepartment): Promise<Result> {
 		const pool: Pool = RelationalDatabase.getPool()!;
 
-		const [result] = await pool.promise().execute<RowDataPacket[]>(`update department SET name = ? WHERE name = ?`, [updateDepartment.newName, updateDepartment.oldName]);
+		const [result] = await pool.promise().execute<RowDataPacket[]>(`update Department SET name = ? WHERE name = ?`, [updateDepartment.newName, updateDepartment.oldName]);
 
 		if (result !== null && result !== undefined) {
 			return new Ok(200);
@@ -67,8 +67,8 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 	public async createDepartments(createName: Department): Promise<Result> {
 		try {
 			const pool: Pool = RelationalDatabase.getPool() as Pool;
-			await pool.promise().execute<RowDataPacket[]>(`INSERT INTO department(name) VALUE(?)`, [createName.jsonify({ include: ["name"] }).name]);
-			
+
+			await pool.promise().execute<RowDataPacket[]>(`INSERT INTO Department(name) VALUE(?)`, [createName.jsonify({ include: ["name"] }).name]);
 			return new Ok(200);
 		} catch (error) {
 			return new Err(handleSqlError(error as MysqlError));
@@ -84,8 +84,7 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 		try {
 			const pool: Pool = RelationalDatabase.getPool() as Pool;
 
-
-			await pool.promise().execute<RowDataPacket[]>(`DELETE FROM department WHERE name = ?`, [name.name]);
+			await pool.promise().execute<RowDataPacket[]>(`DELETE FROM Department WHERE name = ?`, [name.name]);
 			return new Ok(200);
 		} catch (error) {
 			const mysqlErr: MysqlError = error as MysqlError;
@@ -98,3 +97,4 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 		}
 	}
 }
+
