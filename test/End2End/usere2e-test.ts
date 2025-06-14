@@ -227,7 +227,7 @@ describe("User E2E tests", () => {
 
 		expect(response.status).to.equal(200);
 
-		await deleteMysql("UserRole", "name = 'test");
+		await deleteMysql("UserRole", "name = 'test'");
 		await deleteSequelize(UserRoleSequelizeObject, { name: "test" });
 	});
 
