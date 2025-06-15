@@ -6,7 +6,7 @@ import { EmissionData } from "../../util/jsonobjects";
 import { UserEmission } from "../../model/useremission";
 import { Ok, Result } from "../../util/result";
 import { dataModelDecorator } from "../../util/dependencyinjection";
-import { UserEmissionModelFactory } from "../../util/useremissionmodelfactory";
+import { EmissionModelFactory } from "../../util/emissionmodelfactory";
 
 @dataModelDecorator("emission", "SQL")
 export class EmissionMysql implements EmissionDatabase {
@@ -32,7 +32,7 @@ export class EmissionMysql implements EmissionDatabase {
 		);
 
 		const result: EmissionData = results[0] as EmissionData;
-		const emission: UserEmission = UserEmissionModelFactory.getInstance().createUserEmission(result.emission ?? 0, result.distance ?? 0);
+		const emission: UserEmission = EmissionModelFactory.getInstance().createUserEmission(result.emission ?? 0, result.distance ?? 0);
 		return new Ok(200, emission);
 	}
 

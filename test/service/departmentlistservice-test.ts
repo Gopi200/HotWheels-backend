@@ -5,7 +5,6 @@ import { Err, Ok, Result } from "../../src/util/result";
 import { Department } from "../../src/model/departments";
 import { DepartmentDatabase } from "../../src/data/interfaces/departmentdatabase";
 
-
 /**
  * @author Noah Benabdallah
  */

@@ -6,7 +6,7 @@ import { EmissionTypeSequelizeObject } from "./orm/emissiontype";
 import { col, fn, literal, Op, where } from "sequelize";
 import { EmissionData } from "../../util/jsonobjects";
 import { dataModelDecorator } from "../../util/dependencyinjection";
-import { UserEmissionModelFactory } from "../../util/useremissionmodelfactory";
+import { EmissionModelFactory } from "../../util/emissionmodelfactory";
 
 @dataModelDecorator("emission", "ORM")
 export class EmissionSequelize implements EmissionDatabase {
@@ -44,9 +44,9 @@ export class EmissionSequelize implements EmissionDatabase {
 
 		if (result) {
 			const resultData: EmissionData = result.get();
-			return new Ok(200, UserEmissionModelFactory.getInstance().createUserEmission(resultData.emission, resultData.distance));
+			return new Ok(200, EmissionModelFactory.getInstance().createUserEmission(resultData.emission, resultData.distance));
 		} else {
-			return new Ok(200, UserEmissionModelFactory.getInstance().createUserEmission(0, 0));
+			return new Ok(200, EmissionModelFactory.getInstance().createUserEmission(0, 0));
 		}
 	}
 

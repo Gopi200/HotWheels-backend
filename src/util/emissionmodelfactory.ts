@@ -1,7 +1,7 @@
 import { UserEmission } from "../model/useremission";
 
-export class UserEmissionModelFactory {
-	private static instance: UserEmissionModelFactory | null = null;
+export class EmissionModelFactory {
+	private static instance: EmissionModelFactory | null = null;
 
 	private constructor() {}
 
@@ -10,12 +10,12 @@ export class UserEmissionModelFactory {
 	 * @returns The singleton instance.
 	 * @author Robin Walthuis
 	 */
-	public static getInstance(): UserEmissionModelFactory {
-		if (UserEmissionModelFactory.instance == null) {
-			UserEmissionModelFactory.instance = new UserEmissionModelFactory();
+	public static getInstance(): EmissionModelFactory {
+		if (EmissionModelFactory.instance == null) {
+			EmissionModelFactory.instance = new EmissionModelFactory();
 		}
 
-		return UserEmissionModelFactory.instance;
+		return EmissionModelFactory.instance;
 	}
 
 	/**

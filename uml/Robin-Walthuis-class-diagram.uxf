@@ -1,0 +1,544 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>0</x><y>880</y><w>760</w><h>140</h></coordinates><panel_attributes>style=autoresize
+template=T: Service
+/Controller/
+--
+# service: T
+--
++ constructor(service: T): Controller
+# sendErrorResponse(result: Err&lt;unknown&gt;, res: Response): void
+# sendFullResponse(result: Result&lt;unknown&gt;, res: Response, options?: JsonifyOptions): void
+- recursiveBusinessModelJsonifier&lt;T&gt;(val: T, options?: JsonifyOptions): T | Record&lt;string, unknown&gt; | recursiveArrayType&lt;T&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>930</y><w>350</w><h>90</h></coordinates><panel_attributes>style=autoresize
+template=T: DatabaseInteraction = DatabaseInteraction
+/Service/
+--
+# database: T
+--
++ constructor(database: T): Service</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>750</x><y>880</y><w>230</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>210;100;50;100;50;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2030</x><y>940</y><w>220</w><h>60</h></coordinates><panel_attributes>style=autoresize
+/DatabaseInteraction/
+--
+--
++ constructor(): DatabaseInteraction</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1300</x><y>930</y><w>750</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>730;40;30;40;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1010</y><w>30</w><h>920</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;10;10;900</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1110</y><w>420</w><h>140</h></coordinates><panel_attributes>style=autoresize
+DepartmentListController
+--
+- service: DepartmentListService
+--
++ constructor(service: DepartmentListService): DepartmentListController
++ getDepartments(_req: Request, res: Response): Promise&lt;void&gt;
++ updateDepartment(req: Request, res: Response): Promise&lt;void&gt;
++ createDepartment(req: Request, res: Response): Promise&lt;void&gt;
++ deleteDepartment(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1140</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; DepartmentService&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1310</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; EmissionService&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1280</y><w>390</w><h>110</h></coordinates><panel_attributes>style=autoresize
+EmissionController
+--
+- service: EmissionService
+--
++ constructor(service: EmissionService): EmissionController
++ getUserEmission(req: Request, res: Response): Promise&lt;void&gt;
++ getEmissionTypes(_req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1430</y><w>410</w><h>150</h></coordinates><panel_attributes>style=autoresize
+TripController
+--
+- service: TripService
+--
++ constructor(service: TripService): TripController
++ getTripAmountByUser(req: Request, res: Response): Promise&lt;void&gt;
++ getTripSetByUser(req: Request, res: Response): Promise&lt;void&gt;
++ createTrips(req: Request, res: Response): Promise&lt;void&gt;
++ updateTrip(req: Request, res: Response): Promise&lt;void&gt;
++ deleteTrip(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1460</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; TripService&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1610</y><w>410</w><h>210</h></coordinates><panel_attributes>style=autoresize
+UserController
+--
+- service: UserService
+--
++ constructor(service: UserService): UserController
++ login(req: Request, res: Response): Promise&lt;void&gt;
++ getAccountListData(req: Request, res: Response): Promise&lt;void&gt;
++ getAccountListAmount(_req: Request, res: Response): Promise&lt;void&gt;
++ changePassword(req: Request, res: Response): Promise&lt;void&gt;
++ accountCreation(req: Request, res: Response): Promise&lt;void&gt;
++ deleteUserAccount(req: Request, res: Response): Promise&lt;void&gt;
++ updateUserAccount(req: Request, res: Response): Promise&lt;void&gt;
++ getAllRoles(_req: Request, res: Response): Promise&lt;void&gt;
++ logout(req: Request, res: Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1650</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserService&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1880</y><w>460</w><h>90</h></coordinates><panel_attributes>style=autoresize
+YearReportController
+--
+- service: YearReportService
+--
++ constructor(service: YearReportService): YearReportController
++ getYearReport(_req: express.Request, res: express.Response): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>110</x><y>1890</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; YearReportService&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>990</y><w>30</w><h>970</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;950</additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>1130</y><w>190</w><h>30</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;170;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2300</x><y>1080</y><w>470</w><h>120</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+DepartmentDatabase
+--
+--
++ getDepartments(): Promise&lt;Result&lt;Department[]\&gt;&gt;
++ updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;
++ createDepartments(name: Department): Promise&lt;Result&gt;
++ deleteDepartment(name: Department): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2300</x><y>1270</y><w>510</w><h>90</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+EmissionDatabase
+--
+--
++ getEmissionByUserYear(email: string, year: number): Promise&lt;Result&lt;UserEmission\&gt;&gt;
++ getEmissionTypes(): Promise&lt;Result&lt;string[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>1290</y><w>190</w><h>30</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;170;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2300</x><y>1420</y><w>470</w><h>140</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+TripDatabase
+--
+--
++ getTripSetByUser(email: string, setNumber: number): Promise&lt;Result&lt;Trip[]\&gt;&gt;
++ getTripAmountByUser(email: string): Promise&lt;Result&lt;Count\&gt;&gt;
++ createTrips(trips: Trip[]): Promise&lt;Result&gt;
++ updateTrip(oldTrip: TripIdentifier, newTrip: Trip): Promise&lt;Result&gt;
++ deleteTrip(trip: TripIdentifier): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>1480</y><w>190</w><h>30</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;170;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2300</x><y>1640</y><w>390</w><h>180</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+UserDatabase
+--
+--
++ getUserByEmail(email: string): Promise&lt;Result&lt;UserData\&gt;&gt;
++ getUsers(offset: number): Promise&lt;Result&lt;UserData[]\&gt;&gt;
++ getUsersAmount(): Promise&lt;Result&lt;Count\&gt;&gt;
++ updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
++ createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
++ deleteUserAccount(email: string): Promise&lt;Result&gt;
++ updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++ getAllRoles(): Promise&lt;Result&lt;Role[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>1720</y><w>190</w><h>30</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;170;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2300</x><y>1900</y><w>370</w><h>80</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+YearReportDatabase
+--
+--
++ getYearReport(): Promise&lt;Result&lt;YearReportResponseData\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2130</x><y>1930</y><w>190</w><h>30</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;170;10</additional_attributes></element><element><id>Relation</id><coordinates><x>2760</x><y>1160</y><w>1010</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;20;985;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1010</y><w>30</w><h>930</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;10;10;910</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1300</x><y>1110</y><w>440</w><h>150</h></coordinates><panel_attributes>style=autoresize
+DepartmentListService
+--
+- factory: DepartmentModelFactory
+- database: DepartmentListDatabase
+--
++ constructor(database: DepartmentDatabase): DepartmentListService
++ getDepartments(): Promise&lt;Result&lt;Department[]\&gt;&gt;
++ updateDepartments(oldName: string, newName: string): Promise&lt;Result&gt;
++ createDepartments(name: string): Promise&lt;Result&gt;
++ deleteDepartment(name: string): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1140</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; DepartmentDatabase&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1320</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; EmissionDatabase&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1300</x><y>1290</y><w>510</w><h>110</h></coordinates><panel_attributes>style=autoresize
+EmissionService
+--
+- database: EmissionDatabase
+--
++ constructor(database: EmissionDatabase): EmissionService
++ getEmissionByUserYear(email: string, year: number): Promise&lt;Result&lt;UserEmission\&gt;&gt;
++ getEmissionTypes(): Promise&lt;Result&lt;string[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1300</x><y>1430</y><w>480</w><h>150</h></coordinates><panel_attributes>style=autoresize
+TripService
+--
+- database: TripDatabase
+--
++ constructor(database: TripDatabase): TripService
++ getTripAmountByUser(email: string): Promise&lt;Result&lt;Count\&gt;&gt;
++ getTripSetByUser(email: string, setNumber: number): Promise&lt;Result&lt;Trip[]\&gt;&gt;
++ createTrips(tripData: TripResponseData[], email: string): Promise&lt;Result&gt;
++ updateTrip(updateTripData: UpdateTripData, email: string): Promise&lt;Result&gt;
++ deleteTrip(deleteTripData: TripIdentifierInterface, email: string): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1460</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; TripDatabase&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1300</x><y>1610</y><w>770</w><h>230</h></coordinates><panel_attributes>style=autoresize
+UserService
+--
+- factory: UserModelFactory
+- database: UserDatabase
+--
++ constructor(database: UserDatabase): UserService
++ handleLogin(email: string, password: string): Promise&lt;Result&lt;ResponseBodyLogin\&gt;&gt;
++ handleAccounts(pageId: number): Promise&lt;Result&lt;UserData[]\&gt;&gt;
++ handleAccountAmount(): Promise&lt;Result&lt;Count\&gt;&gt;
++ handlePasswordChange(oldPassword: string, newPassword: string, email: string): Promise&lt;Result&gt;
++ handleAccountCreation(email: string, firstname: string, lastname: string, department: string): Promise&lt;Result&lt;{ password: string }\&gt;&gt;
++ handleAccountDeletion(email: string): Promise&lt;Result&gt;
++ handleAccountUpdate(email: string, department: string, role: string): Promise&lt;Result&gt;
++ handleRoles(): Promise&lt;Result&lt;Role[]\&gt;&gt;
++ handleLogout(sessionId: string): Result</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1650</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; UserDatabase&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1300</x><y>1880</y><w>380</w><h>90</h></coordinates><panel_attributes>style=autoresize
+YearReportService
+--
+- database: YearReportDatabase
+--
++ constructor(database: YearReportDatabase): YearReportService
++ getYearReport(): Promise&lt;Result&lt;YearReportResponseData\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1050</x><y>1900</y><w>270</w><h>50</h></coordinates><panel_attributes>lt=.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; YearReportDatabase&gt;</panel_attributes><additional_attributes>10;20;250;20</additional_attributes></element><element><id>Relation</id><coordinates><x>770</x><y>1190</y><w>550</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;530;10</additional_attributes></element><element><id>Relation</id><coordinates><x>740</x><y>1360</y><w>580</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;560;10</additional_attributes></element><element><id>Relation</id><coordinates><x>760</x><y>1530</y><w>560</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;540;10</additional_attributes></element><element><id>Relation</id><coordinates><x>760</x><y>1740</y><w>560</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;540;10</additional_attributes></element><element><id>Relation</id><coordinates><x>810</x><y>1940</y><w>510</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;490;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1730</x><y>1170</y><w>590</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;570;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2960</x><y>1000</y><w>470</w><h>140</h></coordinates><panel_attributes>style=autoresize
+DepartmentSequelize
+--
+- factory: DepartmentModelFactory
+--
++ constructor(): DepartmentSequelize
++ getDepartments(): Promise&lt;Result&lt;Department[]\&gt;&gt;
++ updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;
++ createDepartments(name: Department): Promise&lt;Result&gt;
++ deleteDepartment(name: Department): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1800</x><y>1320</y><w>520</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;500;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1770</x><y>1530</y><w>550</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;530;10</additional_attributes></element><element><id>Relation</id><coordinates><x>2060</x><y>1770</y><w>260</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;240;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1670</x><y>1950</y><w>650</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;630;10</additional_attributes></element><element><id>Relation</id><coordinates><x>3190</x><y>1130</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>3500</x><y>1000</y><w>470</w><h>140</h></coordinates><panel_attributes>style=autoresize
+DepartmentMySql
+--
+- factory: DepartmentModelFactory
+--
++ constructor(): DepartmentMySql
++ getDepartments(): Promise&lt;Result&lt;Department[]\&gt;&gt;
++ updateDepartments(updateDepartment: UpdateDepartment): Promise&lt;Result&gt;
++ createDepartments(name: Department): Promise&lt;Result&gt;
++ deleteDepartment(name: Department): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3740</x><y>1130</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2960</x><y>1220</y><w>510</w><h>90</h></coordinates><panel_attributes>style=autoresize
+EmissionSequelize
+--
+--
++ constructor(): EmissionSequelize
++ getEmissionByUserYear(email: string, year: number): Promise&lt;Result&lt;UserEmission\&gt;&gt;
++ getEmissionTypes(): Promise&lt;Result&lt;string[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3510</x><y>1220</y><w>510</w><h>90</h></coordinates><panel_attributes>style=autoresize
+EmissionMySql
+--
+--
++ constructor(): EmissionMySql
++ getEmissionByUserYear(email: string, year: number): Promise&lt;Result&lt;UserEmission\&gt;&gt;
++ getEmissionTypes(): Promise&lt;Result&lt;string[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2800</x><y>1330</y><w>990</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;20;965;20</additional_attributes></element><element><id>Relation</id><coordinates><x>3210</x><y>1300</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>3760</x><y>1300</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2960</x><y>1380</y><w>470</w><h>140</h></coordinates><panel_attributes>style=autoresize
+TripSequelize
+--
+--
++ constructor(): TripSequelize
++ getTripSetByUser(email: string, setNumber: number): Promise&lt;Result&lt;Trip[]\&gt;&gt;
++ getTripAmountByUser(email: string): Promise&lt;Result&lt;Count\&gt;&gt;
++ createTrips(trips: Trip[]): Promise&lt;Result&gt;
++ updateTrip(oldTrip: TripIdentifier, newTrip: Trip): Promise&lt;Result&gt;
++ deleteTrip(trip: TripIdentifier): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3510</x><y>1380</y><w>470</w><h>140</h></coordinates><panel_attributes>style=autoresize
+TripMySql
+--
+--
++ constructor(): TripMySql
++ getTripSetByUser(email: string, setNumber: number): Promise&lt;Result&lt;Trip[]\&gt;&gt;
++ getTripAmountByUser(email: string): Promise&lt;Result&lt;Count\&gt;&gt;
++ createTrips(trips: Trip[]): Promise&lt;Result&gt;
++ updateTrip(oldTrip: TripIdentifier, newTrip: Trip): Promise&lt;Result&gt;
++ deleteTrip(trip: TripIdentifier): Promise&lt;Result&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2760</x><y>1530</y><w>1010</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;20;985;20</additional_attributes></element><element><id>Relation</id><coordinates><x>3190</x><y>1510</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>3740</x><y>1510</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2960</x><y>1580</y><w>390</w><h>200</h></coordinates><panel_attributes>style=autoresize
+UserSequelize
+--
+- factory: UserModelFactory
+--
++ constructor(): UserSequelize
++ getUserByEmail(email: string): Promise&lt;Result&lt;UserData\&gt;&gt;
++ getUsers(offset: number): Promise&lt;Result&lt;UserData[]\&gt;&gt;
++ getUsersAmount(): Promise&lt;Result&lt;Count\&gt;&gt;
++ updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
++ createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
++ deleteUserAccount(email: string): Promise&lt;Result&gt;
++ updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++ getAllRoles(): Promise&lt;Result&lt;Role[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3520</x><y>1580</y><w>390</w><h>200</h></coordinates><panel_attributes>style=autoresize
+UserMySql
+--
+- factory: UserModelFactory
+--
++ constructor(): UserMySql
++ getUserByEmail(email: string): Promise&lt;Result&lt;UserData\&gt;&gt;
++ getUsers(offset: number): Promise&lt;Result&lt;UserData[]\&gt;&gt;
++ getUsersAmount(): Promise&lt;Result&lt;Count\&gt;&gt;
++ updatePassword(passwords: PasswordChange): Promise&lt;Result&gt;
++ createUser(newAccount: AccountCreationData): Promise&lt;Result&gt;
++ deleteUserAccount(email: string): Promise&lt;Result&gt;
++ updateUserAccount(userdata: UpdateUser): Promise&lt;Result&gt;
++ getAllRoles(): Promise&lt;Result&lt;Role[]\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3160</x><y>1770</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>2680</x><y>1790</y><w>1060</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;20;1035;20</additional_attributes></element><element><id>Relation</id><coordinates><x>3710</x><y>1770</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2960</x><y>1840</y><w>370</w><h>90</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+YearReportSequelize
+--
+--
++ constructor(): YearReportSequelize
++ getYearReport(): Promise&lt;Result&lt;YearReportResponseData\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3520</x><y>1840</y><w>370</w><h>90</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+YearReportMySql
+--
+--
++ constructor(): YearReportMySql
++ getYearReport(): Promise&lt;Result&lt;YearReportResponseData\&gt;&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>2660</x><y>1950</y><w>1070</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;.
+</panel_attributes><additional_attributes>10;20;1045;20</additional_attributes></element><element><id>Relation</id><coordinates><x>3150</x><y>1920</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>3700</x><y>1920</y><w>30</w><h>70</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2910</x><y>570</y><w>480</w><h>140</h></coordinates><panel_attributes>style=autoresize
+DepartmentModelFactory
+--
+_- obj: DepartmentModelFactory | null_
+--
+- constructor(): DepartmentModelFactory
+_+ initializer(): DepartmentModelFactory_
++ updateDepartmentData(odlName: string, newName: string): UpdateDepartment
++ createDepartmentData(name: string): Department
++ deleteDepartmentData(name: string): Department</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2900</x><y>380</y><w>250</w><h>90</h></coordinates><panel_attributes>style=autoresize
+Department
+--
+- _name: string
+--
++ constructor(name: string): Department
++ isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3210</x><y>360</y><w>410</w><h>110</h></coordinates><panel_attributes>style=autoresize
+UpdateDepartment
+--
+- _oldName: string
+- _newName: string
+--
++ constructor(oldName: string, newName: string): UpdateDepartment
++ isValide(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>200</y><w>360</w><h>90</h></coordinates><panel_attributes>style=autoresize
+/BusinessModel/
+--
+--
++ constructor(): BusinessModel
++ removeLeadingUnderscore(s: string): string
++ jsonify(options?: JsonifyOptions): Record&lt;string, unknown&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2560</x><y>190</y><w>220</w><h>90</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+JsonifyOptions
+--
++ include?: (string | [string, string])[]
++ exclude?: string[]
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1660</x><y>0</y><w>290</w><h>150</h></coordinates><panel_attributes>style=autoresize
+template=T
+&lt;&lt;interface&gt;&gt;
+ResultInterface
+--
+--
++ isOk(): this is Ok&lt;T&gt;
++ expect(message: string): T | never
++ unwrap(): [number, T] | never
++ unwrapOr(defaultValue: T): T
++ getErr(): [number, string | undefined] | never</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1250</x><y>190</y><w>490</w><h>180</h></coordinates><panel_attributes>style=autoresize
+template=T = undefined
+Ok
+--
+- status: number
+- value: T
+--
++ constructor(status: number, ...value: T extends undefined ? [] : [T]): Ok&lt;T&gt;
++ isOk(): this is Ok&lt;T&gt;
++ expect(_message: string): T
++ unwrap(): [number, T]
++ unwrapOr(_defaultValue: T): T
++ getErr(): never</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1290</x><y>30</y><w>390</w><h>190</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>370;10;10;10;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>1340</x><y>60</y><w>340</w><h>160</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; T&gt;</panel_attributes><additional_attributes>320;20;10;20;10;140</additional_attributes></element><element><id>UMLClass</id><coordinates><x>2030</x><y>190</y><w>340</w><h>180</h></coordinates><panel_attributes>style=autoresize
+template=T
+Err
+--
+- status: number
+- message: string | undefinec
+--
++ constructor(status: number, message?: string): Err&lt;T&gt;
++ isOk(): this is Ok&lt;T&gt;
++ expect(message: string): never
++ unwrap(): never
++ unwrapOr(defaultValue: T): T
++ getErr(): [number, string | undefined]</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1930</x><y>60</y><w>220</w><h>160</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; T&gt;</panel_attributes><additional_attributes>10;20;200;20;200;140</additional_attributes></element><element><id>Relation</id><coordinates><x>1930</x><y>30</y><w>260</w><h>190</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;240;10;240;170</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1670</x><y>500</y><w>330</w><h>150</h></coordinates><panel_attributes>style=autoresize
+template=T = undefined
+&lt;&lt;dataType&gt;&gt;
+Result
+--
+--
++ isOk(): this is Ok&lt;T&gt;
++ expect(message: string): T | never
++ unwrap(): [number, T] | never
++ unwrapOr(defaultValue: T): T
++ getErr(): [number, string | undefined] | never</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1410</x><y>360</y><w>280</w><h>260</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>260;240;10;240;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1450</x><y>360</y><w>240</w><h>220</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; T&gt;</panel_attributes><additional_attributes>20;10;20;190;220;190</additional_attributes></element><element><id>Relation</id><coordinates><x>1940</x><y>360</y><w>250</w><h>220</h></coordinates><panel_attributes>lt=&lt;&lt;.
+&lt;&lt;bind&gt;&gt;
+&lt;T -&gt; T&gt;</panel_attributes><additional_attributes>190;10;190;190;10;190</additional_attributes></element><element><id>Relation</id><coordinates><x>1940</x><y>360</y><w>250</w><h>260</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;240;230;240;230;10</additional_attributes></element><element><id>UMLNote</id><coordinates><x>1750</x><y>240</y><w>210</w><h>100</h></coordinates><panel_attributes>style=wordwrap
+These are used by every controller, service, data interface, data model, and every other function which is expected to be able to return an unsuccessful result that is not an error</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>4820</x><y>570</y><w>610</w><h>120</h></coordinates><panel_attributes>style=autoresize
+TripModelFactory
+--
+_- instance: TripModelFactory | null_
+--
+- constructor(): TripModelFactory
+_+ getInstance(): TripModelFactory_
++ createTrip(distance: number, business: number, emissionType: string, date: number, email: string): Trip
++ createTripIdentifier(business: boolean, date: number, email: string): TripIdentifier
+group=group-0</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3010</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>3290</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>4840</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;
+group=group-0</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>4420</x><y>300</y><w>620</w><h>170</h></coordinates><panel_attributes>style=autoresize
+Trip
+--
+- _distance: number
+- _emissionType: string
+--
++ constructor(distance: number, business: boolean, emissionType: string, date: number, email: string): Trip
++ asMysqlInsertable(): MySqlInsertableTrip
++ asSequelizeInsertable(): SequelizeInsertableTrip
+- validateDistance(): boolean
+- validateEmissionType(): boolean
++ validate(): boolean
+group=group-0</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3000</x><y>280</y><w>30</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;100</additional_attributes></element><element><id>UMLClass</id><coordinates><x>5130</x><y>300</y><w>440</w><h>170</h></coordinates><panel_attributes>style=autoresize
+TripIdentifier
+--
+- _business: boolean
+- _date: number
+- _email: string
+--
++ constructor(business: boolean, date: number, email: string): TripIdentifier
+- validateBusiness(): boolean
+- validateEmail(): boolean
+- validateDate(): boolean
++ validate(): boolean
+group=group-0</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>5280</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;
+group=group-0</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>5030</x><y>370</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;-
+group=group-0</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>2770</x><y>210</y><w>90</w><h>40</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;20;70;20</additional_attributes></element><element><id>UMLNote</id><coordinates><x>20</x><y>30</y><w>340</w><h>90</h></coordinates><panel_attributes>style=wordwrap
+fontsize=24
+Not all JSON object interfaces are shown due to time and space constraints</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3910</x><y>570</y><w>440</w><h>110</h></coordinates><panel_attributes>style=autoresize
+EmissionModelFactory
+--
+_- instance: EmissionModelFactory | null_
+--
+- constructor(): EmissionModelFactory
+_+ getInstance(): EmssionModelFactory_
++ createUserEmission(emission: number, distance: number): UserEmission
+group=group-1</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>3930</x><y>380</y><w>390</w><h>90</h></coordinates><panel_attributes>style=autoresize
+UserEmission
+--
+- _emission: number
+- _distance: number
+--
+- constructor(emission: number, distance: number): UserEmission
+group=group-1</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>4120</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;
+group=group-1</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>5630</x><y>570</y><w>840</w><h>180</h></coordinates><panel_attributes>style=autoresize
+UserModelFactory
+--
+_- obj: UserModelFactory | null_
+--
+- constructor(): UserModelFactory
+_+ initializer(): UserModelFactory_
++ createLoginData(email: string, password: string): LoginData
++ createAccountCreationData(email: string, firstname: string, lastname: string, department: string): AccountCreationData
++ createPasswordChange(email: string, oldPassword: string): PasswordChange
++ createUserData(email: string, password: string, role: string, firstname: string, lastname: string, department: string, emission?: number): UserData
++ createUpdateUser(email: string, deparment: string, role: string): UpdateUser
++ createRole(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>5630</x><y>330</y><w>330</w><h>140</h></coordinates><panel_attributes>style=autoresize
+LoginData
+--
+- _email: string
+- _password: string
+--
+- constructor(email: string, password: string): LoginData
+- emailVerifier(): boolean
+- passwordVerifier(): boolean
++ verify(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>5790</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>6050</x><y>270</y><w>610</w><h>200</h></coordinates><panel_attributes>style=autoresize
+AccountCreationData
+--
+- _firstname: string
+- _lastname: string
+- _department: string
+- _hash: string
+--
+- constructor(email: string, firstname: string, lastname: string, department: string):  AccountCreationData
+- checkEmpty(): boolean
+- generateUppercase(length: number): string
++ newAccountVerify(): boolean
++ generateNewPassword(): string
++ makeHash(password: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>6210</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>5950</x><y>390</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=-&gt;&gt;</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>6740</x><y>330</y><w>390</w><h>140</h></coordinates><panel_attributes>style=autoresize
+PasswordChange
+--
+- _email: string
+- _oldPassword: string
+- _newPassword: string
+--
+- constructor(email: string, oldPassword: string): PasswordChange
++ verifyPassword(password: string): boolean
++ setHash(newPassword: string): Promise&lt;void&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>6770</x><y>460</y><w>30</w><h>80</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>7210</x><y>270</y><w>340</w><h>200</h></coordinates><panel_attributes>style=autoresize
+Userdata
+--
+- _email: string 
+- _password: string 
+- _role: string 
+- _firstname: string 
+- _lastname: string 
+- _department: string 
+- _emission?: number
+--
++ constructor(email: string, password: string, role: string, 
+firstname: string, lastname: string, department: string, 
+emission?: number): UserData</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>7290</x><y>460</y><w>30</w><h>80</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>7630</x><y>350</y><w>420</w><h>120</h></coordinates><panel_attributes>style=autoresize
+UpdateUser
+-
+- _email: string 
+- _role: string 
+- _department: string 
+-
++ constructor(email: string, department: string, role: string): UpdateUser
+- verify(): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>7670</x><y>460</y><w>30</w><h>80</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>8140</x><y>390</y><w>190</w><h>80</h></coordinates><panel_attributes>style=autoresize
+Role
+--
+- _name: string
+--
++ constructor(role: string): Role</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>6290</x><y>460</y><w>1920</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>1900;10;1900;60;10;60;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>8510</x><y>570</y><w>770</w><h>110</h></coordinates><panel_attributes>style=autoresize
+YearreportModelFactory
+--
+_- instance: YearreportModelFactory | null_
+--
+- constructor(): YearreportModelFactory
+_+ getInstance(): YearreportModelFactory_
++ createYearreportResponseData(distances: YearReportDistance[], totalEmission: YearReportEmissionData): YearReportResponseData</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>9370</x><y>600</y><w>140</w><h>110</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+YearReportDistance
+--
++ name: string
++ totalDistance: string
++ business: number
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>9580</x><y>370</y><w>150</w><h>80</h></coordinates><panel_attributes>style=autoresize
+&lt;&lt;interface&gt;&gt;
+YearReportEmissionData
+--
++ totalEmission: number
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>8510</x><y>360</y><w>980</w><h>110</h></coordinates><panel_attributes>style=autoresize
+YearReportResponseData
+--
+- _businessVehicles: Record&lt;string, number&gt;
+- _commutingVehicles: Record&lt;string, number&gt;
+- _totalEmission: YearReportEmissionData
+--
++ constructor(businessVehicles: Record&lt;string, number&gt;, commutingVehicles: Record&lt;string, number&gt;, totalEmission: YearReportEmissionData): YearReportResponseData</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>8900</x><y>460</y><w>80</w><h>130</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>9270</x><y>650</y><w>120</w><h>40</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>9480</x><y>400</y><w>120</w><h>40</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>350</x><y>310</y><w>720</w><h>300</h></coordinates><panel_attributes>style=autoresize
+DependencyInjectionContainer
+--
+- databaseConstructors: Record&lt;string, Partial&lt;Record&lt;(typeof databaseTypes)[number], constructorType\&gt;&gt;&gt;
+- serviceConstructors: Map&lt;constructorType, (constructorType | string)[]&gt;
+- finalObjects: Map&lt;constructorType&lt;object&gt; | string, object&gt;
+_- instance: DependencyInjectionContainer | null_
+--
+- constructor(): DependencyInjectionContainer
+_+ getInstance(): DependencyInjectionContainer_
++ registerService(target: constructorType, namespace: string[]): void
++ registerDataModel(datamodel: constructorType, namespace: string, databaseType: (typeof databaseTypes)[number]): void
++ importDataModels(dir: string): Promise&lt;void&gt;
+- importFile(fileName: string): Promise&lt;void&gt;
+- getDependencyOrder(): (string | constructorType)[]
++ initialize(): Promise&lt;void&gt;
+- createFinalObjects(dependencyOrder: (string | constructorType)[]): void
+- createDatamodelFinalObject(key: string): void
+- createClassFinalObject(key: constructorType): void
++ getController&lt;T extends Controller&lt;U&gt;, U extends Service&gt;(constructor: constructorType&lt;T, [U]&gt;): T
++ provideInjectable(key: constructorType | string, obj: object): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>350</x><y>650</y><w>190</w><h>90</h></coordinates><panel_attributes>style=wordwrap
+This is connected to each controller, service and data model through the use of a decorator, which is not representable in UML</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3190</x><y>230</y><w>5860</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;5840;10</additional_attributes></element><element><id>Relation</id><coordinates><x>9020</x><y>230</y><w>30</w><h>150</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>8230</x><y>230</y><w>30</w><h>180</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>7840</x><y>230</y><w>30</w><h>140</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>7370</x><y>230</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>6930</x><y>230</y><w>30</w><h>120</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>6350</x><y>230</y><w>30</w><h>60</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>5790</x><y>230</y><w>30</w><h>120</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>4120</x><y>230</y><w>30</w><h>170</h></coordinates><panel_attributes>lt=-
+group=group-1</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>5340</x><y>230</y><w>30</w><h>90</h></coordinates><panel_attributes>lt=-
+group=group-0</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>4710</x><y>230</y><w>30</w><h>90</h></coordinates><panel_attributes>lt=-
+group=group-0</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>3400</x><y>230</y><w>30</w><h>150</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;10;10;130</additional_attributes></element><element><id>Relation</id><coordinates><x>9270</x><y>440</y><w>370</w><h>170</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>350;10;350;150;10;150</additional_attributes></element><element><id>UMLNote</id><coordinates><x>2560</x><y>0</y><w>190</w><h>140</h></coordinates><panel_attributes>style=wordwrap
+All business models are connected to the controller, service, data interface, and data models that share a name with their factory.
+All business model factories are connected to the data models and sometimes service that share their name.</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>3150</x><y>700</y><w>6270</w><h>1160</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>6250;10;6250;1130;10;1130;10;1140</additional_attributes></element><element><id>Relation</id><coordinates><x>3700</x><y>1820</y><w>30</w><h>40</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>9380</x><y>440</y><w>320</w><h>340</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>300;10;300;320;10;320</additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>270</y><w>2320</w><h>640</h></coordinates><panel_attributes>lt=&lt;.
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>2300;10;2300;570;10;570;10;620</additional_attributes></element></diagram>

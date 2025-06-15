@@ -8,7 +8,6 @@ import { UserController } from "../../src/controller/usercontroller";
 import { UserService } from "../../src/service/userservice";
 import { SessionManager } from "../../src/util/sessionmanager";
 
-
 /**
  * @author Finn Tigchelaar
  */

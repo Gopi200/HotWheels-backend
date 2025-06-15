@@ -6,7 +6,7 @@ import { BusinessModel, JsonifyOptions } from "../model/businessmodel";
 type recursiveArrayType<T> = T | recursiveArrayType<T>[];
 
 export abstract class Controller<T extends Service = Service> {
-	public constructor(public service: T) {}
+	public constructor(protected service: T) {}
 
 	/**
 	 * Unwraps an error and sends it to the client.

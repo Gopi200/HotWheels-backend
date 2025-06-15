@@ -2,7 +2,6 @@ import { expect } from "chai";
 import { hashWithArgon, verifyPasswordWithArgon, generateRandomString, hashPassword, verifyPassword } from "../../src/util/password";
 import { it } from "mocha";
 
-
 /**
  * @author Finn Tigchelaar
  */

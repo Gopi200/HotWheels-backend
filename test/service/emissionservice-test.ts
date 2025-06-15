@@ -6,7 +6,6 @@ import { Err, Ok, Result } from "../../src/util/result";
 import { UserEmission } from "../../src/model/useremission";
 import { expect } from "chai";
 
-
 /**
  * @author Robin Walthuis
  */
