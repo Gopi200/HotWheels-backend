@@ -7,6 +7,7 @@ import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../.
 import { PasswordSequelizeObject } from "../../src/data/models/orm/password";
 import { UserSequelizeObject } from "../../src/data/models/orm/user";
 import { UserRoleSequelizeObject } from "../../src/data/models/orm/userrole";
+import { UserData } from "../model/userdata";
 
 /**
  * @author Finn Tigchelaar
@@ -127,18 +128,46 @@ describe("User E2E tests", () => {
 		await insertSequelize(UserSequelizeObject, { email: "test@example.com", firstName: "test", lastName: "example", Department_name: "Software" });
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await insertSequelize(PasswordSequelizeObject, { hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", User_email: "test@example.com" });
+		await insertMysql("User", ["email", "firstName", "lastName", "Department_name"], ["example@test.com", "test", "example", "Software"]);
+		await insertMysql("Password", ["hash", "User_email"], ["$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", "example@test.com"]);
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(UserSequelizeObject, { email: "example@test.com", firstName: "test", lastName: "example", Department_name: "Software" });
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await insertSequelize(PasswordSequelizeObject, { hash: "$argon2id$v=19$m=65536,t=3,p=4$7LQHsswFsFmafXFRCcaezw$V1u0dnKctiL6NIaM12CdIgS6V2Jc5Z+Avzvn7/CsMHc", User_email: "example@test.com" });
 
 		const response: Response = await request(app)
 			.get("/admin/accountlist/0")
 			.set("Cookie", [`sessionId=${sessionId1}`]);
 
+		expect(response.body).to.be.an("array").with.length.of.at.most(50);
 		expect(response.status).to.equal(200);
+
+		for (let i: number = 0; i < response.body.length - 1; i++) {
+			const current: UserData = response.body[i];
+			const next: UserData = response.body[i + 1];
+
+			const lastNameCompare: number = current.lastname.localeCompare(next.lastname);
+			const firstNameCompare: number = current.firstname.localeCompare(next.firstname);
+
+			if (lastNameCompare < 0) continue;
+
+			if (lastNameCompare === 0) {
+				expect(firstNameCompare).to.be.at.most(0);
+			} else {
+				throw new Error(`List is not sorted by lastName: ${current.lastname} > ${next.lastname}`);
+			}
+		}
 
 		await deleteMysql("Password", "User_email = 'test@example.com'");
 		await deleteMysql("User", "email = 'test@example.com'");
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		await deleteSequelize(PasswordSequelizeObject, { User_email: "test@example.com" });
 		await deleteSequelize(UserSequelizeObject, { email: "test@example.com" });
+		await deleteMysql("Password", "User_email = 'example@test.com'");
+		await deleteMysql("User", "email = 'example@test.com'");
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		await deleteSequelize(PasswordSequelizeObject, { User_email: "example@test.com" });
+		await deleteSequelize(UserSequelizeObject, { email: "example@test.com" });
 	});
 
 	/**

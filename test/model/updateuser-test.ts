@@ -43,7 +43,7 @@ describe("UpdateUser", () => {
 	 */
 	it("Should throw error with message Set value when it was empty when everything is an empty string", () => {
 		try {
-			new UpdateUser("", "", "");
+			new UpdateUser(null!, "", "");
 			throw new Error("succes");
 		} catch (err) {
 			if (err instanceof Error) {
