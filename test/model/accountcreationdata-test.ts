@@ -80,7 +80,99 @@ describe("AccountCreationData", () => {
 	 * @author Finn Tigchelaar
 	 */
 	it("Should return false when given incorrect login data", async () => {
+		const result: AccountCreationData = new AccountCreationData("", "test", "example", "software");
+		expect(result.newAccountVerify()).to.eq(false);
+	});
+
+	/**
+	 * Tests if it returns false when the input data is incorrect.
+	 * @author Robin Walthuis
+	 */
+	it("Should return false when given name is empty", async () => {
 		const result: AccountCreationData = new AccountCreationData("user@example.com", "", "example", "software");
+		expect(result.newAccountVerify()).to.eq(false);
+	});
+
+	/**
+	 * Tests if it returns true when the input data is correct.
+	 * @author Robin Walthuis
+	 */
+	it("Should return true when given name is at least 1 character", async () => {
+		const result: AccountCreationData = new AccountCreationData("user@example.com", "A", "example", "software");
+		expect(result.newAccountVerify()).to.eq(true);
+	});
+
+	/**
+	 * Tests if it returns true when the input data is correct.
+	 * @author Robin Walthuis
+	 */
+	it("Should return true when given name is exactly 100 characters", async () => {
+		const result: AccountCreationData = new AccountCreationData(
+			"user@example.com",
+			"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+			"example",
+			"software"
+		);
+		expect(result.newAccountVerify()).to.eq(true);
+	});
+
+	/**
+	 * Tests if it returns false when the input data is incorrect.
+	 * @author Robin Walthuis
+	 */
+	it("Should return false when given name is exactly 101 characters", async () => {
+		const result: AccountCreationData = new AccountCreationData(
+			"user@example.com",
+			"90123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+			"example",
+			"software"
+		);
+		expect(result.newAccountVerify()).to.eq(false);
+	});
+
+	/**
+	 * Tests if it returns false when the input data is incorrect.
+	 * @author Robin Walthuis
+	 */
+	it("Should return false when given last name is empty", async () => {
+		const result: AccountCreationData = new AccountCreationData("user@example.com", "test", "", "software");
+		expect(result.newAccountVerify()).to.eq(false);
+	});
+
+	/**
+	 * Tests if it returns true when the input data is correct.
+	 * @author Robin Walthuis
+	 */
+	it("Should return true when given last name is at least 1 character", async () => {
+		const result: AccountCreationData = new AccountCreationData("user@example.com", "Test", "A", "software");
+		expect(result.newAccountVerify()).to.eq(true);
+	});
+
+	/**
+	 * Tests if it returns true when the input data is correct.
+	 * @author Robin Walthuis
+	 */
+	it("Should return true when given last name is exactly 100 characters", async () => {
+		const result: AccountCreationData = new AccountCreationData(
+			"user@example.com",
+			"test",
+			"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+			"software"
+		);
+		expect(result.newAccountVerify()).to.eq(true);
+	});
+
+	/**
+	 * Tests if it returns false when the input data is incorrect.
+	 * @author Robin Walthuis
+	 */
+	it("Should return false when given last name is exactly 101 characters", async () => {
+		const result: AccountCreationData = new AccountCreationData(
+			"user@example.com",
+			"test",
+			"90123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+			"software"
+		);
 		expect(result.newAccountVerify()).to.eq(false);
 	});
 });
