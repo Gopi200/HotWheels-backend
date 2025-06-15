@@ -8,66 +8,64 @@ import { DepartmentService } from "../../src/service/departmentservice";
 import { DepartmentController } from "../../src/controller/deparmentcontroller";
 import { SessionManager } from "../../src/util/sessionmanager";
 
-
 describe("departmentController", () => {
-    let application: express.Application;
-    let departmentService: sinon.SinonStubbedInstance<DepartmentService>;
-    let sessoinId: string;
+	let application: express.Application;
+	let departmentService: sinon.SinonStubbedInstance<DepartmentService>;
+	let sessoinId: string;
 
-    beforeEach(() => {
-        departmentService = sinon.createStubInstance(DepartmentService);
-        const departmentController: DepartmentController = new DepartmentController(departmentService as unknown as DepartmentService);
-        sessoinId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
+	beforeEach(() => {
+		departmentService = sinon.createStubInstance(DepartmentService);
+		const departmentController: DepartmentController = new DepartmentController(departmentService as unknown as DepartmentService);
+		sessoinId = SessionManager.initializer().createSession("finn@hva.nl", "ADMIN").expect("Could not create session").sessionId;
 
-        application = express();
-        application.use(express.json());
-        application.post("/admin/department-list", (req, res) => departmentController.createDepartment(req, res));
-        application.get("/admin/department-list", (req, res) => departmentController.getDepartments(req, res));
-    });
+		application = express();
+		application.use(express.json());
+		application.post("/admin/department-list", (req, res) => departmentController.createDepartment(req, res));
+		application.get("/admin/department-list", (req, res) => departmentController.getDepartments(req, res));
+	});
 
-    afterEach(() => {
-        SessionManager.initializer().deleteSession(sessoinId);
-        sinon.restore();
-    });
+	afterEach(() => {
+		SessionManager.initializer().deleteSession(sessoinId);
+		sinon.restore();
+	});
 
-    /**
-     * Checks if the controller responds with a 200 status on succes
-     * @author Noah Benabdallah
-     */
-    it("Should return 200 if department was created", async () => {
-        departmentService.createDepartments.resolves(new Ok(200));
+	/**
+	 * Checks if the controller responds with a 200 status on succes
+	 * @author Noah Benabdallah
+	 */
+	it("Should return 200 if department was created", async () => {
+		departmentService.createDepartments.resolves(new Ok(200));
 
-        const response: Response = await request(application).post("/admin/department-list").send({
-            name: "Test department"
-        });
+		const response: Response = await request(application).post("/admin/department-list").send({
+			name: "Test department"
+		});
 
-        expect(response.status).to.equal(200);
-    });
+		expect(response.status).to.equal(200);
+	});
 
-    /**
-     * Cheks if the controller responds with status 400 on a bad request.
-     * @author Noah Benabdallah
-     */
-    it("Should return 400 if department was bad request", async () => {
-        departmentService.createDepartments.resolves(new Err(400));
+	/**
+	 * Cheks if the controller responds with status 400 on a bad request.
+	 * @author Noah Benabdallah
+	 */
+	it("Should return 400 if department was bad request", async () => {
+		departmentService.createDepartments.resolves(new Err(400));
 
-        const response: Response = await request(application).post("/admin/department-list").send({
-            name: " "
-        });
+		const response: Response = await request(application).post("/admin/department-list").send({
+			name: " "
+		});
 
-        expect(response.status).to.equal(400);
-    });
+		expect(response.status).to.equal(400);
+	});
 
-    /**
-     * Checks if the controller sends a 500 status on internal server error.
-     * @author Noah Benabdallah
-     */
-    it("Should return 500 if department was non existant", async () => {
-        departmentService.createDepartments.rejects(new Error("internal server error"));
+	/**
+	 * Checks if the controller sends a 500 status on internal server error.
+	 * @author Noah Benabdallah
+	 */
+	it("Should return 500 if department was non existant", async () => {
+		departmentService.createDepartments.rejects(new Error("internal server error"));
 
-        const response: Response = await request(application).post("/admin/department-list").send({});
+		const response: Response = await request(application).post("/admin/department-list").send({});
 
-        expect(response.status).to.equal(500);
-    });
-
+		expect(response.status).to.equal(500);
+	});
 });

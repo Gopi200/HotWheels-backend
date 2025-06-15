@@ -4,7 +4,6 @@
 
 import { BusinessModel } from "./businessmodel";
 
-
 export class UpdateDepartment extends BusinessModel {
 	private _oldName: string;
 	private _newName: string;

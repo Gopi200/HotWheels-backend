@@ -1,6 +1,6 @@
 import { col, DatabaseError, fn, Optional } from "sequelize";
 import { Trip } from "../../model/trip";
-import { TripData } from "../../util/jsonobjects";
+import { Count, TripData } from "../../util/jsonobjects";
 import { Err, Ok, Result } from "../../util/result";
 import { TripDatabase } from "../interfaces/tripdatabase";
 import { TripSequelizeObject } from "./orm/trip";
@@ -19,14 +19,14 @@ export class TripSequelize implements TripDatabase {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmountByUser(email: string): Promise<Result<number>> {
+	public async getTripAmountByUser(email: string): Promise<Result<Count>> {
 		const result: number = await TripSequelizeObject.count({
 			where: {
 				User_email: email
 			}
 		});
 
-		return new Ok(200, result);
+		return new Ok(200, { count: result });
 	}
 
 	/**

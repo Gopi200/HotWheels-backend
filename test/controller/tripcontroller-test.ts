@@ -12,7 +12,6 @@ import { Count, TripData, TripIdentifierInterface, TripResponseData, UpdateTripD
 import { Trip } from "../../src/model/trip";
 import { assert } from "console";
 
-
 /**
  * @author Robin Walthuis
  */

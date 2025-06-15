@@ -13,7 +13,7 @@ import { handleSqlError } from "../../util/errorhandler";
 @dataModelDecorator("department", "SQL")
 export class MysqlDepartmentObject implements DepartmentDatabase {
 	private factory: DepartmentModelFactory = DepartmentModelFactory.initializer();
-	public constructor() { }
+	public constructor() {}
 
 	/**
 	 * Gets all departments from the MySQL database.
@@ -97,4 +97,3 @@ export class MysqlDepartmentObject implements DepartmentDatabase {
 		}
 	}
 }
-

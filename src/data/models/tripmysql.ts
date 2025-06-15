@@ -19,13 +19,13 @@ export class TripMysql implements TripDatabase {
 	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	public async getTripAmountByUser(email: string): Promise<Result<number>> {
+	public async getTripAmountByUser(email: string): Promise<Result<Count>> {
 		const pool: Pool = RelationalDatabase.getPool() as Pool;
 
 		const [result] = await pool.promise().execute<RowDataPacket[]>(`SELECT COUNT(*) AS count FROM Trip WHERE User_email = ?`, [email]);
 		const resultValue: Count = result[0] as Count;
 
-		return new Ok(200, resultValue.count);
+		return new Ok(200, resultValue);
 	}
 
 	/**

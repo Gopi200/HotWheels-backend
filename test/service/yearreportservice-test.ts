@@ -3,7 +3,6 @@ import { YearReportService } from "../../src/service/yearreportservice";
 import { YearReportDatabase } from "../../src/data/interfaces/yearreportdatabse";
 import sinon, { SinonStubbedInstance } from "sinon";
 
-
 /**
  * @author Noah Benabdallah
  */

@@ -73,7 +73,7 @@ export class AccountCreationData extends LoginData {
 	 * @author Finn Tigchelaar
 	 */
 	public newAccountVerify(): boolean {
-		return this.verify() && this.checkEmpty();
+		return this.verify() && this.checkEmpty() && this.firstname.length <= 100 && this.lastname.length <= 100;
 	}
 
 	/**

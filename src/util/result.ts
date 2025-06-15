@@ -44,9 +44,9 @@ export class Ok<T = undefined> implements ResultInterface<T> {
 	private status: number;
 	private value: T;
 
-	public constructor(status: number, value?: T) {
+	public constructor(status: number, ...value: T extends undefined ? [] : [T]) {
 		this.status = status;
-		this.value = value!;
+		this.value = value[0]!;
 	}
 
 	/**

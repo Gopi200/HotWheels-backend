@@ -6,7 +6,6 @@ import { app } from "../../src";
 import { DepartmentSequelizeObject } from "../../src/data/models/orm/department";
 import { deleteMysql, deleteSequelize, insertMysql, insertSequelize } from "../../src/util/insertanddeletedata";
 
-
 /**
  * @author Noah Benabdallah
  */
@@ -27,7 +26,6 @@ describe("Department End2End tests", () => {
 	 * @author Noah Benabdallah
 	 */
 	it("Should return 200 when succesfully get department", async () => {
-
 		//act
 		const response: Response = await request(app)
 			.get("/admin/department-list")
@@ -47,13 +45,13 @@ describe("Department End2End tests", () => {
 		const response: Response = await request(app)
 			.post("/admin/department-list")
 			.set("Cookie", [`sessionId=${sessionId}`])
-			.send({name: "Keuken dienst"});
+			.send({ name: "Keuken dienst" });
+
+		await deleteMysql("Department", "name = 'Keuken dienst'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Keuken dienst" });
 
 		//assert
 		expect(response.status).to.equal(200);
-
-		await deleteMysql("department", "name = 'Keuken dienst'");
-		await deleteSequelize(DepartmentSequelizeObject, { name: "Keuken dienst" });
 	});
 
 	/**
@@ -63,7 +61,7 @@ describe("Department End2End tests", () => {
 	 */
 	it("Should return 200 when succesfully updated department", async () => {
 		//arrange
-		await insertMysql("department", ["name"], ["Makelaar"]);
+		await insertMysql("Department", ["name"], ["Makelaar"]);
 		await insertSequelize(DepartmentSequelizeObject, { name: "Makelaar" });
 
 		//act
@@ -73,13 +71,15 @@ describe("Department End2End tests", () => {
 			.send({
 				oldName: "Makelaar",
 				newName: "Huizen Beheer"
-			 });
+			});
+
+		await deleteMysql("Department", "name = 'Huizen Beheer'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Huizen Beheer" });
+		await deleteMysql("Department", "name = 'Makelaar'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Makelaar" });
 
 		//assert
 		expect(response.status).to.equal(200);
-
-		await deleteMysql("department", "name = 'Huizen Beheer'");
-		await deleteSequelize(DepartmentSequelizeObject, { name: "Huizen Beheer" });
 	});
 
 	/**
@@ -89,7 +89,7 @@ describe("Department End2End tests", () => {
 	 */
 	it("Should return 200 when succesfully deleted department", async () => {
 		//arrange
-		await insertMysql("department", ["name"], ["Testen"]);
+		await insertMysql("Department", ["name"], ["Testen"]);
 		await insertSequelize(DepartmentSequelizeObject, { name: "Testen" });
 
 		//act
@@ -100,8 +100,10 @@ describe("Department End2End tests", () => {
 				name: "Testen"
 			});
 
+		await deleteMysql("Department", "name = 'Testen'");
+		await deleteSequelize(DepartmentSequelizeObject, { name: "Testen" });
+
 		//assert
 		expect(response.status).to.equal(200);
 	});
-
 });

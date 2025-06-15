@@ -2,7 +2,7 @@ import { TripDatabase } from "../data/interfaces/tripdatabase";
 import { Trip } from "../model/trip";
 import { serviceDecorator } from "../util/dependencyinjection";
 import { Count, TripIdentifierInterface, TripResponseData, UpdateTripData } from "../util/jsonobjects";
-import { Err, Ok, Result } from "../util/result";
+import { Err, Result } from "../util/result";
 import { validatePositiveInteger } from "../util/validator";
 import { Service } from "./superservice";
 import "../data/models/trip.sequelize";
@@ -23,14 +23,7 @@ export class TripService extends Service<TripDatabase> {
 	 * @author Robin Walthuis
 	 */
 	public async getTripAmountByUser(email: string): Promise<Result<Count>> {
-		const result: Result<number> = await this.database.getTripAmountByUser(email);
-
-		if (result.isOk()) {
-			const [status, value] = result.unwrap();
-			return new Ok(status, { count: value });
-		} else {
-			return new Err(...result.getErr());
-		}
+		return await this.database.getTripAmountByUser(email);
 	}
 
 	/**
