@@ -1,5 +1,6 @@
+Dit project is DISCONTINUED.
 
-# Back-End
+# back-end
 
 Dit is de back-end van het HotWheels project. Hier is nooit een production build van gemaakt.  
 HotWheels is een applicatie die gemaakt is om te helpen met het volgen van de rapportageverplichting werkgebonden personenmobiliteit.
