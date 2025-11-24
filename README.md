@@ -1,15 +1,10 @@
 
 # Back-End
 
-  
-
-Jullie back-end-project is dezelfde als die getoond werd tijdens de tweede OOP-presentatie. Alle voorbeeldcode staat er nog in en ook de class-diagrams van eendjes.
-
-  
-
-**TODO**: Haal alle voorbeeldcode weg nadat iedereen in het team weet hoe de code werkt en nagebouwd heeft. Dit geldt ook voor de gegeven class-diagrammen.
-
-  
+Dit is de back-end van het HotWheels project. Hier is nooit een production build van gemaakt.  
+HotWheels is een applicatie die gemaakt is om te helpen met het volgen van de rapportageverplichting werkgebonden personenmobiliteit.
+Het helpt CO2 uitstoot bij te houden en de trends na maatregelen bij te houden voor managers.
+Ook zou het de functionaliteit moeten hebben om auto-uitleen vanuit een wagenpark bij te houden, maar dat is onafgemaakt.
 
 # Terminal
 
